@@ -34,82 +34,118 @@ const homeSchema = [
   description="查梯子（CHAtizi）LIQUID CHROME 液态铬银数字探索空间：提供真实机场推荐、六大合作品牌档案查询、折前月付价格与流量成本比较、独立深度评测与客户端网络百科。"
   jsonLd={homeSchema}
 >
-  <!-- SCENE 01: FULL-SCREEN LIQUID CHROME DIGITAL SCULPTURE -->
+  <!-- SCENE 01: ART-DIRECTED LIQUID CHROME HERO (STRICT SAFE-ZONE LAYERS) -->
   <section class="lc-hero" id="lc-hero">
-    <!-- Giant Layered Background Typography -->
-    <div class="lc-hero__bg-type font-display" aria-hidden="true">
-      <span class="kinetic-line"><span class="kinetic-line__inner">FIND YOUR</span></span>
-      <span class="kinetic-line"><span class="kinetic-line__inner lc-outline-text">WAY.</span></span>
-    </div>
+    <!-- Layer 1: Ambient Studio Lighting -->
+    <div class="lc-hero__ambient" aria-hidden="true"></div>
 
-    <!-- Real-Time GLSL Liquid Chrome 3D Sculpture -->
+    <!-- Layer 3: Sculptural Liquid Chrome 3D Ribbon (Right Safe Zone on Desktop) -->
     <div id="liquid-chrome-stage" class="lc-hero__webgl" aria-label="实时三维液态金属雕塑">
-      <!-- Crafted Static Liquid-Chrome Fallback when WebGL unavailable -->
-      <div class="lc-fallback-orb" aria-hidden="true"></div>
+      <div class="lc-fallback-ribbon" aria-hidden="true"></div>
     </div>
 
-    <!-- Foreground Spatial UI -->
-    <div class="lab-container lc-hero__fg">
-      <div class="lc-hero__top-meta font-mono">
-        <span>CHA.TIZI // LIQUID CHROME</span>
-        <span>移动鼠标变形雕塑 · 点击触发液态脉冲</span>
-      </div>
+    <!-- Layer 4 & 5: Left Text Safe Zone & Cohesive CTA Flow -->
+    <div class="lab-container lc-hero__grid">
+      <div class="lc-hero__copy">
+        <p class="lc-hero__kicker font-mono">CHA.TIZI · LIQUID CHROME SHOWROOM</p>
 
-      <div class="lc-hero__bottom">
-        <div class="lc-hero__headline">
-          <h1 class="lc-hero__h1">找到你的连接方式：机场推荐、真实品牌档案与月付套餐比较</h1>
-          <p class="lc-hero__sub">
-            收录六大合作品牌真实折前月付价格、标称月流量与原始优惠码。拒绝虚构测速，用清晰数据完成选择。
-          </p>
+        <!-- Layer 2: Unobstructed Decorative Display Typography -->
+        <div class="lc-hero__display font-display" aria-hidden="true">
+          <span class="kinetic-line"><span class="kinetic-line__inner">FIND YOUR</span></span>
+          <span class="kinetic-line"><span class="kinetic-line__inner lc-display-accent">WAY.</span></span>
         </div>
+
+        <!-- Refined Chinese H1 with Natural Hierarchy -->
+        <h1 class="lc-hero__h1">
+          <span class="lc-h1-main">找到适合你的连接方式</span>
+          <span class="lc-h1-sub">机场推荐 · 品牌档案与套餐比较</span>
+        </h1>
+
+        <p class="lc-hero__desc">
+          比较六个品牌的折前月付价格、标称月流量和真实优惠码，拒绝虚构测速，找到适合自己预算与使用需求的网络服务。
+        </p>
 
         <div class="lc-hero__cta">
           <a href="/find/" class="lab-btn lab-btn--red" data-magnetic data-cursor="EXPLORE">
-            <span>进入机场推荐</span>
+            <span>探索机场推荐</span>
             <span class="lab-btn__arrow">→</span>
           </a>
-          <a href="#exhibition" class="lc-hero__ghost" data-magnetic data-cursor="SCROLL">
-            <span>探索六大品牌 ↓</span>
+          <a href="#exhibition" class="lc-hero__ghost" data-magnetic data-cursor="GALLERY">
+            <span>浏览六大品牌 ↓</span>
           </a>
         </div>
       </div>
+
+      <!-- Mobile Dedicated Visual Spacer (keeps 3D sculpture completely clear of text) -->
+      <div class="lc-hero__mobile-stage-spacer" aria-hidden="true"></div>
     </div>
   </section>
 
-  <!-- SCENE 02: INTERACTIVE 6-BRAND DIGITAL EXHIBITION SPACE -->
-  <section class="lc-exhibit" id="exhibition">
+  <!-- SCENE 02: SEAMLESS OBSIDIAN-CHROME 6-BRAND DIGITAL GALLERY -->
+  <section class="lc-gallery" id="exhibition">
     <div class="lab-container">
-      <div class="lc-exhibit__head">
+      <div class="lc-gallery__head">
         <div>
-          <span class="font-mono text-violet" style="font-size:0.76rem;font-weight:700;letter-spacing:0.14em;">
-            DIGITAL SHOWROOM · 01—06
-          </span>
-          <h2>交互式六大品牌数字展厅</h2>
+          <span class="font-mono lc-gallery__eyebrow">EXHIBITION · 01—06</span>
+          <h2>六大品牌数字展廊</h2>
         </div>
-        <div class="lc-exhibit__tabs" role="tablist" aria-label="切换品牌展品">
+        <p class="lc-gallery__note">按指定编辑与商业优先级呈现 · 悬停或点击切换展品</p>
+      </div>
+
+      <div class="lc-gallery__layout">
+        <!-- Left: Sleek Vertical Museum Index (replaces admin tabs) -->
+        <div class="lc-gallery__rail" role="tablist" aria-label="六大品牌展品索引">
           {providers.map((p, i) => (
             <button
               type="button"
-              class={`lc-tab ${i === 0 ? 'is-active' : ''}`}
+              class={`lc-rail-item ${i === 0 ? 'is-active' : ''}`}
               data-exhibit-tab={i}
               data-cursor={`0${p.rank}`}
             >
-              <span class="font-mono">0{p.rank}</span>
-              <span>{p.name}</span>
+              <span class="lc-rail-item__num font-mono">0{p.rank}</span>
+              <span class="lc-rail-item__name">{p.name}</span>
+              <span class="lc-rail-item__meta font-mono">¥{p.priceMonthly} · {p.dataGB}G</span>
             </button>
           ))}
         </div>
-      </div>
 
-      <div class="lc-exhibit__stage" id="lc-exhibit-stage">
-        <div class="lc-exhibit__left">
-          <div class="lc-exhibit__badge font-mono">
-            <span id="ex-code" class="lab-tag lab-tag--red">IDX-01 · 核心主推</span>
-            <span id="ex-rank">综合推荐第 01 名</span>
+        <!-- Right: Monumental Dark-Chrome Brand Stage -->
+        <div class="lc-gallery__stage" id="lc-exhibit-stage">
+          <div class="lc-stage-top font-mono">
+            <span id="ex-code" class="lc-stage-badge">IDX-01 · 核心主推</span>
+            <span id="ex-rank" style="color:var(--chrome-gray);">综合推荐第 01 名</span>
           </div>
-          <h3 id="ex-name" class="lc-exhibit__name">{providers[0].name}</h3>
-          <p id="ex-reason" class="lc-exhibit__reason">{providers[0].rankingReason}</p>
-          <div class="lc-exhibit__actions">
+
+          <div class="lc-stage-hero">
+            <h3 id="ex-name" class="lc-stage-name">{providers[0].name}</h3>
+            <div class="lc-stage-price font-display">
+              <strong id="ex-price">¥{providers[0].priceMonthly}</strong>
+              <span>/月（折前）</span>
+            </div>
+          </div>
+
+          <p id="ex-reason" class="lc-stage-reason">{providers[0].rankingReason}</p>
+
+          <div class="lc-stage-specs font-mono">
+            <div>
+              <small>标称月流量</small>
+              <strong id="ex-gb">{providers[0].dataGB} GB</strong>
+            </div>
+            <div>
+              <small>标称单位成本</small>
+              <strong id="ex-unit">¥{getUnitCost(providers[0]).toFixed(2)}/GB</strong>
+            </div>
+            <div>
+              <small>真实原始优惠码</small>
+              <div class="lc-stage-coupon">
+                <code id="ex-coupon">{providers[0].coupon}</code>
+                <button type="button" id="ex-copy-btn" data-copy-coupon={providers[0].coupon}>复制</button>
+                <span id="ex-copy-msg"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="lc-stage-actions">
             <a
               id="ex-aff"
               href={providers[0].affiliateUrl}
@@ -122,54 +158,30 @@ const homeSchema = [
               <span id="ex-aff-label">前往 {providers[0].name} 官网</span>
               <span class="lab-btn__arrow">↗</span>
             </a>
-            <a id="ex-review" href={providers[0].assessmentPath} class="lab-btn lab-btn--outline" data-cursor="READ">
+            <a id="ex-review" href={providers[0].assessmentPath} class="lc-hero__ghost" data-cursor="READ">
               阅读深度评测
             </a>
-            <a id="ex-dir" href={providers[0].directoryPath} class="lab-btn lab-btn--outline" data-cursor="DOSSIER">
+            <a id="ex-dir" href={providers[0].directoryPath} class="lc-hero__ghost" data-cursor="DOSSIER">
               品牌档案
             </a>
-          </div>
-        </div>
-
-        <div class="lc-exhibit__right">
-          <div class="lc-spec-giant">
-            <span class="font-mono text-muted">折前月付价格</span>
-            <strong id="ex-price" class="font-display">¥{providers[0].priceMonthly}<small>/月</small></strong>
-          </div>
-          <div class="lc-spec-row">
-            <div>
-              <span class="font-mono text-muted">标称月流量</span>
-              <strong id="ex-gb" class="font-display">{providers[0].dataGB} GB</strong>
-            </div>
-            <div>
-              <span class="font-mono text-muted">标称单位成本</span>
-              <strong id="ex-unit" class="font-display">¥{getUnitCost(providers[0]).toFixed(2)}/GB</strong>
-            </div>
-          </div>
-          <div class="lc-spec-coupon">
-            <span class="font-mono text-muted">真实原始优惠码（以官网结算页为准）</span>
-            <div class="lc-coupon-inline">
-              <code id="ex-coupon" class="font-mono">{providers[0].coupon}</code>
-              <button type="button" class="lab-btn lab-btn--sm" id="ex-copy-btn" data-copy-coupon={providers[0].coupon}>
-                复制优惠码
-              </button>
-              <span id="ex-copy-msg" class="font-mono text-violet" style="font-size:0.78rem;font-weight:700;"></span>
-            </div>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- SCENE 03: OPEN-SPACE KINETIC RANKING SEQUENCE -->
-  <section class="lab-section lab-section--white" data-lab-reveal>
+  <!-- SMOOTH ARCHITECTURAL TRANSITION BRIDGE (OBSIDIAN -> MIRROR WHITE) -->
+  <div class="lc-bridge" aria-hidden="true"></div>
+
+  <!-- SCENE 03: OPEN-SPACE EDITORIAL RANKING SEQUENCE -->
+  <section class="lab-section lab-section--white" style="border-top:none;" data-lab-reveal>
     <div class="lab-container">
       <div class="section-index">
         <div>
           <span class="section-index__num">CURATED SEQUENCE</span>
           <h2 class="section-index__title">综合推荐序列（01—06）</h2>
         </div>
-        <span class="section-index__meta">指定编辑与商业优先级顺位 · 非测速榜单</span>
+        <span class="section-index__meta">指定编辑与商业优先级顺位 · 非独立测速榜单</span>
       </div>
 
       <div class="lc-seq">
@@ -221,7 +233,7 @@ const homeSchema = [
           <span class="section-index__num">EDITORIAL MONOGRAPHS</span>
           <h2 class="section-index__title">六大品牌独立深度评测</h2>
         </div>
-        <a href="/assessment/" class="font-mono text-violet" style="font-weight:700;">进入评测中心 →</a>
+        <a href="/assessment/" class="font-mono text-violet" style="font-weight:600;">进入评测中心 →</a>
       </div>
 
       <div class="lc-mag">
@@ -259,7 +271,7 @@ const homeSchema = [
 
       <div class="lc-explore-grid">
         <div>
-          <p class="font-mono text-violet" style="font-size:0.76rem;font-weight:700;margin:0 0 1rem;">品牌对比研究（8篇）</p>
+          <p class="font-mono text-violet" style="font-size:0.74rem;font-weight:700;margin:0 0 1rem;">品牌对比研究（8篇）</p>
           <ul class="lc-open-list">
             {comparisons.map((c) => (
               <li><a href={`/versus/${c.slug}/`}>{c.data.title} <span>→</span></a></li>
@@ -267,7 +279,7 @@ const homeSchema = [
           </ul>
         </div>
         <div>
-          <p class="font-mono text-violet" style="font-size:0.76rem;font-weight:700;margin:0 0 1rem;">客户端 · 网络百科 · 长尾笔记</p>
+          <p class="font-mono text-violet" style="font-size:0.74rem;font-weight:700;margin:0 0 1rem;">客户端 · 网络百科 · 长尾笔记</p>
           <div class="lc-big-links">
             <a href="/clients/">客户端知识中心 <span>08</span></a>
             <a href="/wiki/">网络技术百科 <span>12</span></a>
@@ -343,7 +355,7 @@ const homeSchema = [
       if (exAffLabel) exAffLabel.textContent = `前往 ${p.name} 官网`;
       if (exReview) exReview.setAttribute('href', p.assessmentPath);
       if (exDir) exDir.setAttribute('href', p.directoryPath);
-      if (exPrice) exPrice.innerHTML = `¥${p.priceMonthly}<small>/月</small>`;
+      if (exPrice) exPrice.textContent = `¥${p.priceMonthly}`;
       if (exGb) exGb.textContent = `${p.dataGB} GB`;
       if (exUnit) exUnit.textContent = `¥${p.unitCost.toFixed(2)}/GB`;
       if (exCoupon) exCoupon.textContent = p.coupon;
@@ -355,6 +367,9 @@ const homeSchema = [
 
     tabs.forEach((tab, idx) => {
       tab.addEventListener('click', () => selectBrand(idx));
+      if (window.matchMedia('(pointer: fine)').matches) {
+        tab.addEventListener('mouseenter', () => selectBrand(idx));
+      }
     });
 
     exCopyBtn?.addEventListener('click', async () => {
@@ -373,278 +388,387 @@ const homeSchema = [
 </script>
 
 <style>
-  /* SCENE 01: OBSIDIAN LIQUID CHROME HERO */
+  /* SCENE 01: ART-DIRECTED OBSIDIAN HERO WITH SAFE ZONES */
   .lc-hero {
     position: relative;
     min-height: calc(100vh - var(--nav-height));
     background: var(--chrome-obsidian);
     color: var(--chrome-white);
     display: flex;
-    align-items: stretch;
+    align-items: center;
     overflow: hidden;
   }
 
-  .lc-hero__bg-type {
+  .lc-hero__ambient {
     position: absolute;
     inset: 0;
     z-index: 1;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding-inline: var(--gutter);
-    font-size: clamp(4.2rem, 15vw, 14.5rem);
-    font-weight: 900;
-    line-height: 0.86;
-    letter-spacing: -0.05em;
-    color: rgba(233, 233, 231, 0.92);
+    background:
+      radial-gradient(circle at 74% 48%, rgba(77, 49, 255, 0.22), transparent 46%),
+      radial-gradient(circle at 20% 80%, rgba(137, 140, 152, 0.08), transparent 45%);
     pointer-events: none;
-    user-select: none;
-  }
-
-  .lc-outline-text {
-    color: transparent;
-    -webkit-text-stroke: 2px rgba(233, 233, 231, 0.55);
   }
 
   .lc-hero__webgl {
     position: absolute;
     inset: 0;
     z-index: 2;
-    cursor: pointer;
-  }
-
-  .lc-fallback-orb {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: min(56vw, 420px);
-    height: min(56vw, 420px);
-    transform: translate(-50%, -50%);
-    border-radius: 44% 56% 52% 48% / 48% 42% 58% 52%;
-    background: radial-gradient(circle at 30% 28%, #FFFFFF 0%, #E9E9E7 32%, #898C98 62%, #4D31FF 96%);
-    opacity: 0.9;
-  }
-
-  .lc-hero__fg {
-    position: relative;
-    z-index: 3;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    padding-block: 1.75rem clamp(2rem, 5vh, 3.5rem);
     pointer-events: none;
   }
 
-  .lc-hero__fg a,
-  .lc-hero__fg button {
-    pointer-events: auto;
+  .lc-fallback-ribbon {
+    position: absolute;
+    top: 50%;
+    right: 12%;
+    width: min(36vw, 380px);
+    height: min(36vw, 380px);
+    transform: translateY(-50%);
+    border-radius: 50%;
+    border: 22px solid transparent;
+    background: linear-gradient(135deg, #FFFFFF, #898C98, #4D31FF) border-box;
+    -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0.7;
   }
 
-  .lc-hero__top-meta {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 0.75rem;
-    font-size: 0.74rem;
-    letter-spacing: 0.12em;
-    color: var(--chrome-gray);
-  }
-
-  .lc-hero__bottom {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: flex-end;
+  .lc-hero__grid {
+    position: relative;
+    z-index: 4;
+    display: grid;
+    grid-template-columns: 1fr;
+    align-items: center;
+    padding-block: clamp(3rem, 7vh, 5.5rem);
     gap: 2rem;
   }
 
-  .lc-hero__h1 {
-    margin: 0 0 0.65rem;
-    font-size: clamp(1.25rem, 2.2vw, 1.85rem);
+  @media (min-width: 860px) {
+    .lc-hero__grid {
+      grid-template-columns: minmax(0, 580px) 1fr;
+    }
+  }
+
+  .lc-hero__copy {
+    position: relative;
+    z-index: 5;
+  }
+
+  .lc-hero__kicker {
+    margin: 0 0 1.4rem;
+    font-size: 0.74rem;
+    letter-spacing: 0.16em;
+    color: var(--chrome-gray);
+  }
+
+  .lc-hero__display {
+    font-size: clamp(3rem, 6vw, 5.6rem);
     font-weight: 800;
-    max-width: 30ch;
+    line-height: 0.92;
+    letter-spacing: -0.04em;
+    color: var(--chrome-white);
+    margin-bottom: 2rem;
+  }
+
+  .lc-display-accent {
+    color: transparent;
+    -webkit-text-stroke: 1.5px rgba(233, 233, 231, 0.72);
+  }
+
+  .lc-hero__h1 {
+    margin: 0 0 1.15rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  .lc-h1-main {
+    font-size: clamp(1.55rem, 2.5vw, 2.15rem);
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    line-height: 1.3;
     color: var(--chrome-white);
   }
 
-  .lc-hero__sub {
-    margin: 0;
-    font-size: 0.94rem;
+  .lc-h1-sub {
+    font-size: 0.96rem;
+    font-weight: 400;
+    letter-spacing: 0.06em;
     color: var(--chrome-gray);
-    max-width: 52ch;
+  }
+
+  .lc-hero__desc {
+    margin: 0 0 2.2rem;
+    font-size: 0.96rem;
+    line-height: 1.8;
+    color: rgba(233, 233, 231, 0.72);
+    max-width: 46ch;
   }
 
   .lc-hero__cta {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 1rem;
+    gap: 0.9rem;
   }
 
   .lc-hero__ghost {
     display: inline-flex;
     align-items: center;
-    padding: 0.9rem 1.4rem;
-    border: 1px solid rgba(255, 255, 255, 0.35);
+    padding: 0.88rem 1.45rem;
+    border: 1px solid rgba(255, 255, 255, 0.28);
     color: var(--chrome-white);
-    font-weight: 700;
-    font-size: 0.92rem;
-    transition: background-color 200ms ease, color 200ms ease;
+    font-weight: 500;
+    font-size: 0.9rem;
+    transition: background-color 220ms ease, color 220ms ease, border-color 220ms ease;
   }
 
   .lc-hero__ghost:hover {
     background: var(--chrome-white);
+    border-color: var(--chrome-white);
     color: var(--chrome-obsidian);
   }
 
-  /* SCENE 02: DIGITAL EXHIBITION */
-  .lc-exhibit {
-    padding-block: clamp(4rem, 7vw, 6.5rem);
-    background: var(--chrome-silver);
+  .lc-hero__mobile-stage-spacer {
+    height: 260px;
   }
 
-  .lc-exhibit__head {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: flex-end;
-    gap: 1.5rem;
-    padding-bottom: 1.5rem;
-    margin-bottom: 2.5rem;
-    border-bottom: 1.5px solid var(--chrome-obsidian);
-  }
-
-  .lc-exhibit__head h2 {
-    margin: 0.25rem 0 0;
-    font-size: var(--text-3xl);
-    font-weight: 900;
-  }
-
-  .lc-exhibit__tabs {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.45rem;
-  }
-
-  .lc-tab {
-    display: inline-flex;
-    align-items: baseline;
-    gap: 0.4rem;
-    padding: 0.55rem 0.95rem;
-    border: 1px solid var(--chrome-obsidian);
-    background: transparent;
-    font-size: 0.86rem;
-    font-weight: 700;
-    cursor: pointer;
-    transition: background-color 200ms ease, color 200ms ease;
-  }
-
-  .lc-tab.is-active,
-  .lc-tab:hover {
-    background: var(--chrome-obsidian);
-    color: var(--chrome-white);
-  }
-
-  .lc-exhibit__stage {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 3rem;
-    align-items: center;
-  }
-
-  @media (min-width: 960px) {
-    .lc-exhibit__stage {
-      grid-template-columns: 1.15fr 0.85fr;
+  @media (min-width: 860px) {
+    .lc-hero__mobile-stage-spacer {
+      display: none;
     }
   }
 
-  .lc-exhibit__badge {
-    display: flex;
-    align-items: center;
-    gap: 0.85rem;
-    font-size: 0.78rem;
-    margin-bottom: 1rem;
+  /* SCENE 02: SEAMLESS OBSIDIAN-CHROME GALLERY */
+  .lc-gallery {
+    background: linear-gradient(180deg, #15151A 0%, #1B1B22 100%);
+    color: var(--chrome-white);
+    padding-block: clamp(4rem, 7vw, 6.5rem);
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
   }
 
-  .lc-exhibit__name {
-    margin: 0 0 1rem;
-    font-size: clamp(2.8rem, 6.5vw, 5.2rem);
-    font-weight: 900;
-    line-height: 1;
-    letter-spacing: -0.04em;
-  }
-
-  .lc-exhibit__reason {
-    margin: 0 0 1.75rem;
-    font-size: 1.02rem;
-    color: var(--ink-secondary);
-    max-width: 54ch;
-  }
-
-  .lc-exhibit__actions {
+  .lc-gallery__head {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.65rem;
-  }
-
-  .lc-exhibit__right {
-    background: var(--chrome-white);
-    border-top: 3px solid var(--chrome-violet);
-    padding: 2rem;
-  }
-
-  .lc-spec-giant {
-    padding-bottom: 1.25rem;
-    margin-bottom: 1.25rem;
-    border-bottom: var(--stroke-1);
-  }
-
-  .lc-spec-giant span,
-  .lc-spec-row span,
-  .lc-spec-coupon > span {
-    display: block;
-    font-size: 0.72rem;
-    margin-bottom: 0.25rem;
-  }
-
-  .lc-spec-giant strong {
-    font-size: clamp(3rem, 5vw, 4.5rem);
-    font-weight: 900;
-    line-height: 1;
-    color: var(--chrome-violet);
-  }
-
-  .lc-spec-giant small {
-    font-size: 1.1rem;
-    color: var(--chrome-obsidian);
-  }
-
-  .lc-spec-row {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
+    justify-content: space-between;
+    align-items: baseline;
     gap: 1rem;
-    padding-bottom: 1.25rem;
-    margin-bottom: 1.25rem;
-    border-bottom: var(--stroke-1);
+    padding-bottom: 1.5rem;
+    margin-bottom: 2.5rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
   }
 
-  .lc-spec-row strong {
-    font-size: 1.6rem;
-    font-weight: 900;
+  .lc-gallery__eyebrow {
+    font-size: 0.74rem;
+    letter-spacing: 0.16em;
+    color: var(--chrome-violet);
   }
 
-  .lc-coupon-inline {
+  .lc-gallery__head h2 {
+    margin: 0.3rem 0 0;
+    font-size: clamp(1.8rem, 3.2vw, 2.75rem);
+    font-weight: 600;
+    letter-spacing: 0.01em;
+  }
+
+  .lc-gallery__note {
+    margin: 0;
+    font-size: 0.84rem;
+    color: var(--chrome-gray);
+  }
+
+  .lc-gallery__layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    align-items: start;
+  }
+
+  @media (min-width: 960px) {
+    .lc-gallery__layout {
+      grid-template-columns: 340px 1fr;
+      gap: 4rem;
+    }
+  }
+
+  .lc-gallery__rail {
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  .lc-rail-item {
+    display: grid;
+    grid-template-columns: 36px 1fr auto;
+    align-items: baseline;
+    gap: 0.75rem;
+    padding: 1.1rem 0.65rem;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    color: rgba(233, 233, 231, 0.62);
+    text-align: left;
+    cursor: pointer;
+    position: relative;
+    transition: color 220ms ease, padding-left 260ms var(--ease-liquid), background-color 220ms ease;
+  }
+
+  .lc-rail-item::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 0;
+    background: var(--chrome-violet);
+    transition: width 240ms var(--ease-liquid);
+  }
+
+  .lc-rail-item.is-active,
+  .lc-rail-item:hover {
+    color: var(--chrome-white);
+    padding-left: 1.15rem;
+    background: rgba(255, 255, 255, 0.04);
+  }
+
+  .lc-rail-item.is-active::before {
+    width: 3px;
+  }
+
+  .lc-rail-item__num {
+    font-size: 0.78rem;
+    color: var(--chrome-violet);
+  }
+
+  .lc-rail-item__name {
+    font-size: 1.08rem;
+    font-weight: 600;
+  }
+
+  .lc-rail-item__meta {
+    font-size: 0.76rem;
+    opacity: 0.72;
+  }
+
+  .lc-gallery__stage {
+    padding: clamp(1.5rem, 3vw, 2.75rem);
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  .lc-stage-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.76rem;
+    margin-bottom: 1.4rem;
+  }
+
+  .lc-stage-badge {
+    padding: 0.2rem 0.6rem;
+    background: var(--chrome-violet);
+    color: var(--chrome-white);
+    font-weight: 600;
+  }
+
+  .lc-stage-hero {
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
-    gap: 0.75rem;
-    margin-top: 0.4rem;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
   }
 
-  .lc-coupon-inline code {
-    font-size: 1.2rem;
-    font-weight: 900;
-    color: var(--chrome-violet);
-    letter-spacing: 0.06em;
+  .lc-stage-name {
+    margin: 0;
+    font-size: clamp(2.2rem, 4.5vw, 3.6rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  .lc-stage-price strong {
+    font-size: clamp(2.4rem, 4vw, 3.4rem);
+    font-weight: 700;
+    color: var(--chrome-white);
+  }
+
+  .lc-stage-price span {
+    font-size: 0.86rem;
+    color: var(--chrome-gray);
+    margin-left: 0.35rem;
+  }
+
+  .lc-stage-reason {
+    margin: 0 0 2rem;
+    color: rgba(233, 233, 231, 0.78);
+    font-size: 0.98rem;
+    line-height: 1.85;
+    max-width: 56ch;
+  }
+
+  .lc-stage-specs {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1.25rem;
+    padding-block: 1.25rem;
+    margin-bottom: 2rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  .lc-stage-specs small {
+    display: block;
+    font-size: 0.7rem;
+    color: var(--chrome-gray);
+    margin-bottom: 0.3rem;
+  }
+
+  .lc-stage-specs strong {
+    font-size: 1.25rem;
+    font-weight: 600;
+  }
+
+  .lc-stage-coupon {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+
+  .lc-stage-coupon code {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #9E8FFF;
+  }
+
+  .lc-stage-coupon button {
+    background: rgba(255, 255, 255, 0.12);
+    border: none;
+    color: var(--chrome-white);
+    padding: 0.2rem 0.55rem;
+    font-size: 0.74rem;
+    cursor: pointer;
+  }
+
+  .lc-stage-coupon button:hover {
+    background: var(--chrome-violet);
+  }
+
+  .lc-stage-coupon span {
+    font-size: 0.72rem;
+    color: #9E8FFF;
+  }
+
+  .lc-stage-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  /* ARCHITECTURAL TRANSITION BRIDGE */
+  .lc-bridge {
+    height: 72px;
+    background: linear-gradient(180deg, #1B1B22 0%, #FFFFFF 100%);
   }
 
   /* SCENE 03: OPEN-SPACE SEQUENCE */
@@ -653,27 +777,27 @@ const homeSchema = [
     grid-template-columns: 1fr;
     gap: 1rem;
     align-items: center;
-    padding-block: 1.5rem;
+    padding-block: 1.45rem;
     border-bottom: var(--stroke-1);
   }
 
   @media (min-width: 1024px) {
     .lc-seq__row {
-      grid-template-columns: 70px 1.5fr 170px 210px 180px;
+      grid-template-columns: 68px 1.5fr 170px 210px 180px;
     }
   }
 
   .lc-seq__num {
-    font-size: 2.3rem;
-    font-weight: 900;
+    font-size: 2rem;
+    font-weight: 700;
     color: var(--chrome-violet);
     line-height: 1;
   }
 
   .lc-seq__info h3 {
     margin: 0 0 0.2rem;
-    font-size: 1.35rem;
-    font-weight: 900;
+    font-size: 1.22rem;
+    font-weight: 600;
   }
 
   .lc-seq__info p {
@@ -688,7 +812,7 @@ const homeSchema = [
   }
 
   .lc-seq__metrics strong {
-    font-size: 1.15rem;
+    font-size: 1.1rem;
   }
 
   .lc-seq__cta {
@@ -699,14 +823,11 @@ const homeSchema = [
 
   .lc-text-link {
     font-size: 0.82rem;
-    font-weight: 700;
+    font-weight: 600;
     color: var(--chrome-violet);
   }
 
-  /* SCENE 04: VIOLET WORKBENCH WRAPPER */
-  .lc-violet-wb {
-    color: var(--chrome-obsidian);
-  }
+  .lc-violet-wb { color: var(--chrome-obsidian); }
 
   /* SCENE 05: MAGAZINE */
   .lc-mag {
@@ -716,15 +837,13 @@ const homeSchema = [
   }
 
   @media (min-width: 1024px) {
-    .lc-mag {
-      grid-template-columns: 1.1fr 1fr;
-    }
+    .lc-mag { grid-template-columns: 1.1fr 1fr; }
   }
 
   .lc-mag__lead {
     padding: 2.25rem;
     background: var(--chrome-white);
-    border-top: 3px solid var(--chrome-obsidian);
+    border-top: 2px solid var(--chrome-obsidian);
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -733,15 +852,12 @@ const homeSchema = [
 
   .lc-mag__lead h3 {
     margin: 0;
-    font-size: var(--text-2xl);
-    font-weight: 900;
-    line-height: 1.25;
+    font-size: clamp(1.4rem, 2.2vw, 1.95rem);
+    font-weight: 600;
+    line-height: 1.35;
   }
 
-  .lc-mag__grid {
-    display: flex;
-    flex-direction: column;
-  }
+  .lc-mag__grid { display: flex; flex-direction: column; }
 
   .lc-mag__item {
     padding: 1.1rem 0;
@@ -749,20 +865,15 @@ const homeSchema = [
     transition: padding-left 220ms var(--ease-liquid);
   }
 
-  .lc-mag__item:hover {
-    padding-left: 0.75rem;
-  }
+  .lc-mag__item:hover { padding-left: 0.75rem; }
 
   .lc-mag__item h4 {
-    margin: 0.25rem 0 0.25rem;
-    font-size: 1.15rem;
-    font-weight: 800;
+    margin: 0.25rem 0;
+    font-size: 1.1rem;
+    font-weight: 600;
   }
 
-  .lc-mag__item p {
-    margin: 0;
-    font-size: 0.86rem;
-  }
+  .lc-mag__item p { margin: 0; font-size: 0.86rem; }
 
   /* SCENE 06: EXPLORE */
   .lc-explore-grid {
@@ -772,59 +883,32 @@ const homeSchema = [
   }
 
   @media (min-width: 900px) {
-    .lc-explore-grid {
-      grid-template-columns: 1fr 1fr;
-    }
+    .lc-explore-grid { grid-template-columns: 1fr 1fr; }
   }
 
-  .lc-open-list {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-
-  .lc-open-list li {
-    border-bottom: var(--stroke-1);
-  }
-
+  .lc-open-list { list-style: none; margin: 0; padding: 0; }
+  .lc-open-list li { border-bottom: var(--stroke-1); }
   .lc-open-list a {
     display: flex;
     justify-content: space-between;
     padding: 0.85rem 0;
-    font-weight: 700;
-    font-size: 0.96rem;
+    font-weight: 500;
+    font-size: 0.95rem;
     transition: padding-left 200ms var(--ease-liquid), color 180ms ease;
   }
+  .lc-open-list a:hover { padding-left: 0.6rem; color: var(--chrome-violet); }
 
-  .lc-open-list a:hover {
-    padding-left: 0.6rem;
-    color: var(--chrome-violet);
-  }
-
-  .lc-big-links {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-  }
-
+  .lc-big-links { display: flex; flex-direction: column; gap: 0.5rem; }
   .lc-big-links a {
     display: flex;
     justify-content: space-between;
     align-items: baseline;
-    padding: 0.8rem 1rem;
+    padding: 0.85rem 1.1rem;
     background: var(--chrome-silver);
-    font-size: 1.25rem;
-    font-weight: 900;
+    font-size: 1.15rem;
+    font-weight: 600;
     transition: background-color 200ms ease, color 200ms ease;
   }
-
-  .lc-big-links a:hover {
-    background: var(--chrome-violet);
-    color: var(--chrome-white);
-  }
-
-  .lc-big-links span {
-    font-family: var(--font-mono);
-    font-size: 0.9rem;
-  }
+  .lc-big-links a:hover { background: var(--chrome-violet); color: var(--chrome-white); }
+  .lc-big-links span { font-family: var(--font-mono); font-size: 0.86rem; }
 </style>

@@ -1,11 +1,9 @@
 /**
- * CHAtizi LIQUID CHROME — Real-Time GLSL Liquid Metal Sculpture (Three.js)
- * Features:
- * - Procedural 3D Simplex Noise vertex morphing + harmonic sculpture folds
- * - Custom Fresnel Liquid Chrome + Surreal Blue-Violet (#4D31FF) studio reflection shader
- * - Real-time pointer-driven local deformation & reflection angle shift
- * - Click shockwave pulse & 01-06 brand harmonic state morphing
- * - Scroll-driven geometric expansion, mobile LOD, viewport pause & clean disposal
+ * CHAtizi LIQUID CHROME — Art-Directed 3D Liquid Metal Ribbon Sculpture (Three.js + GLSL)
+ * - Slender, open-air TorusKnot / Möbius-inspired liquid chrome sculpture (replaces bloated sphere)
+ * - Strictly positioned in the right-side safe zone on desktop (never blocks left text/CTAs)
+ * - Controlled fluid vertex displacement & refined studio chrome + subtle #4D31FF Fresnel rim
+ * - Dedicated mobile camera/scale/position, viewport pause & clean WebGL disposal
  */
 import * as THREE from 'three';
 
@@ -24,11 +22,9 @@ const VERTEX_SHADER = /* glsl */ `
   uniform vec2 uMouse;
 
   varying vec3 vNormal;
-  varying vec3 vWorldPos;
   varying vec3 vViewDir;
   varying float vDisp;
 
-  // Compact 3D Simplex Noise
   vec4 permute(vec4 x) { return mod(((x * 34.0) + 1.0) * x, 289.0); }
   vec4 taylorInvSqrt(vec4 r) { return 1.79284291400159 - 0.85373472095314 * r; }
 
@@ -76,25 +72,18 @@ const VERTEX_SHADER = /* glsl */ `
   }
 
   float getDisplacement(vec3 p) {
-    float t = uTime * 0.42;
-    float n1 = snoise(p * uMorphFreq + vec3(t, -t * 0.6, t * 0.4));
-    float n2 = snoise(p * (uMorphFreq * 2.15) - vec3(t * 0.8, t * 0.5, -t * 0.7)) * 0.35;
-    float ridge = sin(p.y * 3.2 + uTime * 0.9 + uScroll * 2.5) * 0.14;
-    // Localized pointer attraction/ripple
-    vec3 mouse3 = vec3(uMouse.x * 1.6, uMouse.y * 1.6, 1.2);
-    float mDist = distance(p, mouse3);
-    float mPull = exp(-mDist * mDist * 0.9) * 0.28;
-    // Click shockwave
-    float shock = sin(length(p.xy) * 6.0 - uTime * 10.0) * uPulse * 0.18;
-    return (n1 + n2 + ridge) * uMorphAmp + mPull + shock;
+    float t = uTime * 0.32;
+    float n = snoise(p * uMorphFreq + vec3(t, -t * 0.5, t * 0.35));
+    float ripple = sin(p.y * 3.0 + uTime * 1.1 + uScroll * 1.8) * 0.035;
+    float pulseWave = sin(length(p.xy) * 5.0 - uTime * 8.0) * uPulse * 0.065;
+    return n * uMorphAmp + ripple + pulseWave;
   }
 
   void main() {
     float disp = getDisplacement(position);
     vec3 newPos = position + normal * disp;
 
-    // Approximate perturbed normal via finite difference
-    float eps = 0.02;
+    float eps = 0.015;
     vec3 tangent = normalize(cross(normal, abs(normal.y) < 0.99 ? vec3(0.0, 1.0, 0.0) : vec3(1.0, 0.0, 0.0)));
     vec3 bitangent = normalize(cross(normal, tangent));
     vec3 pT = position + tangent * eps;
@@ -104,7 +93,6 @@ const VERTEX_SHADER = /* glsl */ `
     vec3 computedNormal = normalize(cross(dT, dB));
 
     vec4 worldPos = modelMatrix * vec4(newPos, 1.0);
-    vWorldPos = worldPos.xyz;
     vNormal = normalize(mat3(modelMatrix) * computedNormal);
     vViewDir = normalize(cameraPosition - worldPos.xyz);
     vDisp = disp;
@@ -119,7 +107,6 @@ const FRAGMENT_SHADER = /* glsl */ `
   uniform vec2 uMouse;
 
   varying vec3 vNormal;
-  varying vec3 vWorldPos;
   varying vec3 vViewDir;
   varying float vDisp;
 
@@ -128,46 +115,38 @@ const FRAGMENT_SHADER = /* glsl */ `
     vec3 V = normalize(vViewDir);
     vec3 R = reflect(-V, N);
 
-    // Rotate reflection subtly with mouse for real-time studio light shift
-    float angle = uMouse.x * 0.65 + uTime * 0.12;
+    // Subtle studio reflection rotation with pointer
+    float angle = uMouse.x * 0.45 + uTime * 0.08;
     float ca = cos(angle);
     float sa = sin(angle);
     R.xz = mat2(ca, -sa, sa, ca) * R.xz;
 
-    // Procedural High-Fashion Studio Environment (Mirror White, Liquid Silver, Obsidian Bands)
     float y = R.y * 0.5 + 0.5;
-    float band1 = smoothstep(0.42, 0.52, y) - smoothstep(0.56, 0.66, y);
-    float band2 = smoothstep(0.76, 0.92, y);
-    float darkHorizon = smoothstep(0.18, 0.36, y) - smoothstep(0.36, 0.48, y);
+    // Controlled studio softbox bands (no overexposed white blowout)
+    float softboxTop = smoothstep(0.68, 0.88, y) * 0.72;
+    float softboxMid = (smoothstep(0.38, 0.47, y) - smoothstep(0.49, 0.58, y)) * 0.48;
+    float horizonShade = (smoothstep(0.20, 0.34, y) - smoothstep(0.34, 0.46, y)) * 0.55;
 
-    vec3 colObsidian = vec3(0.082, 0.082, 0.102);   // #15151A
-    vec3 colSilver   = vec3(0.914, 0.914, 0.906);   // #E9E9E7
-    vec3 colWhite    = vec3(1.0, 1.0, 1.0);         // #FFFFFF
-    vec3 colViolet   = vec3(0.302, 0.192, 1.0);     // #4D31FF
-    vec3 colGray     = vec3(0.537, 0.549, 0.596);   // #898C98
+    vec3 colObsidian = vec3(0.095, 0.098, 0.125);
+    vec3 colGray     = vec3(0.537, 0.549, 0.596);
+    vec3 colSilver   = vec3(0.875, 0.878, 0.890);
+    vec3 colWhite    = vec3(0.97, 0.97, 0.98);
+    vec3 colViolet   = vec3(0.302, 0.192, 1.0);
 
-    // Base Chrome Reflection
-    vec3 chrome = mix(colObsidian, colGray, smoothstep(0.0, 0.5, y));
-    chrome = mix(chrome, colSilver, smoothstep(0.45, 0.82, y));
-    chrome = mix(chrome, colWhite, band2 * 0.92 + band1 * 0.78);
-    chrome = mix(chrome, colObsidian * 0.6, darkHorizon * 0.75);
+    vec3 chrome = mix(colObsidian, colGray, smoothstep(0.05, 0.55, y));
+    chrome = mix(chrome, colSilver, smoothstep(0.50, 0.85, y));
+    chrome = mix(chrome, colWhite, softboxTop + softboxMid);
+    chrome = mix(chrome, colObsidian * 0.75, horizonShade);
 
-    // Sharp Studio Specular Rim Lights
-    vec3 L1 = normalize(vec3(2.2 + uMouse.x, 3.0 - uMouse.y, 2.5));
-    vec3 L2 = normalize(vec3(-3.0, -1.2, 2.0));
-    float spec1 = pow(max(dot(R, L1), 0.0), 42.0);
-    float spec2 = pow(max(dot(R, L2), 0.0), 18.0);
+    vec3 L1 = normalize(vec3(2.4 + uMouse.x * 0.8, 3.2 - uMouse.y * 0.6, 2.8));
+    float spec = pow(max(dot(R, L1), 0.0), 54.0);
 
-    // Fresnel Iridescent Blue-Violet Edge
-    float fresnel = pow(1.0 - max(dot(N, V), 0.0), 2.8);
+    // Delicate violet Fresnel rim accent (refined, never overpowering)
+    float fresnel = pow(1.0 - max(dot(N, V), 0.0), 3.4);
 
-    vec3 finalCol = chrome;
-    finalCol += colWhite * spec1 * 0.95;
-    finalCol += colViolet * spec2 * (0.55 + uVioletMix * 0.45);
-    finalCol = mix(finalCol, colViolet, fresnel * (0.55 + uVioletMix * 0.35));
-
-    // Subtle displacement depth contrast
-    finalCol *= (0.94 + vDisp * 0.22);
+    vec3 finalCol = chrome + colWhite * spec * 0.58;
+    finalCol = mix(finalCol, colViolet, fresnel * (0.36 + uVioletMix * 0.24));
+    finalCol *= (0.96 + vDisp * 0.15);
 
     gl_FragColor = vec4(finalCol, 1.0);
   }
@@ -190,8 +169,20 @@ export function mountLiquidChromeScene(container: HTMLElement): LiquidChromeHand
     return null;
   }
 
-  const isMobile = window.innerWidth < 768;
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 2));
+  const getLayout = () => {
+    const w = container.clientWidth || window.innerWidth;
+    const isMobile = w < 860;
+    return {
+      isMobile,
+      camZ: isMobile ? 6.4 : 5.6,
+      posX: isMobile ? 0 : 1.55,
+      posY: isMobile ? 0.15 : 0.05,
+      scale: isMobile ? 0.68 : 0.86,
+    };
+  };
+
+  let layout = getLayout();
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, layout.isMobile ? 1.5 : 2));
   renderer.setSize(container.clientWidth, container.clientHeight);
   renderer.setClearColor(0x000000, 0);
 
@@ -201,21 +192,22 @@ export function mountLiquidChromeScene(container: HTMLElement): LiquidChromeHand
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(
-    36,
+    34,
     container.clientWidth / Math.max(container.clientHeight, 1),
     0.1,
     100
   );
-  camera.position.set(0, 0, isMobile ? 6.2 : 5.2);
+  camera.position.set(0, 0, layout.camZ);
 
-  // High-detail icosahedron for smooth organic liquid chrome morphing
-  const detail = isMobile ? 48 : 80;
-  const geometry = new THREE.IcosahedronGeometry(1.58, detail);
+  // Sculptural slender TorusKnot ribbon (open negative space, continuous curves)
+  const tubularSegs = layout.isMobile ? 128 : 200;
+  const radialSegs = layout.isMobile ? 28 : 42;
+  const geometry = new THREE.TorusKnotGeometry(1.02, 0.23, tubularSegs, radialSegs, 2, 3);
 
   const uniforms = {
     uTime: { value: 0 },
-    uMorphFreq: { value: 1.05 },
-    uMorphAmp: { value: 0.34 },
+    uMorphFreq: { value: 1.15 },
+    uMorphAmp: { value: 0.095 },
     uPulse: { value: 0 },
     uScroll: { value: 0 },
     uVioletMix: { value: 0.35 },
@@ -229,16 +221,17 @@ export function mountLiquidChromeScene(container: HTMLElement): LiquidChromeHand
   });
 
   const mesh = new THREE.Mesh(geometry, material);
+  mesh.position.set(layout.posX, layout.posY, 0);
+  mesh.scale.setScalar(layout.scale);
   scene.add(mesh);
 
-  // Brand-specific sculpture morph presets (01-06)
   const BRAND_PRESETS = [
-    { freq: 1.08, amp: 0.36, violet: 0.55 }, // 01 光年梯
-    { freq: 1.25, amp: 0.32, violet: 0.35 }, // 02 极连云
-    { freq: 0.88, amp: 0.42, violet: 0.25 }, // 03 快狸
-    { freq: 1.42, amp: 0.28, violet: 0.40 }, // 04 速界
-    { freq: 1.65, amp: 0.38, violet: 0.72 }, // 05 边缘节点
-    { freq: 0.96, amp: 0.30, violet: 0.20 }, // 06 可信云
+    { freq: 1.15, amp: 0.095, violet: 0.45 },
+    { freq: 1.32, amp: 0.085, violet: 0.30 },
+    { freq: 0.95, amp: 0.105, violet: 0.22 },
+    { freq: 1.42, amp: 0.080, violet: 0.36 },
+    { freq: 1.55, amp: 0.110, violet: 0.62 },
+    { freq: 1.05, amp: 0.085, violet: 0.20 },
   ];
 
   let targetFreq = BRAND_PRESETS[0].freq;
@@ -258,16 +251,18 @@ export function mountLiquidChromeScene(container: HTMLElement): LiquidChromeHand
   };
 
   const onClick = () => {
-    if (!reduced) pulseVal = 1.0;
+    if (!reduced) pulseVal = 0.85;
   };
 
   const onScroll = () => {
-    scrollTarget = Math.min(Math.max(window.scrollY / Math.max(window.innerHeight, 1), 0), 2);
+    scrollTarget = Math.min(Math.max(window.scrollY / Math.max(window.innerHeight, 1), 0), 1.5);
   };
 
   const onResize = () => {
     if (!container.clientWidth || !container.clientHeight) return;
+    layout = getLayout();
     camera.aspect = container.clientWidth / container.clientHeight;
+    camera.position.z = layout.camZ;
     camera.updateProjectionMatrix();
     renderer.setSize(container.clientWidth, container.clientHeight);
   };
@@ -294,21 +289,25 @@ export function mountLiquidChromeScene(container: HTMLElement): LiquidChromeHand
       uniforms.uTime.value += dt;
     }
 
-    uniforms.uMouse.value.x += (targetMouseX - uniforms.uMouse.value.x) * 0.08;
-    uniforms.uMouse.value.y += (targetMouseY - uniforms.uMouse.value.y) * 0.08;
-    uniforms.uMorphFreq.value += (targetFreq - uniforms.uMorphFreq.value) * 0.06;
-    uniforms.uMorphAmp.value += (targetAmp - uniforms.uMorphAmp.value) * 0.06;
-    uniforms.uVioletMix.value += (targetViolet - uniforms.uVioletMix.value) * 0.06;
-    uniforms.uScroll.value += (scrollTarget - uniforms.uScroll.value) * 0.08;
+    uniforms.uMouse.value.x += (targetMouseX - uniforms.uMouse.value.x) * 0.06;
+    uniforms.uMouse.value.y += (targetMouseY - uniforms.uMouse.value.y) * 0.06;
+    uniforms.uMorphFreq.value += (targetFreq - uniforms.uMorphFreq.value) * 0.05;
+    uniforms.uMorphAmp.value += (targetAmp - uniforms.uMorphAmp.value) * 0.05;
+    uniforms.uVioletMix.value += (targetViolet - uniforms.uVioletMix.value) * 0.05;
+    uniforms.uScroll.value += (scrollTarget - uniforms.uScroll.value) * 0.07;
 
-    pulseVal *= 0.92;
+    pulseVal *= 0.91;
     uniforms.uPulse.value = pulseVal;
 
-    // Spatial rotation & scroll scale response
-    mesh.rotation.y += reduced ? 0 : 0.0035 + uniforms.uMouse.value.x * 0.006;
-    mesh.rotation.x += (uniforms.uMouse.value.y * 0.35 - mesh.rotation.x) * 0.05;
-    const s = 1 + uniforms.uScroll.value * 0.16;
-    mesh.scale.setScalar(s);
+    // Clamped safe-zone position (never drifts into left text column)
+    const safeOffsetX = layout.isMobile ? 0 : uniforms.uMouse.value.x * 0.14;
+    const safeOffsetY = uniforms.uMouse.value.y * 0.12 - uniforms.uScroll.value * 0.25;
+    mesh.position.x += (layout.posX + safeOffsetX - mesh.position.x) * 0.08;
+    mesh.position.y += (layout.posY + safeOffsetY - mesh.position.y) * 0.08;
+
+    mesh.rotation.y += reduced ? 0 : 0.0028 + uniforms.uMouse.value.x * 0.003;
+    mesh.rotation.x += (uniforms.uMouse.value.y * 0.22 - mesh.rotation.x) * 0.05;
+    mesh.scale.setScalar(layout.scale * (1 - uniforms.uScroll.value * 0.08));
 
     renderer.render(scene, camera);
   };
@@ -321,10 +320,10 @@ export function mountLiquidChromeScene(container: HTMLElement): LiquidChromeHand
       targetFreq = preset.freq;
       targetAmp = preset.amp;
       targetViolet = preset.violet;
-      if (!reduced) pulseVal = 0.75;
+      if (!reduced) pulseVal = 0.65;
     },
     triggerPulse() {
-      if (!reduced) pulseVal = 1.0;
+      if (!reduced) pulseVal = 0.85;
     },
     destroy() {
       cancelAnimationFrame(rafId);

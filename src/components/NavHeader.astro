@@ -9,9 +9,10 @@ const navItems = [
 ];
 
 const currentPath = Astro.url.pathname;
+const isHome = currentPath === '/';
 ---
 
-<header class="lc-nav" id="lab-nav">
+<header class={`lc-nav ${isHome ? 'is-dark-surface' : ''}`} id="lab-nav" data-is-home={isHome ? '1' : '0'}>
   <div class="lab-container lc-nav__inner">
     <a href="/" class="lc-brand" aria-label="查梯子 cha.tizi 首页">
       <span class="lc-brand__orb" aria-hidden="true"></span>
@@ -37,7 +38,7 @@ const currentPath = Astro.url.pathname;
     <div class="lc-nav__actions">
       <button
         type="button"
-        class="lc-icon-btn"
+        class="lc-ghost-action"
         id="open-search-btn"
         aria-label="全站查询 (Ctrl+K)"
       >
@@ -47,7 +48,7 @@ const currentPath = Astro.url.pathname;
 
       <button
         type="button"
-        class="lc-icon-btn lc-motion-btn"
+        class="lc-ghost-action lc-motion-btn"
         id="toggle-motion-btn"
         aria-label="切换减少动画模式"
         aria-pressed="false"
@@ -57,7 +58,7 @@ const currentPath = Astro.url.pathname;
 
       <button
         type="button"
-        class="lc-menu-btn"
+        class="lc-menu-pill"
         id="open-menu-btn"
         aria-expanded="false"
         aria-controls="lab-menu-overlay"
@@ -78,7 +79,7 @@ const currentPath = Astro.url.pathname;
 >
   <div class="lab-container lc-menu__inner">
     <div class="lc-menu__top">
-      <span class="font-display" style="font-size:1.25rem;font-weight:800;letter-spacing:-0.02em;">
+      <span class="font-display" style="font-size:1.25rem;font-weight:700;letter-spacing:-0.02em;">
         cha.tizi <span style="color:var(--chrome-violet);">//</span> 查梯子
       </span>
       <button type="button" class="lc-menu__close" id="close-menu-btn">
@@ -121,21 +122,42 @@ const currentPath = Astro.url.pathname;
   </div>
 </div>
 
+<script>
+  function syncNavTheme() {
+    const nav = document.getElementById('lab-nav');
+    if (!nav || nav.dataset.isHome !== '1') return;
+    const onScroll = () => {
+      // Stay dark obsidian while over Scene 1 & Scene 2, switch to light silver below
+      const lightThreshold = window.innerHeight * 1.65;
+      nav.classList.toggle('is-dark-surface', window.scrollY < lightThreshold);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
+  document.addEventListener('astro:page-load', syncNavTheme);
+</script>
+
 <style>
   .lc-nav {
     position: sticky;
     top: 0;
     z-index: var(--z-nav);
     height: var(--nav-height);
-    background: rgba(233, 233, 231, 0.84);
-    backdrop-filter: blur(14px);
+    background: rgba(233, 233, 231, 0.86);
+    color: var(--chrome-obsidian);
+    backdrop-filter: blur(16px);
     border-bottom: 1px solid var(--chrome-hairline);
-    transition: height 240ms var(--ease-liquid), background-color 240ms ease;
+    transition: height 240ms var(--ease-liquid), background-color 320ms ease, color 320ms ease, border-color 320ms ease;
+  }
+
+  .lc-nav.is-dark-surface {
+    background: rgba(21, 21, 26, 0.78);
+    color: var(--chrome-white);
+    border-bottom-color: rgba(255, 255, 255, 0.1);
   }
 
   .lc-nav.is-compact {
     height: 60px;
-    background: rgba(233, 233, 231, 0.94);
   }
 
   .lc-nav__inner {
@@ -154,8 +176,8 @@ const currentPath = Astro.url.pathname;
   }
 
   .lc-brand__orb {
-    width: 22px;
-    height: 22px;
+    width: 20px;
+    height: 20px;
     border-radius: 50%;
     background: radial-gradient(circle at 30% 30%, #FFFFFF 0%, #898C98 48%, #4D31FF 100%);
     box-shadow: inset -2px -2px 5px rgba(21, 21, 26, 0.55);
@@ -163,23 +185,23 @@ const currentPath = Astro.url.pathname;
 
   .lc-brand__word {
     font-family: var(--font-display);
-    font-size: 1.15rem;
-    font-weight: 900;
+    font-size: 1.12rem;
+    font-weight: 800;
     letter-spacing: -0.03em;
   }
 
   .lc-brand__cn {
-    font-size: 0.82rem;
-    font-weight: 700;
-    color: var(--ink-secondary);
-    padding-left: 0.45rem;
-    border-left: 1px solid var(--chrome-hairline);
+    font-size: 0.8rem;
+    font-weight: 500;
+    opacity: 0.68;
+    padding-left: 0.5rem;
+    border-left: 1px solid currentColor;
   }
 
   .lc-nav__links {
     display: none;
     align-items: center;
-    gap: 1.6rem;
+    gap: 1.85rem;
   }
 
   @media (min-width: 1024px) {
@@ -190,9 +212,17 @@ const currentPath = Astro.url.pathname;
 
   .lc-nav__link {
     position: relative;
-    font-size: 0.9rem;
-    font-weight: 700;
-    padding-block: 0.3rem;
+    font-size: 0.88rem;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    opacity: 0.85;
+    padding-block: 0.25rem;
+    transition: opacity 180ms ease;
+  }
+
+  .lc-nav__link:hover,
+  .lc-nav__link.is-active {
+    opacity: 1;
   }
 
   .lc-nav__link::after {
@@ -200,12 +230,12 @@ const currentPath = Astro.url.pathname;
     position: absolute;
     left: 0;
     right: 0;
-    bottom: 0;
-    height: 2px;
+    bottom: -2px;
+    height: 1.5px;
     background: var(--chrome-violet);
     transform: scaleX(0);
     transform-origin: left;
-    transition: transform 240ms var(--ease-liquid);
+    transition: transform 260ms var(--ease-liquid);
   }
 
   .lc-nav__link:hover::after,
@@ -216,29 +246,33 @@ const currentPath = Astro.url.pathname;
   .lc-nav__actions {
     display: flex;
     align-items: center;
-    gap: 0.5rem;
+    gap: 0.75rem;
   }
 
-  .lc-icon-btn,
-  .lc-menu-btn {
+  .lc-ghost-action {
     display: inline-flex;
     align-items: center;
-    gap: 0.4rem;
-    height: 36px;
-    padding: 0 0.85rem;
-    border: 1px solid var(--chrome-obsidian);
+    gap: 0.35rem;
     background: transparent;
+    border: none;
+    color: inherit;
     font-size: 0.82rem;
-    font-weight: 700;
+    font-weight: 500;
+    opacity: 0.82;
     cursor: pointer;
+    padding: 0.35rem 0.45rem;
     white-space: nowrap;
-    transition: background-color 180ms ease, color 180ms ease;
+    transition: opacity 180ms ease;
   }
 
-  .lc-icon-btn kbd {
+  .lc-ghost-action:hover {
+    opacity: 1;
+  }
+
+  .lc-ghost-action kbd {
     font-family: var(--font-mono);
     font-size: 0.68rem;
-    opacity: 0.7;
+    opacity: 0.65;
   }
 
   .lc-motion-btn {
@@ -251,102 +285,92 @@ const currentPath = Astro.url.pathname;
     }
   }
 
-  .lc-menu-btn {
-    background: var(--chrome-obsidian);
-    color: var(--chrome-white);
+  .lc-menu-pill {
+    height: 34px;
+    padding: 0 1rem;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    background: transparent;
+    color: inherit;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease;
   }
 
-  .lc-menu-btn:hover {
+  .lc-menu-pill:hover {
     background: var(--chrome-violet);
     border-color: var(--chrome-violet);
-  }
-
-  .lc-icon-btn:hover {
-    background: var(--chrome-obsidian);
     color: var(--chrome-white);
   }
 
   /* Fullscreen Menu */
-  .lc-menu__inner {
-    padding-block: 2rem 4rem;
-  }
-
+  .lc-menu__inner { padding-block: 2rem 4rem; }
   .lc-menu__top {
     display: flex;
     justify-content: space-between;
     align-items: center;
     padding-bottom: 1.5rem;
     margin-bottom: 2.5rem;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
   }
-
   .lc-menu__close {
     background: var(--chrome-violet);
     color: var(--chrome-white);
     border: none;
     padding: 0.5rem 1.1rem;
     font-family: var(--font-mono);
-    font-weight: 700;
+    font-weight: 600;
     cursor: pointer;
   }
-
   .lc-menu__grid {
     display: grid;
     grid-template-columns: 1fr;
     gap: 3rem;
   }
-
   @media (min-width: 960px) {
-    .lc-menu__grid {
-      grid-template-columns: 1.3fr 1fr;
-    }
+    .lc-menu__grid { grid-template-columns: 1.3fr 1fr; }
   }
-
   .lc-menu__big {
     display: flex;
     align-items: baseline;
     gap: 1.4rem;
     padding: 0.85rem 0;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
-    font-size: clamp(1.8rem, 4vw, 3.2rem);
-    font-weight: 900;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    font-size: clamp(1.7rem, 3.6vw, 3rem);
+    font-weight: 600;
     transition: padding-left 260ms var(--ease-liquid), color 200ms ease;
   }
-
   .lc-menu__big:hover {
     padding-left: 1.2rem;
     color: var(--chrome-violet);
   }
-
   .lc-menu__big span:first-child {
-    font-size: 0.9rem;
+    font-size: 0.85rem;
     color: var(--chrome-gray);
   }
-
   .lc-menu__secondary {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
     gap: 2rem;
   }
-
   .lc-menu__secondary > div {
     display: flex;
     flex-direction: column;
     gap: 0.7rem;
   }
-
   .lc-menu__head {
     margin: 0 0 0.4rem;
-    font-size: 0.74rem;
+    font-size: 0.72rem;
     color: var(--chrome-violet);
-    letter-spacing: 0.12em;
+    letter-spacing: 0.14em;
   }
-
   .lc-menu__secondary a {
-    font-size: 0.95rem;
+    font-size: 0.94rem;
     color: var(--chrome-silver);
   }
-
   .lc-menu__secondary a:hover {
     color: var(--chrome-white);
     text-decoration: underline;
