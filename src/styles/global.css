@@ -355,14 +355,14 @@ select {
   font-size: 0.98rem;
 }
 
-.prose-lab a {
+.prose-lab a:not(.lab-btn) {
   color: var(--accent-vermilion-dark);
   text-decoration: underline;
   text-underline-offset: 3px;
   text-decoration-thickness: 1px;
 }
 
-.prose-lab a:hover {
+.prose-lab a:not(.lab-btn):hover {
   color: var(--ink-graphite);
   background: rgba(228, 54, 35, 0.1);
 }

@@ -383,22 +383,34 @@ const homeSchema = [
   </section>
 </BaseLayout>
 
-<script define:vars={{ homeProviders: providers.map((p) => ({ ...p, unitCost: getUnitCost(p) })) }}>
-  // Interactive Ranking Rows + Preview Sync + 3D Scene Plate Sync
-  let sceneHandle = null;
+<script>
+  import { mountIndexLabScene, type IndexLabSceneHandle } from '@webgl/IndexLabScene';
 
-  async function mountHomeScene() {
+  let sceneHandle: IndexLabSceneHandle | null = null;
+
+  function mountHomeScene() {
     const canvasHost = document.getElementById('index-lab-canvas');
     if (!canvasHost) return;
-    try {
-      const mod = await import('/src/webgl/IndexLabScene.ts');
-      sceneHandle?.destroy();
-      sceneHandle = mod.mountIndexLabScene(canvasHost);
-    } catch {
-      // Fallback already rendered in HTML
-    }
+    sceneHandle?.destroy();
+    sceneHandle = mountIndexLabScene(canvasHost);
   }
 
+  window.addEventListener('lab:highlight-plate', (e: Event) => {
+    const idx = (e as CustomEvent<number>).detail;
+    sceneHandle?.highlightPlate(idx);
+  });
+
+  document.addEventListener('astro:before-preparation', () => {
+    sceneHandle?.destroy();
+    sceneHandle = null;
+  });
+
+  document.addEventListener('astro:page-load', () => {
+    mountHomeScene();
+  });
+</script>
+
+<script define:vars={{ homeProviders: providers.map((p) => ({ ...p, unitCost: getUnitCost(p) })) }}>
   function bindRankingInteraction() {
     const rows = document.querySelectorAll('[data-rank-row]');
     const stageLabel = document.getElementById('stage-active-label');
@@ -443,7 +455,7 @@ const homeSchema = [
       if (rpCoupon) rpCoupon.textContent = p.coupon;
       if (rpReview) rpReview.setAttribute('href', p.assessmentPath);
 
-      sceneHandle?.highlightPlate(idx);
+      window.dispatchEvent(new CustomEvent('lab:highlight-plate', { detail: idx }));
     }
 
     rows.forEach((row, idx) => {
@@ -455,14 +467,8 @@ const homeSchema = [
     });
   }
 
-  document.addEventListener('astro:before-preparation', () => {
-    sceneHandle?.destroy();
-    sceneHandle = null;
-  });
-
   document.addEventListener('astro:page-load', () => {
     bindRankingInteraction();
-    mountHomeScene();
   });
 </script>
 
