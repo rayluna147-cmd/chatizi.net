@@ -9,7 +9,7 @@ import { getCollection } from 'astro:content';
 import { SITE_URL, buildBreadcrumbSchema } from '@lib/seo';
 
 const providers = getProviders();
-const notes = (await getCollection('notes', ({ data }) => !data.draft)).slice(0, 6);
+const notes = (await getCollection('notes', ({ data }) => !data.draft)).slice(0, 8);
 const comparisons = (await getCollection('comparisons', ({ data }) => !data.draft)).slice(0, 6);
 
 const homeSchema = [
@@ -31,74 +31,82 @@ const homeSchema = [
 
 <BaseLayout
   title="查梯子 CHAtizi — 机场推荐、品牌档案查询与套餐价格比较实验室"
-  description="查梯子（CHAtizi）INDEX LAB 动态索引实验室：提供真实机场推荐、六大合作品牌档案查询、折前月付价格与流量成本计算、2500字独立深度评测、客户端与网络百科。"
+  description="查梯子（CHAtizi）动态索引实验室：提供真实机场推荐、六大合作品牌档案查询、折前月付价格与流量成本计算、独立深度评测、客户端与网络百科。"
   jsonLd={homeSchema}
 >
-  <!-- 01. FULL-VIEWPORT SPATIAL HERO WITH FULL-BLEED 3D SCULPTURE -->
-  <section class="v2-hero">
-    <div id="index-lab-canvas" class="v2-hero__webgl" aria-label="三维机械档案索引装置"></div>
+  <!-- 01. SWISS POSTER & INTERACTIVE HARDWARE CONSOLE -->
+  <section class="folio-hero">
+    <div id="signal-field" class="folio-hero__canvas" aria-hidden="true"></div>
 
-    <div class="lab-container v2-hero__content">
-      <div class="v2-hero__top">
-        <div class="v2-hero__kicker font-mono">
-          <span class="v2-dot"></span>
-          <span>CHAtizi // INDEX LAB · 动态索引实验室</span>
+    <div class="lab-container folio-hero__inner">
+      <div class="folio-hero__masthead">
+        <div class="folio-hero__title-col">
+          <h1 class="folio-giant">查梯子</h1>
+          <p class="folio-sub">
+            机场推荐 · 真实月付套餐查询 · 六大品牌独立档案
+          </p>
         </div>
 
-        <div class="v2-hero__display font-display" aria-hidden="true">
-          <span class="kinetic-line"><span class="kinetic-line__inner">FIND.</span></span>
-          <span class="kinetic-line"><span class="kinetic-line__inner text-red">CHECK.</span></span>
-          <span class="kinetic-line"><span class="kinetic-line__inner">COMPARE.</span></span>
-        </div>
-
-        <h1 class="v2-hero__h1">
-          查清楚，再选择：机场推荐、真实品牌档案与套餐价格实验室
-        </h1>
-
-        <div class="v2-hero__cta">
-          <a href="/find/" class="lab-btn lab-btn--red" data-magnetic data-cursor="EXPLORE">
-            <span>进入机场推荐中心</span>
+        <div class="folio-hero__actions">
+          <a href="/find/" class="lab-btn lab-btn--red" data-magnetic data-cursor="查询">
+            <span>进入机场推荐</span>
             <span class="lab-btn__arrow">→</span>
           </a>
-          <a href="/directory/" class="lab-btn lab-btn--outline" data-magnetic data-cursor="ARCHIVES">
-            <span>品牌档案库</span>
-          </a>
-          <a href="/pricing/" class="lab-btn lab-btn--outline" data-magnetic data-cursor="PRICING">
-            <span>套餐价格对比</span>
+          <a href="/pricing/" class="lab-btn lab-btn--outline" data-magnetic data-cursor="算账">
+            <span>套餐价格计算</span>
           </a>
         </div>
       </div>
 
-      <!-- Interactive 01-06 Kinetic Dial + Live Floating HUD -->
-      <div class="v2-hero__bottom">
-        <div class="v2-dial" role="tablist" aria-label="交互式品牌三维索引切换">
-          {providers.map((p, i) => (
+      <!-- Tactile Hardware Selector Console (Dieter Rams inspired) -->
+      <div class="console-deck">
+        <div class="console-keys" role="tablist" aria-label="六大品牌实体切换键">
+          {providers.map((p, idx) => (
             <button
               type="button"
-              class={`v2-dial__btn font-mono ${i === 0 ? 'is-active' : ''}`}
-              data-hero-dial={i}
-              data-cursor={`IDX-0${p.rank}`}
+              class={`console-key ${idx === 0 ? 'is-active' : ''}`}
+              data-console-key={idx}
+              data-cursor={`0${p.rank}`}
             >
-              <span class="v2-dial__num">0{p.rank}</span>
-              <span class="v2-dial__name">{p.name}</span>
+              <span class="console-key__led" aria-hidden="true"></span>
+              <span class="console-key__num font-mono">0{p.rank}</span>
+              <span class="console-key__name">{p.name}</span>
+              <span class="console-key__price font-mono">¥{p.priceMonthly}</span>
             </button>
           ))}
         </div>
 
-        <div class="v2-hud" id="v2-hero-hud" data-tilt-card>
-          <div class="v2-hud__head font-mono">
-            <span id="hud-code" class="text-red">IDX-01 // 核心主推</span>
-            <span id="hud-unit">¥0.15/GB</span>
+        <div class="console-readout" id="console-readout" aria-live="polite">
+          <div class="cr-metric">
+            <span class="cr-label">当前检视品牌</span>
+            <strong id="cr-name" class="cr-big">{providers[0].name}</strong>
           </div>
-          <div class="v2-hud__main">
-            <div>
-              <strong id="hud-name" class="v2-hud__title">{providers[0].name}</strong>
-              <p id="hud-spec" class="font-mono text-muted" style="margin:0.15rem 0 0;font-size:0.84rem;">
-                折前 ¥{providers[0].priceMonthly}/月 · {providers[0].dataGB}GB · 优惠码 {providers[0].coupon}
-              </p>
+          <div class="cr-metric">
+            <span class="cr-label">折前月付</span>
+            <strong id="cr-price" class="cr-big font-display text-red">¥{providers[0].priceMonthly}</strong>
+          </div>
+          <div class="cr-metric">
+            <span class="cr-label">标称月流量</span>
+            <strong id="cr-gb" class="cr-big font-display">{providers[0].dataGB}<small>GB</small></strong>
+          </div>
+          <div class="cr-metric">
+            <span class="cr-label">纸面单价 / 优惠码</span>
+            <div class="cr-code-line font-mono">
+              <span id="cr-unit">¥{getUnitCost(providers[0]).toFixed(2)}/GB</span>
+              <span>·</span>
+              <strong id="cr-coupon" class="text-red">{providers[0].coupon}</strong>
             </div>
-            <a id="hud-link" href={providers[0].assessmentPath} class="lab-btn lab-btn--sm" data-cursor="READ">
-              评测 →
+          </div>
+          <div class="cr-go">
+            <a id="cr-review" href={providers[0].assessmentPath} class="lab-btn lab-btn--sm">读评测 →</a>
+            <a
+              id="cr-aff"
+              href={providers[0].affiliateUrl}
+              target="_blank"
+              rel="nofollow sponsored noopener noreferrer"
+              class="lab-btn lab-btn--red lab-btn--sm"
+            >
+              官网 ↗
             </a>
           </div>
         </div>
@@ -106,285 +114,210 @@ const homeSchema = [
     </div>
   </section>
 
-  <!-- INFINITE KINETIC TICKER MARQUEE -->
-  <div class="lab-marquee font-mono" aria-label="六大品牌实时参数滚动带">
-    <div class="lab-marquee__track">
-      {providers.map((p) => (
-        <a href={p.directoryPath} class="marquee-item">
-          <span class="text-red">0{p.rank}</span>
-          <strong>{p.name}</strong>
-          <span>¥{p.priceMonthly}/月</span>
-          <span>{p.dataGB}GB</span>
-          <span class="marquee-code">CODE: {p.coupon}</span>
-        </a>
-      ))}
-    </div>
-    <div class="lab-marquee__track" aria-hidden="true">
-      {providers.map((p) => (
-        <a href={p.directoryPath} class="marquee-item" tabindex="-1">
-          <span class="text-red">0{p.rank}</span>
-          <strong>{p.name}</strong>
-          <span>¥{p.priceMonthly}/月</span>
-          <span>{p.dataGB}GB</span>
-          <span class="marquee-code">CODE: {p.coupon}</span>
-        </a>
-      ))}
-    </div>
-  </div>
-
-  <!-- 02. FULL-BLEED VERMILION KINETIC QUERY BAND -->
-  <section class="v2-red-band" data-lab-reveal>
+  <!-- 02. HORIZONTAL FILING CABINET (6 EXPANDABLE VERTICAL BLADES) -->
+  <section class="cabinet-section" id="ranking-index">
     <div class="lab-container">
-      <div class="v2-red-band__grid">
-        <div>
-          <span class="font-mono" style="letter-spacing:0.16em;font-size:0.78rem;opacity:0.9;">
-            01 // INSTANT ARCHIVE LOOKUP
-          </span>
-          <h2 class="v2-red-band__title">搜品牌、搜预算、搜流量</h2>
-        </div>
-        <form action="/search/" method="get" class="v2-red-band__form">
-          <label for="hero-q" class="sr-only">搜索品牌、价格或网络关键词</label>
-          <input
-            type="search"
-            id="hero-q"
-            name="q"
-            placeholder="光年梯 / 15元 / 120GB / Clash Verge…"
-          />
-          <button type="submit" class="lab-btn" data-magnetic data-cursor="SEARCH">
-            立即检索 →
-          </button>
-        </form>
-      </div>
-    </div>
-  </section>
-
-  <!-- 03. DEEP GRAPHITE ARCHITECTURAL STAGE: 6-BRAND KINETIC SHOWCASE -->
-  <section class="v2-dark-stage" id="ranking-index">
-    <div class="lab-container">
-      <div class="v2-dark-head">
-        <div>
-          <span class="font-mono text-red" style="letter-spacing:0.15em;font-size:0.78rem;font-weight:700;">
-            02 // EDITORIAL INDEX 01—06
-          </span>
-          <h2>六大合作品牌综合推荐序列</h2>
-        </div>
-        <p class="font-mono" style="font-size:0.78rem;color:var(--metal-titanium);margin:0;">
-          固定编辑推荐顺序 · 悬停或点击展开档案
-        </p>
+      <div class="folio-bar">
+        <h2>六大合作品牌横向档案柜（01—06）</h2>
+        <span class="font-mono text-muted">点击或悬停任意档案页展开详情</span>
       </div>
 
-      <div class="v2-dark-split">
-        <div class="v2-rows" id="home-ranking-rows">
-          {providers.map((p, idx) => (
-            <article
-              class={`v2-row ${idx === 0 ? 'is-active' : ''}`}
-              data-rank-row={idx}
-              data-slug={p.slug}
-            >
-              <button
-                type="button"
-                class="v2-row__trigger"
-                aria-expanded={idx === 0 ? 'true' : 'false'}
-                data-cursor="INSPECT"
-              >
-                <span class="v2-row__num font-display">0{p.rank}</span>
-                <span class="v2-row__name">
-                  <strong>{p.name}</strong>
-                  <small class="font-mono">{p.tierLabel} · {p.code}</small>
-                </span>
-                <span class="v2-row__spec font-mono">
-                  <strong>¥{p.priceMonthly}/月</strong>
-                  <span>{p.dataGB}GB</span>
-                </span>
-                <span class="v2-row__plus font-mono">{idx === 0 ? '−' : '+'}</span>
-              </button>
+      <div class="cabinet" id="filing-cabinet">
+        {providers.map((p, idx) => (
+          <article
+            class={`blade ${idx === 0 ? 'is-open' : ''}`}
+            data-blade={idx}
+            data-cursor={`0${p.rank}`}
+          >
+            <button type="button" class="blade__spine" aria-expanded={idx === 0 ? 'true' : 'false'}>
+              <span class="blade__num font-display">0{p.rank}</span>
+              <span class="blade__vname">{p.name}</span>
+              <span class="blade__vprice font-mono">¥{p.priceMonthly}</span>
+            </button>
 
-              <div class={`fold-drawer ${idx === 0 ? 'is-open' : ''}`}>
-                <div class="fold-drawer__inner">
-                  <div class="v2-row__body">
-                    <p>{p.rankingReason}</p>
-                    <div class="v2-row__meta">
-                      <CouponCopy code={p.coupon} brandName={p.name} compact />
-                      <span class="font-mono" style="font-size:0.78rem;color:var(--metal-titanium);">
-                        标称单价 ¥{getUnitCost(p).toFixed(2)}/GB（折前）
-                      </span>
-                    </div>
-                    <div class="v2-row__actions">
-                      <AffiliateButton slug={p.slug} label={`前往 ${p.name} 官网`} size="sm" variant="red" />
-                      <a href={p.assessmentPath} class="v2-ghost-btn" data-cursor="REVIEW">深度评测 →</a>
-                      <a href={p.directoryPath} class="v2-ghost-btn" data-cursor="DOSSIER">品牌档案</a>
-                    </div>
-                  </div>
+            <div class="blade__panel">
+              <div class="blade__top font-mono">
+                <span>{p.code}</span>
+                <span class="text-red">{p.tierLabel}</span>
+              </div>
+
+              <h3 class="blade__title">{p.name}</h3>
+              <p class="blade__reason">{p.rankingReason}</p>
+
+              <div class="blade__nums font-mono">
+                <div>
+                  <small>折前月付</small>
+                  <strong class="text-red">¥{p.priceMonthly}/月</strong>
+                </div>
+                <div>
+                  <small>标称月流量</small>
+                  <strong>{p.dataGB} GB</strong>
+                </div>
+                <div>
+                  <small>标称单价</small>
+                  <strong>¥{getUnitCost(p).toFixed(2)}/GB</strong>
                 </div>
               </div>
-            </article>
-          ))}
-        </div>
 
-        <aside class="v2-dossier-wrap">
-          <div class="v2-dossier" id="ranking-preview" data-tilt-card>
-            <div class="v2-dossier__top font-mono">
-              <span id="rp-code" class="text-red">IDX-01</span>
-              <span id="rp-tier" class="lab-tag lab-tag--red">核心主推</span>
+              <div style="margin: 1rem 0;">
+                <CouponCopy code={p.coupon} brandName={p.name} compact />
+              </div>
+
+              <div class="blade__cta">
+                <AffiliateButton slug={p.slug} label={`前往 ${p.name} 官网`} size="sm" variant={p.rank === 1 ? 'red' : 'dark'} />
+                <a href={p.assessmentPath} class="lab-btn lab-btn--outline lab-btn--sm">深度评测</a>
+                <a href={p.directoryPath} class="lab-btn lab-btn--outline lab-btn--sm">档案</a>
+              </div>
             </div>
-            <img id="rp-logo" src={providers[0].logo} alt={`${providers[0].name} 档案标识`} width="112" height="112" />
-            <h3 id="rp-name">{providers[0].name}</h3>
-            <p id="rp-tagline">{providers[0].tagline}</p>
-            <dl class="v2-dossier__specs font-mono">
-              <div><dt>折前月付</dt><dd id="rp-price">¥{providers[0].priceMonthly}/月</dd></div>
-              <div><dt>标称月流量</dt><dd id="rp-gb">{providers[0].dataGB} GB</dd></div>
-              <div><dt>标称单价</dt><dd id="rp-unit">¥{getUnitCost(providers[0]).toFixed(2)}/GB</dd></div>
-              <div><dt>真实优惠码</dt><dd id="rp-coupon" class="text-red">{providers[0].coupon}</dd></div>
-            </dl>
-            <a id="rp-review-link" href={providers[0].assessmentPath} class="lab-btn lab-btn--red" style="width:100%;" data-cursor="READ">
-              进入独立深度评测 →
-            </a>
-          </div>
-        </aside>
+          </article>
+        ))}
       </div>
     </div>
   </section>
 
-  <!-- 04. TACTILE INTERACTIVE BUDGET & TRAFFIC WORKBENCH -->
-  <section class="lab-section lab-section--paper" data-lab-reveal>
+  <!-- 03. INTERACTIVE 2D COORDINATE PLANE (PRICE x TRAFFIC MATRIX) -->
+  <section class="matrix-section">
     <div class="lab-container">
-      <div class="section-index">
-        <div>
-          <span class="section-index__num">03 // INTERACTIVE WORKBENCH</span>
-          <h2 class="section-index__title">交互式预算与流量筛选工作台</h2>
+      <div class="folio-bar">
+        <h2>价格 × 流量二维坐标分布图</h2>
+        <span class="font-mono text-muted">横轴：折前月付（¥15—¥25） · 纵轴：标称月流量（50GB—120GB）</span>
+      </div>
+
+      <div class="coord-grid">
+        <div class="coord-plane" id="coord-plane">
+          <div class="coord-axis-y font-mono">
+            <span>120GB</span>
+            <span>100GB</span>
+            <span>60GB</span>
+            <span>50GB</span>
+          </div>
+          <div class="coord-canvas">
+            <div class="coord-hlines" aria-hidden="true">
+              <span></span><span></span><span></span><span></span>
+            </div>
+            {providers.map((p) => {
+              // Map price 15..25 -> left 14%..86%; dataGB 50..120 -> bottom 14%..86%
+              const leftPct = 14 + ((p.priceMonthly - 15) / 10) * 72 + (p.slug === 'sujie' ? 5 : 0);
+              const bottomPct = 14 + ((p.dataGB - 50) / 70) * 72 + (p.slug === 'sujie' ? 6 : 0);
+              return (
+                <a
+                  href={p.assessmentPath}
+                  class={`coord-pin ${p.rank === 1 ? 'is-primary' : ''}`}
+                  style={`left:${leftPct}%; bottom:${bottomPct}%;`}
+                  data-cursor={`${p.name} ¥${getUnitCost(p).toFixed(2)}/GB`}
+                >
+                  <span class="coord-pin__dot"></span>
+                  <span class="coord-pin__tag font-mono">
+                    0{p.rank} {p.name} · ¥{p.priceMonthly}/{p.dataGB}G
+                  </span>
+                </a>
+              );
+            })}
+          </div>
+          <div class="coord-axis-x font-mono">
+            <span>¥15/月</span>
+            <span>¥18/月</span>
+            <span>¥25/月</span>
+          </div>
         </div>
-        <span class="section-index__meta">自由重排 · 2—3 品牌同屏参数对比</span>
+
+        <div class="coord-legend">
+          <h3>怎么看这张坐标图？</h3>
+          <p class="text-muted">
+            越靠近<strong>左上角</strong>，代表月付价格越低、标称月流量越高（纸面流量性价比越高）。
+          </p>
+          <ul>
+            <li><strong>光年梯（¥18 / 120GB）</strong>位于最顶部高流量带，单价 0.15 元/GB。</li>
+            <li><strong>可信云（¥15 / 60GB）</strong>在 15 元垂直线上高于同价位 50GB 方案。</li>
+            <li><strong>边缘节点（¥25 / 100GB）</strong>位于右侧高标价位，下单前请重点核实官网线路与折后价。</li>
+          </ul>
+          <a href="/find/" class="lab-btn lab-btn--red lab-btn--sm" style="margin-top:0.75rem;">
+            进入完整筛选工作台 →
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04. SWISS BROADSHEET: REVIEWS, VERSUS & KNOWLEDGE -->
+  <section class="broadsheet-section">
+    <div class="lab-container">
+      <div class="broadsheet">
+        <!-- Column 1: Deep Reviews -->
+        <div class="bs-col">
+          <div class="bs-head">
+            <h2>独立深度评测</h2>
+            <a href="/assessment/" class="font-mono text-red">全部 6 篇 →</a>
+          </div>
+          <ol class="bs-list">
+            {providers.map((p) => (
+              <li>
+                <a href={p.assessmentPath}>
+                  <span class="font-mono text-red">0{p.rank}</span>
+                  <div>
+                    <strong>{p.name}机场评测（¥{p.priceMonthly}/{p.dataGB}GB）</strong>
+                    <small class="text-muted">{p.tagline}</small>
+                  </div>
+                </a>
+              </li>
+            ))}
+          </ol>
+        </div>
+
+        <!-- Column 2: Brand Comparisons -->
+        <div class="bs-col">
+          <div class="bs-head">
+            <h2>品牌横向对比</h2>
+            <a href="/versus/" class="font-mono text-red">全部 8 篇 →</a>
+          </div>
+          <ol class="bs-list">
+            {comparisons.map((c, i) => (
+              <li>
+                <a href={`/versus/${c.slug}/`}>
+                  <span class="font-mono text-red">V{i + 1}</span>
+                  <div>
+                    <strong>{c.data.title}</strong>
+                    <small class="text-muted">{c.data.verdictSummary}</small>
+                  </div>
+                </a>
+              </li>
+            ))}
+          </ol>
+        </div>
+
+        <!-- Column 3: Clients, Wiki & Notes -->
+        <div class="bs-col">
+          <div class="bs-head">
+            <h2>客户端 · 百科 · 笔记</h2>
+            <a href="/notes/" class="font-mono text-red">全部文章 →</a>
+          </div>
+          <div class="bs-shortcuts font-mono">
+            <a href="/clients/">客户端知识中心（8篇）→</a>
+            <a href="/wiki/">网络技术百科（12篇）→</a>
+            <a href="/find/cheap/">15元便宜机场专题 →</a>
+            <a href="/find/value/">性价比机场专题 →</a>
+          </div>
+          <ul class="bs-mini-list">
+            {notes.map((n) => (
+              <li>
+                <a href={`/notes/${n.slug}/`}>{n.data.title}</a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05. INTERACTIVE WORKBENCH & DISCLOSURE -->
+  <section class="lab-section lab-section--paper">
+    <div class="lab-container">
+      <div class="folio-bar">
+        <h2>交互式筛选与多品牌对比台</h2>
+        <span class="font-mono text-muted">实时计算 · 支持 2—3 品牌同屏对比</span>
       </div>
       <QueryWorkbench />
-    </div>
-  </section>
-
-  <!-- 05. ASYMMETRIC 3D-TILT DEEP REVIEW PUBLICATION -->
-  <section class="lab-section" data-lab-reveal>
-    <div class="lab-container">
-      <div class="section-index">
-        <div>
-          <span class="section-index__num">04 // ASSESSMENT PUBLICATION</span>
-          <h2 class="section-index__title">六大品牌独立深度评测</h2>
-        </div>
-        <a href="/assessment/" class="font-mono text-red" style="font-weight:700;">全部评测中心 →</a>
-      </div>
-
-      <div class="v2-pub">
-        <article class="v2-pub__flagship" data-tilt-card data-cursor="READ">
-          <div class="font-mono" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;">
-            <span class="lab-tag lab-tag--red">旗舰评测 // NO.01</span>
-            <span style="font-size:0.78rem;opacity:0.75;">18元/月 · 120GB · GNT80</span>
-          </div>
-          <h3>
-            <a href="/assessment/guangnianti/">光年梯机场评测：18元120GB套餐到底适合哪些用户？</a>
-          </h3>
-          <p>
-            当前六款真实月付方案中月流量最高、标称单位流量成本最低（0.15元/GB）。不编造测速图，用真实流量模型与同价位对照讲清选购边界。
-          </p>
-          <div style="display:flex;flex-wrap:wrap;gap:0.75rem;">
-            <a href="/assessment/guangnianti/" class="lab-btn lab-btn--red" data-magnetic>阅读完整评测 →</a>
-            <AffiliateButton slug="guangnianti" label="光年梯官网" variant="outline" />
-          </div>
-        </article>
-
-        <div class="v2-pub__side">
-          <article class="v2-pub__card" data-tilt-card data-cursor="READ">
-            <span class="font-mono text-red" style="font-size:0.75rem;font-weight:700;">NO.02 // 18元 100GB</span>
-            <h4><a href="/assessment/jilianyun/">极连云机场怎么样？100GB月付套餐与购买选择分析</a></h4>
-            <p class="text-muted">拆解百GB月付预算区间内与光年梯、边缘节点的真实取舍。</p>
-          </article>
-
-          <article class="v2-pub__card" data-tilt-card data-cursor="READ">
-            <span class="font-mono text-red" style="font-size:0.75rem;font-weight:700;">NO.03 // 15元 50GB</span>
-            <h4><a href="/assessment/kuaili/">快狸机场深度评测：15元50GB套餐的预算与流量取舍</a></h4>
-            <p class="text-muted">低至15元/月的入门门槛，50GB流量在日常办公与轻度视频下够不够用？</p>
-          </article>
-        </div>
-
-        <div class="v2-pub__strip">
-          <a href="/assessment/sujie/" class="v2-strip-row" data-cursor="READ">
-            <span class="font-mono text-red">04</span>
-            <strong>速界机场评测：低预算用户如何判断这款15元50GB套餐？</strong>
-            <span class="font-mono">→</span>
-          </a>
-          <a href="/assessment/edgenova/" class="v2-strip-row" data-cursor="READ">
-            <span class="font-mono text-red">05</span>
-            <strong>边缘节点机场评测：25元100GB套餐值得考虑吗？</strong>
-            <span class="font-mono">→</span>
-          </a>
-          <a href="/assessment/kexinyun/" class="v2-strip-row" data-cursor="READ">
-            <span class="font-mono text-red">06</span>
-            <strong>可信云机场评测：15元60GB套餐的实际选择价值</strong>
-            <span class="font-mono">→</span>
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 06. VERSUS & WIKI/CLIENTS -->
-  <section class="lab-section lab-section--white" data-lab-reveal>
-    <div class="lab-container">
-      <div class="section-index">
-        <div>
-          <span class="section-index__num">05 // VERSUS & KNOWLEDGE</span>
-          <h2 class="section-index__title">品牌横向对比与知识百科</h2>
-        </div>
-        <a href="/versus/" class="font-mono text-red" style="font-weight:700;">全部对比研究 →</a>
-      </div>
-
-      <div class="v2-versus-grid">
-        {comparisons.map((c, idx) => (
-          <a href={`/versus/${c.slug}/`} class="v2-vs-card" data-tilt-card data-cursor="COMPARE">
-            <span class="font-mono text-red" style="font-size:0.74rem;font-weight:700;">VS-0{idx + 1}</span>
-            <h3>{c.data.title}</h3>
-            <p class="text-muted">{c.data.verdictSummary}</p>
-          </a>
-        ))}
-      </div>
-
-      <div class="v2-knowledge-duo">
-        <a href="/clients/" class="v2-k-box" data-cursor="CLIENTS">
-          <span class="font-display v2-k-num">05</span>
-          <div>
-            <h3>客户端知识中心 →</h3>
-            <p class="text-muted">Clash Verge · Clash Meta · Shadowrocket · sing-box 全平台配置思路</p>
-          </div>
-        </a>
-        <a href="/wiki/" class="v2-k-box" data-cursor="WIKI">
-          <span class="font-display v2-k-num">06</span>
-          <div>
-            <h3>网络技术百科 →</h3>
-            <p class="text-muted">IPLC/IEPL · 流量倍率 · TUN 模式 · DNS 排错与账号安全</p>
-          </div>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- 07. LATEST NOTES & DISCLOSURE -->
-  <section class="lab-section" data-lab-reveal>
-    <div class="lab-container">
-      <div class="section-index">
-        <div>
-          <span class="section-index__num">06 // RESEARCH NOTES</span>
-          <h2 class="section-index__title">最新长尾选购研究</h2>
-        </div>
-        <a href="/notes/" class="font-mono text-red" style="font-weight:700;">全部 {notes.length}+ 篇笔记 →</a>
-      </div>
-
-      <div class="v2-notes">
-        {notes.map((n, i) => (
-          <a href={`/notes/${n.slug}/`} class="v2-note-row" data-cursor="READ">
-            <span class="font-mono text-red">N-{String(i + 1).padStart(2, '0')}</span>
-            <strong>{n.data.title}</strong>
-            <span class="lab-tag lab-tag--paper">{n.data.cluster}</span>
-          </a>
-        ))}
-      </div>
-
-      <div style="margin-top:2.5rem;">
+      <div style="margin-top:2rem;">
         <RankingDisclosure />
       </div>
     </div>
@@ -392,670 +325,667 @@ const homeSchema = [
 </BaseLayout>
 
 <script>
-  import { mountIndexLabScene, type IndexLabSceneHandle } from '@webgl/IndexLabScene';
+  import { mountSignalField, type SignalFieldHandle } from '@webgl/SignalFieldCanvas';
 
-  let sceneHandle: IndexLabSceneHandle | null = null;
+  let fieldHandle: SignalFieldHandle | null = null;
 
-  function mountHomeScene() {
-    const canvasHost = document.getElementById('index-lab-canvas');
-    if (!canvasHost) return;
-    sceneHandle?.destroy();
-    sceneHandle = mountIndexLabScene(canvasHost);
+  function bootField() {
+    const host = document.getElementById('signal-field');
+    if (!host) return;
+    fieldHandle?.destroy();
+    fieldHandle = mountSignalField(host);
   }
 
-  window.addEventListener('lab:highlight-plate', (e: Event) => {
+  window.addEventListener('lab:console-select', (e: Event) => {
     const idx = (e as CustomEvent<number>).detail;
-    sceneHandle?.highlightPlate(idx);
+    fieldHandle?.setBrandIndex(idx);
   });
 
   document.addEventListener('astro:before-preparation', () => {
-    sceneHandle?.destroy();
-    sceneHandle = null;
+    fieldHandle?.destroy();
+    fieldHandle = null;
   });
 
-  document.addEventListener('astro:page-load', () => {
-    mountHomeScene();
-  });
+  document.addEventListener('astro:page-load', bootField);
 </script>
 
-<script define:vars={{ homeProviders: providers.map((p) => ({ ...p, unitCost: getUnitCost(p) })) }}>
-  function bindInteractiveShowcase() {
-    const dials = document.querySelectorAll('[data-hero-dial]');
-    const hudCode = document.getElementById('hud-code');
-    const hudUnit = document.getElementById('hud-unit');
-    const hudName = document.getElementById('hud-name');
-    const hudSpec = document.getElementById('hud-spec');
-    const hudLink = document.getElementById('hud-link');
+<script define:vars={{ consoleProviders: providers.map((p) => ({ ...p, unitCost: getUnitCost(p) })) }}>
+  function bindV3Interactions() {
+    // 1. Hardware Console Keys
+    const keys = document.querySelectorAll('[data-console-key]');
+    const crName = document.getElementById('cr-name');
+    const crPrice = document.getElementById('cr-price');
+    const crGb = document.getElementById('cr-gb');
+    const crUnit = document.getElementById('cr-unit');
+    const crCoupon = document.getElementById('cr-coupon');
+    const crReview = document.getElementById('cr-review');
+    const crAff = document.getElementById('cr-aff');
 
-    function selectHeroBrand(idx) {
-      const p = homeProviders[idx];
+    function selectKey(idx) {
+      const p = consoleProviders[idx];
       if (!p) return;
-      dials.forEach((b, i) => b.classList.toggle('is-active', i === idx));
-      if (hudCode) hudCode.textContent = `${p.code} // ${p.tierLabel}`;
-      if (hudUnit) hudUnit.textContent = `¥${p.unitCost.toFixed(2)}/GB`;
-      if (hudName) hudName.textContent = p.name;
-      if (hudSpec) hudSpec.textContent = `折前 ¥${p.priceMonthly}/月 · ${p.dataGB}GB · 优惠码 ${p.coupon}`;
-      if (hudLink) hudLink.setAttribute('href', p.assessmentPath);
-      window.dispatchEvent(new CustomEvent('lab:highlight-plate', { detail: idx }));
+      keys.forEach((k, i) => k.classList.toggle('is-active', i === idx));
+      if (crName) crName.textContent = p.name;
+      if (crPrice) crPrice.textContent = `¥${p.priceMonthly}`;
+      if (crGb) crGb.innerHTML = `${p.dataGB}<small>GB</small>`;
+      if (crUnit) crUnit.textContent = `¥${p.unitCost.toFixed(2)}/GB`;
+      if (crCoupon) crCoupon.textContent = p.coupon;
+      if (crReview) crReview.setAttribute('href', p.assessmentPath);
+      if (crAff) crAff.setAttribute('href', p.affiliateUrl);
+      window.dispatchEvent(new CustomEvent('lab:console-select', { detail: idx }));
     }
 
-    dials.forEach((btn, idx) => {
-      btn.addEventListener('click', () => selectHeroBrand(idx));
+    keys.forEach((k, i) => {
+      k.addEventListener('click', () => selectKey(i));
       if (window.matchMedia('(pointer: fine)').matches) {
-        btn.addEventListener('mouseenter', () => selectHeroBrand(idx));
+        k.addEventListener('mouseenter', () => selectKey(i));
       }
     });
 
-    // Dark Stage Ranking Sync
-    const rows = document.querySelectorAll('[data-rank-row]');
-    const rpCode = document.getElementById('rp-code');
-    const rpTier = document.getElementById('rp-tier');
-    const rpLogo = document.getElementById('rp-logo');
-    const rpName = document.getElementById('rp-name');
-    const rpTagline = document.getElementById('rp-tagline');
-    const rpPrice = document.getElementById('rp-price');
-    const rpGb = document.getElementById('rp-gb');
-    const rpUnit = document.getElementById('rp-unit');
-    const rpCoupon = document.getElementById('rp-coupon');
-    const rpReview = document.getElementById('rp-review-link');
-
-    function activateRow(idx) {
-      const p = homeProviders[idx];
-      if (!p) return;
-      rows.forEach((r, i) => {
-        const active = i === idx;
-        r.classList.toggle('is-active', active);
-        r.querySelector('.fold-drawer')?.classList.toggle('is-open', active);
-        r.querySelector('.v2-row__trigger')?.setAttribute('aria-expanded', String(active));
-        const plus = r.querySelector('.v2-row__plus');
-        if (plus) plus.textContent = active ? '−' : '+';
+    // 2. Horizontal Filing Cabinet Blades
+    const blades = document.querySelectorAll('[data-blade]');
+    function openBlade(idx) {
+      blades.forEach((b, i) => {
+        const open = i === idx;
+        b.classList.toggle('is-open', open);
+        b.querySelector('.blade__spine')?.setAttribute('aria-expanded', String(open));
       });
-      if (rpCode) rpCode.textContent = p.code;
-      if (rpTier) rpTier.textContent = p.tierLabel;
-      if (rpLogo) {
-        rpLogo.setAttribute('src', p.logo);
-        rpLogo.setAttribute('alt', `${p.name} 档案标识`);
-      }
-      if (rpName) rpName.textContent = p.name;
-      if (rpTagline) rpTagline.textContent = p.tagline;
-      if (rpPrice) rpPrice.textContent = `¥${p.priceMonthly}/月`;
-      if (rpGb) rpGb.textContent = `${p.dataGB} GB`;
-      if (rpUnit) rpUnit.textContent = `¥${p.unitCost.toFixed(2)}/GB`;
-      if (rpCoupon) rpCoupon.textContent = p.coupon;
-      if (rpReview) rpReview.setAttribute('href', p.assessmentPath);
     }
-
-    rows.forEach((row, idx) => {
-      row.querySelector('.v2-row__trigger')?.addEventListener('click', () => activateRow(idx));
+    blades.forEach((b, i) => {
+      b.querySelector('.blade__spine')?.addEventListener('click', () => openBlade(i));
       if (window.matchMedia('(pointer: fine)').matches) {
-        row.addEventListener('mouseenter', () => activateRow(idx));
+        b.addEventListener('mouseenter', () => openBlade(i));
       }
     });
   }
 
-  document.addEventListener('astro:page-load', bindInteractiveShowcase);
+  document.addEventListener('astro:page-load', bindV3Interactions);
 </script>
 
 <style>
-  /* Full-Viewport Spatial Hero */
-  .v2-hero {
+  /* 01. Swiss Poster Hero + Hardware Console */
+  .folio-hero {
     position: relative;
     min-height: calc(100vh - var(--nav-height));
     display: flex;
     align-items: stretch;
+    border-bottom: var(--stroke-dark);
     overflow: hidden;
-    background:
-      radial-gradient(circle at 78% 36%, rgba(228, 54, 35, 0.12), transparent 52%),
-      var(--bg-ceramic);
   }
 
-  .v2-hero__webgl {
+  .folio-hero__canvas {
     position: absolute;
     inset: 0;
     z-index: 1;
-    pointer-events: none;
   }
 
-  .v2-hero__content {
+  .folio-hero__inner {
     position: relative;
     z-index: 2;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    padding-block: clamp(2rem, 5vh, 4rem) clamp(1.5rem, 4vh, 2.5rem);
+    padding-block: clamp(2rem, 6vh, 4.5rem) clamp(1.5rem, 4vh, 2.5rem);
     gap: 2.5rem;
+    pointer-events: none;
   }
 
-  .v2-hero__kicker {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.6rem;
-    font-size: 0.78rem;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    margin-bottom: 1.25rem;
+  .folio-hero__inner a,
+  .folio-hero__inner button,
+  .console-deck {
+    pointer-events: auto;
   }
 
-  .v2-dot {
-    width: 9px;
-    height: 9px;
-    background: var(--accent-vermilion);
-    border-radius: 50%;
-    box-shadow: 0 0 0 4px rgba(228, 54, 35, 0.22);
-  }
-
-  .v2-hero__display {
-    font-size: clamp(3.6rem, 9.5vw, 8.2rem);
-    font-weight: 900;
-    line-height: 0.88;
-    letter-spacing: -0.045em;
-    margin-bottom: 1.4rem;
-    max-width: 10ch;
-  }
-
-  .v2-hero__h1 {
-    margin: 0 0 1.6rem;
-    font-size: clamp(1.15rem, 1.9vw, 1.55rem);
-    font-weight: 800;
-    max-width: 34ch;
-    background: rgba(244, 242, 236, 0.78);
-    backdrop-filter: blur(6px);
-    display: inline-block;
-    padding: 0.35rem 0.65rem 0.35rem 0;
-  }
-
-  .v2-hero__cta {
+  .folio-hero__masthead {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.75rem;
-  }
-
-  .v2-hero__bottom {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 1.25rem;
-    align-items: end;
-  }
-
-  @media (min-width: 960px) {
-    .v2-hero__bottom {
-      grid-template-columns: 1fr 410px;
-    }
-  }
-
-  .v2-dial {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.45rem;
-  }
-
-  .v2-dial__btn {
-    display: inline-flex;
-    align-items: baseline;
-    gap: 0.45rem;
-    padding: 0.55rem 0.85rem;
-    border: 1px solid var(--ink-graphite);
-    background: rgba(244, 242, 236, 0.86);
-    backdrop-filter: blur(8px);
-    cursor: pointer;
-    font-size: 0.8rem;
-    transition: background-color 200ms ease, color 200ms ease, transform 200ms var(--ease-expo);
-  }
-
-  .v2-dial__btn:hover,
-  .v2-dial__btn.is-active {
-    background: var(--accent-vermilion);
-    border-color: var(--accent-vermilion);
-    color: var(--bg-white);
-    transform: translateY(-2px);
-  }
-
-  .v2-dial__num {
-    font-weight: 800;
-    opacity: 0.75;
-  }
-
-  .v2-hud {
-    background: rgba(255, 255, 255, 0.9);
-    backdrop-filter: blur(12px);
-    border: 1.5px solid var(--ink-graphite);
-    padding: 1.1rem 1.25rem;
-    box-shadow: 0 18px 40px rgba(32, 32, 30, 0.08);
-  }
-
-  .v2-hud__head {
-    display: flex;
     justify-content: space-between;
-    font-size: 0.74rem;
-    font-weight: 700;
-    padding-bottom: 0.55rem;
-    margin-bottom: 0.75rem;
-    border-bottom: var(--stroke-1);
+    align-items: flex-end;
+    gap: 2rem;
   }
 
-  .v2-hud__main {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-  }
-
-  .v2-hud__title {
-    font-size: 1.35rem;
+  .folio-giant {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: clamp(4.5rem, 15vw, 12.5rem);
     font-weight: 900;
-  }
-
-  /* Marquee */
-  .marquee-item {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.65rem;
-    font-size: 0.82rem;
-    color: var(--bg-ceramic);
-  }
-
-  .marquee-code {
-    padding: 0.12rem 0.45rem;
-    border: 1px solid rgba(244, 242, 236, 0.35);
-    font-size: 0.72rem;
-  }
-
-  /* Vermilion Red Band */
-  .v2-red-band {
-    background: var(--accent-vermilion);
-    color: var(--bg-white);
-    padding-block: clamp(2.5rem, 5vw, 4rem);
-  }
-
-  .v2-red-band__grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 1.5rem;
-    align-items: center;
-  }
-
-  @media (min-width: 900px) {
-    .v2-red-band__grid {
-      grid-template-columns: 0.9fr 1.1fr;
-    }
-  }
-
-  .v2-red-band__title {
-    margin: 0.35rem 0 0;
-    font-size: var(--text-3xl);
-    font-weight: 900;
-    line-height: 1.1;
-  }
-
-  .v2-red-band__form {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-  }
-
-  .v2-red-band__form input {
-    flex: 1 1 240px;
-    padding: 0.95rem 1.15rem;
-    border: 2px solid var(--ink-graphite);
-    background: var(--bg-white);
+    line-height: 0.9;
+    letter-spacing: -0.05em;
     color: var(--ink-graphite);
-    font-size: 1rem;
   }
 
-  /* Deep Graphite Architectural Stage */
-  .v2-dark-stage {
-    background: var(--ink-graphite);
-    color: var(--bg-ceramic);
-    padding-block: clamp(4rem, 7vw, 6.5rem);
+  .folio-sub {
+    margin: 1rem 0 0;
+    font-size: clamp(1rem, 1.6vw, 1.25rem);
+    font-weight: 700;
+    color: var(--ink-secondary);
   }
 
-  .v2-dark-head {
+  .folio-hero__actions {
     display: flex;
     flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 1rem;
-    padding-bottom: 1.25rem;
-    margin-bottom: 2.5rem;
-    border-bottom: 1px solid rgba(244, 242, 236, 0.2);
+    gap: 0.65rem;
   }
 
-  .v2-dark-head h2 {
-    margin: 0.35rem 0 0;
-    font-size: var(--text-3xl);
-    font-weight: 900;
+  /* Hardware Console Deck */
+  .console-deck {
+    background: rgba(244, 242, 236, 0.92);
+    backdrop-filter: blur(8px);
+    border: 1.5px solid var(--ink-graphite);
   }
 
-  .v2-dark-split {
+  .console-keys {
     display: grid;
-    grid-template-columns: 1fr;
-    gap: 3rem;
-    align-items: start;
+    grid-template-columns: repeat(2, 1fr);
+    border-bottom: 1.5px solid var(--ink-graphite);
   }
 
-  @media (min-width: 1024px) {
-    .v2-dark-split {
-      grid-template-columns: 1.35fr 0.85fr;
+  @media (min-width: 768px) {
+    .console-keys {
+      grid-template-columns: repeat(6, 1fr);
     }
   }
 
-  .v2-row {
-    border-bottom: 1px solid rgba(244, 242, 236, 0.16);
-    transition: background-color 240ms ease;
-  }
-
-  .v2-row.is-active {
-    background: rgba(255, 255, 255, 0.04);
-  }
-
-  .v2-row__trigger {
-    width: 100%;
-    display: grid;
-    grid-template-columns: 76px 1fr auto 28px;
+  .console-key {
+    display: flex;
     align-items: center;
-    gap: 1rem;
-    padding: 1.35rem 0.75rem;
+    gap: 0.45rem;
+    padding: 0.85rem 0.9rem;
     background: transparent;
     border: none;
-    color: inherit;
-    text-align: left;
+    border-right: var(--stroke-1);
+    border-bottom: var(--stroke-1);
     cursor: pointer;
-  }
-
-  .v2-row__num {
-    font-size: clamp(2.1rem, 3.5vw, 3.1rem);
-    font-weight: 900;
-    line-height: 1;
-    color: var(--accent-vermilion);
-  }
-
-  .v2-row__name {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .v2-row__name strong {
-    font-size: 1.35rem;
-    font-weight: 800;
-  }
-
-  .v2-row__name small {
-    font-size: 0.74rem;
-    color: var(--metal-titanium);
-  }
-
-  .v2-row__spec {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    font-size: 0.92rem;
-  }
-
-  .v2-row__body {
-    padding: 0 1rem 1.5rem 5.5rem;
-  }
-
-  .v2-row__body p {
-    margin: 0 0 1rem;
-    color: rgba(244, 242, 236, 0.8);
-    font-size: 0.94rem;
-  }
-
-  .v2-row__meta {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.85rem;
-    margin-bottom: 1rem;
-    color: var(--ink-graphite);
-  }
-
-  .v2-row__actions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.65rem;
-  }
-
-  .v2-ghost-btn {
-    display: inline-flex;
-    align-items: center;
-    padding: 0.5rem 0.95rem;
-    border: 1px solid rgba(244, 242, 236, 0.35);
-    color: var(--bg-ceramic);
-    font-size: 0.84rem;
-    font-weight: 700;
+    text-align: left;
     transition: background-color 180ms ease, color 180ms ease;
   }
 
-  .v2-ghost-btn:hover {
-    background: var(--bg-ceramic);
-    color: var(--ink-graphite);
-  }
-
-  .v2-dossier {
-    background: var(--bg-ceramic);
-    color: var(--ink-graphite);
-    padding: 1.75rem;
-    border: 2px solid var(--accent-vermilion);
-    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
-  }
-
-  @media (min-width: 1024px) {
-    .v2-dossier-wrap {
-      position: sticky;
-      top: 96px;
+  @media (min-width: 768px) {
+    .console-key {
+      border-bottom: none;
+    }
+    .console-key:last-child {
+      border-right: none;
     }
   }
 
-  .v2-dossier__top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 1rem;
-    font-weight: 700;
+  .console-key__led {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--border-hairline);
+    flex-shrink: 0;
   }
 
-  .v2-dossier h3 {
-    margin: 0.85rem 0 0.35rem;
-    font-size: 1.7rem;
-    font-weight: 900;
+  .console-key.is-active {
+    background: var(--ink-graphite);
+    color: var(--bg-ceramic);
   }
 
-  .v2-dossier p {
-    margin: 0;
-    color: var(--ink-secondary);
+  .console-key.is-active .console-key__led {
+    background: var(--accent-vermilion);
+    box-shadow: 0 0 8px var(--accent-vermilion);
+  }
+
+  .console-key__num {
+    font-size: 0.72rem;
+    opacity: 0.7;
+  }
+
+  .console-key__name {
+    font-weight: 800;
     font-size: 0.92rem;
   }
 
-  .v2-dossier__specs {
+  .console-key__price {
+    margin-left: auto;
+    font-size: 0.78rem;
+    opacity: 0.8;
+  }
+
+  .console-readout {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0.85rem;
-    margin: 1.25rem 0;
-    padding-block: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1rem;
+    padding: 1.15rem 1.25rem;
+    align-items: center;
+  }
+
+  .cr-label {
+    display: block;
+    font-size: 0.72rem;
+    color: var(--ink-secondary);
+    margin-bottom: 0.2rem;
+  }
+
+  .cr-big {
+    font-size: clamp(1.5rem, 2.5vw, 2.2rem);
+    font-weight: 900;
+    line-height: 1;
+  }
+
+  .cr-big small {
+    font-size: 0.9rem;
+    margin-left: 2px;
+  }
+
+  .cr-code-line {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.9rem;
+  }
+
+  .cr-go {
+    display: flex;
+    gap: 0.5rem;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+  }
+
+  /* Shared Folio Bar */
+  .folio-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    padding-bottom: 1rem;
+    margin-bottom: 2rem;
+    border-bottom: 1.5px solid var(--ink-graphite);
+  }
+
+  .folio-bar h2 {
+    margin: 0;
+    font-size: clamp(1.4rem, 2.6vw, 2.1rem);
+    font-weight: 900;
+  }
+
+  /* 02. Horizontal Filing Cabinet */
+  .cabinet-section {
+    padding-block: clamp(3.5rem, 6vw, 5.5rem);
+    border-bottom: var(--stroke-dark);
+    background: var(--bg-paper);
+  }
+
+  .cabinet {
+    display: flex;
+    flex-direction: column;
+    border: 1.5px solid var(--ink-graphite);
+    background: var(--bg-white);
+  }
+
+  @media (min-width: 1024px) {
+    .cabinet {
+      flex-direction: row;
+      min-height: 460px;
+    }
+  }
+
+  .blade {
+    display: flex;
+    flex-direction: column;
+    border-bottom: 1px solid var(--ink-graphite);
+    overflow: hidden;
+    transition: flex 460ms var(--ease-expo);
+  }
+
+  .blade:last-child {
+    border-bottom: none;
+  }
+
+  @media (min-width: 1024px) {
+    .blade {
+      flex-direction: row;
+      flex: 0 0 74px;
+      border-bottom: none;
+      border-right: 1px solid var(--ink-graphite);
+    }
+    .blade:last-child {
+      border-right: none;
+    }
+    .blade.is-open {
+      flex: 1 1 auto;
+    }
+  }
+
+  .blade__spine {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 1rem 1.1rem;
+    background: var(--bg-ceramic);
+    border: none;
+    cursor: pointer;
+    text-align: left;
+    flex-shrink: 0;
+  }
+
+  .blade.is-open .blade__spine {
+    background: var(--ink-graphite);
+    color: var(--bg-ceramic);
+  }
+
+  @media (min-width: 1024px) {
+    .blade__spine {
+      width: 74px;
+      flex-direction: column;
+      padding: 1.4rem 0.5rem;
+    }
+    .blade__vname {
+      writing-mode: vertical-rl;
+      letter-spacing: 0.25em;
+      font-weight: 800;
+      font-size: 1.05rem;
+    }
+  }
+
+  .blade__num {
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: var(--accent-vermilion);
+    line-height: 1;
+  }
+
+  .blade__vprice {
+    font-size: 0.78rem;
+  }
+
+  .blade__panel {
+    display: none;
+    padding: 1.75rem;
+    flex-direction: column;
+    justify-content: space-between;
+    min-width: 0;
+    flex: 1;
+  }
+
+  .blade.is-open .blade__panel {
+    display: flex;
+  }
+
+  .blade__top {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.76rem;
+    font-weight: 700;
+    padding-bottom: 0.65rem;
+    border-bottom: var(--stroke-1);
+  }
+
+  .blade__title {
+    margin: 1rem 0 0.5rem;
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
+    font-weight: 900;
+  }
+
+  .blade__reason {
+    margin: 0 0 1.25rem;
+    color: var(--ink-secondary);
+    font-size: 0.94rem;
+    max-width: 54ch;
+  }
+
+  .blade__nums {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    padding-block: 0.9rem;
     border-top: var(--stroke-1);
     border-bottom: var(--stroke-1);
   }
 
-  .v2-dossier__specs dt {
+  .blade__nums small {
+    display: block;
     font-size: 0.7rem;
     color: var(--ink-secondary);
   }
 
-  .v2-dossier__specs dd {
-    margin: 0.2rem 0 0;
-    font-size: 1.05rem;
-    font-weight: 800;
+  .blade__nums strong {
+    font-size: 1.15rem;
   }
 
-  /* 3D Tilt Publication */
-  .v2-pub {
+  .blade__cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+  }
+
+  /* 03. 2D Coordinate Plane */
+  .matrix-section {
+    padding-block: clamp(3.5rem, 6vw, 5.5rem);
+    border-bottom: var(--stroke-dark);
+    background: var(--bg-white);
+  }
+
+  .coord-grid {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 1.75rem;
+    gap: 2.5rem;
+    align-items: center;
   }
 
-  @media (min-width: 1024px) {
-    .v2-pub {
-      grid-template-columns: 1.25fr 1fr;
+  @media (min-width: 960px) {
+    .coord-grid {
+      grid-template-columns: 1.45fr 0.75fr;
     }
   }
 
-  .v2-pub__flagship {
-    background: var(--bg-white);
-    border: 2px solid var(--ink-graphite);
-    padding: 2.25rem;
+  .coord-plane {
+    display: grid;
+    grid-template-columns: 56px 1fr;
+    grid-template-rows: 340px 32px;
+    gap: 0.5rem;
+  }
+
+  .coord-axis-y {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    gap: 1.25rem;
-    box-shadow: 0 12px 32px rgba(32, 32, 30, 0.06);
+    font-size: 0.72rem;
+    color: var(--ink-secondary);
+    text-align: right;
+    padding-right: 0.4rem;
   }
 
-  .v2-pub__flagship h3 {
-    margin: 0;
-    font-size: var(--text-2xl);
-    font-weight: 900;
-    line-height: 1.25;
+  .coord-axis-x {
+    grid-column: 2;
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.74rem;
+    color: var(--ink-secondary);
+    padding-inline: 10%;
   }
 
-  .v2-pub__side {
+  .coord-canvas {
+    position: relative;
+    background: var(--bg-ceramic);
+    border-left: 1.5px solid var(--ink-graphite);
+    border-bottom: 1.5px solid var(--ink-graphite);
+  }
+
+  .coord-hlines {
+    position: absolute;
+    inset: 0;
     display: flex;
     flex-direction: column;
-    gap: 1.25rem;
+    justify-content: space-between;
+    pointer-events: none;
   }
 
-  .v2-pub__card {
-    background: var(--bg-paper);
-    border: var(--stroke-dark);
-    padding: 1.6rem;
-    flex: 1;
+  .coord-hlines span {
+    border-top: 1px dashed rgba(32, 32, 30, 0.14);
   }
 
-  .v2-pub__card h4 {
-    margin: 0.45rem 0 0.5rem;
-    font-size: 1.2rem;
-    font-weight: 800;
-  }
-
-  .v2-pub__strip {
-    grid-column: 1 / -1;
-    border-top: var(--stroke-dark);
-  }
-
-  .v2-strip-row {
-    display: grid;
-    grid-template-columns: 44px 1fr 24px;
+  .coord-pin {
+    position: absolute;
+    transform: translate(-50%, 50%);
+    display: inline-flex;
     align-items: center;
-    padding: 1.05rem 0.5rem;
-    border-bottom: var(--stroke-1);
-    transition: padding-left 220ms var(--ease-expo), background-color 180ms ease;
+    gap: 0.4rem;
+    z-index: 2;
+    transition: transform 200ms var(--ease-expo);
   }
 
-  .v2-strip-row:hover {
-    padding-left: 1rem;
+  .coord-pin:hover {
+    z-index: 10;
+    transform: translate(-50%, 50%) scale(1.08);
+  }
+
+  .coord-pin__dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--ink-graphite);
+    border: 2px solid var(--bg-white);
+    flex-shrink: 0;
+  }
+
+  .coord-pin.is-primary .coord-pin__dot {
+    width: 15px;
+    height: 15px;
+    background: var(--accent-vermilion);
+    box-shadow: 0 0 0 5px rgba(228, 54, 35, 0.22);
+  }
+
+  .coord-pin__tag {
     background: var(--bg-white);
+    border: 1px solid var(--ink-graphite);
+    padding: 0.18rem 0.45rem;
+    font-size: 0.7rem;
+    font-weight: 700;
+    white-space: nowrap;
   }
 
-  /* Versus & Knowledge */
-  .v2-versus-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-    gap: 1.25rem;
-    margin-bottom: 2.5rem;
-  }
-
-  .v2-vs-card {
-    padding: 1.6rem;
-    background: var(--bg-ceramic);
-    border: var(--stroke-dark);
-  }
-
-  .v2-vs-card:hover {
+  .coord-pin.is-primary .coord-pin__tag {
+    background: var(--accent-vermilion);
     border-color: var(--accent-vermilion);
-    background: var(--bg-white);
+    color: var(--bg-white);
   }
 
-  .v2-vs-card h3 {
-    margin: 0.45rem 0 0.5rem;
-    font-size: 1.12rem;
-    font-weight: 800;
-  }
-
-  .v2-vs-card p {
-    margin: 0;
-    font-size: 0.88rem;
-  }
-
-  .v2-knowledge-duo {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 1.25rem;
-  }
-
-  .v2-k-box {
-    display: flex;
-    align-items: center;
-    gap: 1.5rem;
-    padding: 1.75rem;
-    background: var(--bg-paper);
-    border: var(--stroke-dark);
-    transition: transform 240ms var(--ease-expo), border-color 200ms ease;
-  }
-
-  .v2-k-box:hover {
-    transform: translateY(-4px);
-    border-color: var(--accent-vermilion);
-  }
-
-  .v2-k-num {
-    font-size: 3.4rem;
+  .coord-legend h3 {
+    margin: 0 0 0.6rem;
+    font-size: 1.35rem;
     font-weight: 900;
-    color: var(--accent-vermilion);
-    line-height: 1;
   }
 
-  .v2-k-box h3 {
-    margin: 0 0 0.35rem;
+  .coord-legend ul {
+    padding-left: 1.2rem;
+    font-size: 0.92rem;
+    color: var(--ink-secondary);
+  }
+
+  .coord-legend li {
+    margin-bottom: 0.5rem;
+  }
+
+  /* 04. Swiss Broadsheet */
+  .broadsheet-section {
+    padding-block: clamp(3.5rem, 6vw, 5.5rem);
+    border-bottom: var(--stroke-dark);
+  }
+
+  .broadsheet {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  @media (min-width: 1024px) {
+    .broadsheet {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+    }
+    .bs-col {
+      padding-inline: 1.75rem;
+      border-right: var(--stroke-1);
+    }
+    .bs-col:first-child {
+      padding-left: 0;
+    }
+    .bs-col:last-child {
+      padding-right: 0;
+      border-right: none;
+    }
+  }
+
+  .bs-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding-bottom: 0.75rem;
+    margin-bottom: 1.25rem;
+    border-bottom: 1.5px solid var(--ink-graphite);
+  }
+
+  .bs-head h2 {
+    margin: 0;
     font-size: 1.3rem;
     font-weight: 900;
   }
 
-  .v2-k-box p {
+  .bs-list {
+    list-style: none;
     margin: 0;
+    padding: 0;
+  }
+
+  .bs-list li {
+    border-bottom: var(--stroke-1);
+  }
+
+  .bs-list a {
+    display: grid;
+    grid-template-columns: 32px 1fr;
+    gap: 0.65rem;
+    padding: 0.85rem 0;
+    transition: padding-left 180ms ease;
+  }
+
+  .bs-list a:hover {
+    padding-left: 0.45rem;
+  }
+
+  .bs-list strong {
+    display: block;
+    font-size: 0.96rem;
+    line-height: 1.4;
+  }
+
+  .bs-list small {
+    display: block;
+    font-size: 0.8rem;
+    margin-top: 0.2rem;
+  }
+
+  .bs-shortcuts {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    margin-bottom: 1.25rem;
+    padding-bottom: 1rem;
+    border-bottom: var(--stroke-1);
+    font-size: 0.84rem;
+    font-weight: 700;
+  }
+
+  .bs-shortcuts a:hover {
+    color: var(--accent-vermilion);
+  }
+
+  .bs-mini-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
     font-size: 0.88rem;
   }
 
-  /* Notes */
-  .v2-notes {
-    border-top: var(--stroke-dark);
-  }
-
-  .v2-note-row {
-    display: grid;
-    grid-template-columns: 56px 1fr auto;
-    align-items: center;
-    gap: 1rem;
-    padding: 1rem 0.5rem;
-    border-bottom: var(--stroke-1);
-    transition: padding-left 220ms var(--ease-expo);
-  }
-
-  .v2-note-row:hover {
-    padding-left: 1rem;
-    background: var(--bg-white);
-  }
-
-  @media (max-width: 700px) {
-    .v2-row__body {
-      padding-left: 0.75rem;
-    }
-    .v2-note-row {
-      grid-template-columns: 44px 1fr;
-    }
-    .v2-note-row .lab-tag {
-      display: none;
-    }
+  .bs-mini-list a:hover {
+    color: var(--accent-vermilion);
+    text-decoration: underline;
   }
 </style>
