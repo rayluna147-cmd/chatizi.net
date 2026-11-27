@@ -1,0 +1,43 @@
+---
+import { getProviderBySlug } from '@lib/providers';
+
+interface Props {
+  slug: string;
+  label?: string;
+  variant?: 'red' | 'dark' | 'outline';
+  size?: 'md' | 'sm';
+  fullWidth?: boolean;
+}
+
+const {
+  slug,
+  label,
+  variant = 'red',
+  size = 'md',
+  fullWidth = false,
+} = Astro.props;
+
+const provider = getProviderBySlug(slug);
+if (!provider) {
+  throw new Error(`AffiliateButton: Unknown provider slug "${slug}"`);
+}
+
+const buttonText = label || `前往 ${provider.name} 官网`;
+const variantClass =
+  variant === 'red' ? 'lab-btn--red' : variant === 'outline' ? 'lab-btn--outline' : '';
+const sizeClass = size === 'sm' ? 'lab-btn--sm' : '';
+---
+
+<a
+  href={provider.affiliateUrl}
+  target="_blank"
+  rel="nofollow sponsored noopener noreferrer"
+  class={`lab-btn ${variantClass} ${sizeClass}`}
+  style={fullWidth ? 'width: 100%;' : undefined}
+  data-magnetic
+  data-affiliate-slug={provider.slug}
+  data-go-path={provider.goPath}
+>
+  <span>{buttonText}</span>
+  <span class="lab-btn__arrow" aria-hidden="true">↗</span>
+</a>

@@ -1,0 +1,80 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+import { canonicalUrl, buildBreadcrumbSchema } from '@lib/seo';
+
+const entries = await getCollection('clients', ({ data }) => !data.draft);
+const schemas = [
+  buildBreadcrumbSchema([
+    { name: '首页', url: '/' },
+    { name: '客户端', url: '/clients/' },
+  ]),
+  {
+    '@type': 'CollectionPage',
+    '@id': `${canonicalUrl('/clients/')}#collection`,
+    name: '网络代理客户端知识中心 — 查梯子 CHAtizi',
+    url: canonicalUrl('/clients/'),
+  },
+];
+---
+
+<BaseLayout
+  title="客户端知识中心（Clash Verge / Meta / Shadowrocket / sing-box）| 查梯子 CHAtizi"
+  description="查梯子客户端知识库：涵盖 Clash Verge、Clash Meta、Shadowrocket、sing-box 以及 Windows、macOS、Android、iOS 代理客户端选购与配置基础。"
+  jsonLd={schemas}
+>
+  <section class="lab-section lab-section--paper" style="border-top:none;padding-block:3rem 2.5rem;">
+    <div class="lab-container">
+      <nav class="lab-breadcrumb" aria-label="面包屑导航">
+        <a href="/">首页</a><span>/</span><span>客户端</span>
+      </nav>
+      <span class="lab-tag lab-tag--red">CLIENTS // 05</span>
+      <h1 style="margin:0.8rem 0 0.8rem;font-size:var(--text-3xl);font-weight:900;">客户端知识中心</h1>
+      <p class="text-muted" style="max-width:68ch;margin:0;">
+        机场服务商负责提供节点与订阅，客户端负责在你本地设备上执行分流与连接。这里系统梳理主流跨平台客户端的核心差异与配置原则。
+      </p>
+    </div>
+  </section>
+
+  <section class="lab-section">
+    <div class="lab-container">
+      <div class="idx-grid">
+        {entries.map((e, i) => (
+          <a href={`/clients/${e.slug}/`} class="idx-card">
+            <div class="font-mono" style="display:flex;justify-content:space-between;font-size:0.75rem;margin-bottom:0.5rem;">
+              <span class="text-red">CL-{String(i + 1).padStart(2, '0')}</span>
+              <span class="lab-tag lab-tag--paper">{e.data.platform}</span>
+            </div>
+            <h2>{e.data.title}</h2>
+            <p class="text-muted">{e.data.description}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .idx-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 1.25rem;
+  }
+  .idx-card {
+    padding: 1.4rem;
+    background: var(--bg-white);
+    border: var(--stroke-dark);
+  }
+  .idx-card:hover {
+    border-color: var(--accent-vermilion);
+  }
+  .idx-card h2 {
+    margin: 0 0 0.5rem;
+    font-size: 1.15rem;
+    font-weight: 800;
+  }
+  .idx-card p {
+    margin: 0;
+    font-size: 0.88rem;
+  }
+</style>

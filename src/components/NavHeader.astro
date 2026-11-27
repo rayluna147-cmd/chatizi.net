@@ -1,0 +1,418 @@
+---
+const navItems = [
+  { num: '00', label: '首页', href: '/' },
+  { num: '01', label: '查机场', href: '/find/' },
+  { num: '02', label: '品牌档案', href: '/directory/' },
+  { num: '03', label: '深度评测', href: '/assessment/' },
+  { num: '04', label: '套餐研究', href: '/pricing/' },
+  { num: '05', label: '客户端', href: '/clients/' },
+  { num: '06', label: '网络百科', href: '/wiki/' },
+];
+
+const currentPath = Astro.url.pathname;
+---
+
+<header class="lab-nav" id="lab-nav">
+  <div class="lab-container lab-nav__inner">
+    <a href="/" class="lab-brand" aria-label="查梯子 CHAtizi 首页">
+      <span class="lab-brand__mark" aria-hidden="true">
+        <span class="lab-brand__b1">[</span>
+        <span class="lab-brand__dot"></span>
+        <span class="lab-brand__b2">]</span>
+      </span>
+      <span class="lab-brand__text">
+        <strong>CHAtizi</strong>
+        <small>INDEX LAB · 查梯子</small>
+      </span>
+    </a>
+
+    <nav class="lab-nav__links" aria-label="主导航">
+      {navItems.map((item) => {
+        const isActive =
+          item.href === '/'
+            ? currentPath === '/'
+            : currentPath.startsWith(item.href);
+        return (
+          <a
+            href={item.href}
+            class={`lab-nav__link ${isActive ? 'is-active' : ''}`}
+            aria-current={isActive ? 'page' : undefined}
+          >
+            <span class="lab-nav__num">{item.num}</span>
+            <span>{item.label}</span>
+          </a>
+        );
+      })}
+    </nav>
+
+    <div class="lab-nav__actions">
+      <button
+        type="button"
+        class="lab-nav__search-btn"
+        id="open-search-btn"
+        aria-label="全站查询 (Ctrl+K)"
+      >
+        <span>查询</span>
+        <kbd>Ctrl+K</kbd>
+      </button>
+
+      <button
+        type="button"
+        class="lab-nav__motion-btn"
+        id="toggle-motion-btn"
+        title="切换减少动画模式"
+        aria-label="切换减少动画模式"
+        aria-pressed="false"
+      >
+        动效
+      </button>
+
+      <button
+        type="button"
+        class="lab-nav__menu-btn"
+        id="open-menu-btn"
+        aria-expanded="false"
+        aria-controls="lab-menu-overlay"
+      >
+        <span>索引</span>
+        <span class="lab-nav__menu-icon" aria-hidden="true">≡</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Fullscreen Red Archive Fold Menu -->
+<div
+  class="lab-menu-overlay"
+  id="lab-menu-overlay"
+  role="dialog"
+  aria-modal="true"
+  aria-label="全站机械索引导航"
+>
+  <div class="lab-container lab-menu__inner">
+    <div class="lab-menu__top">
+      <span class="font-mono" style="letter-spacing: 0.14em; font-weight: 700;">
+        CHAtizi // FULL INDEX MATRIX
+      </span>
+      <button type="button" class="lab-menu__close" id="close-menu-btn">
+        关闭 [ESC]
+      </button>
+    </div>
+
+    <div class="lab-menu__grid">
+      <div class="lab-menu__primary">
+        {navItems.map((item) => (
+          <a href={item.href} class="lab-menu__big-link">
+            <span class="lab-menu__num">{item.num}</span>
+            <span class="lab-menu__label">{item.label}</span>
+            <span class="lab-menu__arrow">→</span>
+          </a>
+        ))}
+      </div>
+
+      <div class="lab-menu__secondary">
+        <div class="lab-menu__col">
+          <p class="lab-menu__col-title">核心专题</p>
+          <a href="/find/stable/">稳定机场专题</a>
+          <a href="/find/value/">性价比机场专题</a>
+          <a href="/find/cheap/">便宜机场专题</a>
+          <a href="/find/beginner/">新手机场选择</a>
+          <a href="/find/long-term/">长期使用选择</a>
+          <a href="/versus/">品牌横向对比</a>
+        </div>
+        <div class="lab-menu__col">
+          <p class="lab-menu__col-title">套餐研究与信息</p>
+          <a href="/pricing/monthly/">月付套餐研究</a>
+          <a href="/pricing/yearly/">年付套餐知识</a>
+          <a href="/pricing/no-expiry/">不限时套餐知识</a>
+          <a href="/pricing/data-cost/">流量成本研究</a>
+          <a href="/notes/">编辑研究笔记</a>
+          <a href="/search/">全文搜索中心</a>
+        </div>
+        <div class="lab-menu__col">
+          <p class="lab-menu__col-title">编辑规范</p>
+          <a href="/methodology/">推荐与评测方法</a>
+          <a href="/disclosure/">商业合作披露</a>
+          <a href="/about/">关于查梯子</a>
+          <a href="/contact/">联系与内容更正</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .lab-nav {
+    position: sticky;
+    top: 0;
+    z-index: var(--z-nav);
+    height: var(--nav-height);
+    background: rgba(244, 242, 236, 0.94);
+    backdrop-filter: blur(8px);
+    border-bottom: var(--stroke-dark);
+    transition: height 220ms var(--ease-mechanical), background-color 220ms ease;
+  }
+
+  .lab-nav.is-compact {
+    height: 60px;
+    background: rgba(244, 242, 236, 0.98);
+  }
+
+  .lab-nav__inner {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .lab-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    flex-shrink: 0;
+  }
+
+  .lab-brand__mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border: 1.5px solid var(--ink-graphite);
+    font-family: var(--font-mono);
+    font-weight: 800;
+    font-size: 1rem;
+    position: relative;
+    transition: transform 240ms var(--ease-mechanical);
+  }
+
+  .lab-brand:hover .lab-brand__mark {
+    transform: scale(1.06);
+  }
+
+  .lab-brand__b2 {
+    color: var(--accent-vermilion);
+  }
+
+  .lab-brand__dot {
+    width: 6px;
+    height: 6px;
+    background: var(--accent-vermilion);
+    margin: 0 2px;
+  }
+
+  .lab-brand__text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.1;
+  }
+
+  .lab-brand__text strong {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    letter-spacing: 0.05em;
+  }
+
+  .lab-brand__text small {
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    color: var(--accent-vermilion);
+    letter-spacing: 0.08em;
+    font-weight: 700;
+  }
+
+  .lab-nav__links {
+    display: none;
+    align-items: center;
+    gap: 0.25rem;
+  }
+
+  @media (min-width: 1120px) {
+    .lab-nav__links {
+      display: flex;
+    }
+  }
+
+  .lab-nav__link {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.3rem;
+    padding: 0.45rem 0.65rem;
+    font-size: 0.88rem;
+    font-weight: 600;
+    border: 1px solid transparent;
+    transition: border-color 160ms ease, color 160ms ease, background-color 160ms ease;
+  }
+
+  .lab-nav__num {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: var(--ink-secondary);
+  }
+
+  .lab-nav__link:hover,
+  .lab-nav__link.is-active {
+    border-color: var(--ink-graphite);
+    background: var(--bg-white);
+  }
+
+  .lab-nav__link.is-active .lab-nav__num {
+    color: var(--accent-vermilion);
+    font-weight: 700;
+  }
+
+  .lab-nav__actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .lab-nav__search-btn,
+  .lab-nav__motion-btn,
+  .lab-nav__menu-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    height: 36px;
+    padding: 0 0.75rem;
+    border: 1px solid var(--ink-graphite);
+    background: var(--bg-white);
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 160ms ease, color 160ms ease;
+  }
+
+  .lab-nav__search-btn kbd {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    padding: 0.1rem 0.3rem;
+    background: var(--bg-paper);
+    border: 1px solid var(--border-hairline);
+  }
+
+  .lab-nav__motion-btn {
+    display: none;
+  }
+
+  @media (min-width: 640px) {
+    .lab-nav__motion-btn {
+      display: inline-flex;
+    }
+  }
+
+  .lab-nav__menu-btn {
+    background: var(--accent-vermilion);
+    border-color: var(--accent-vermilion);
+    color: var(--bg-white);
+  }
+
+  .lab-nav__menu-btn:hover {
+    background: var(--ink-graphite);
+    border-color: var(--ink-graphite);
+  }
+
+  .lab-nav__search-btn:hover,
+  .lab-nav__motion-btn:hover {
+    background: var(--ink-graphite);
+    color: var(--bg-ceramic);
+  }
+
+  .lab-nav__search-btn:hover kbd {
+    color: var(--ink-graphite);
+  }
+
+  /* Fullscreen Menu */
+  .lab-menu__inner {
+    padding-block: 2rem 4rem;
+  }
+
+  .lab-menu__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+    margin-bottom: 2.5rem;
+  }
+
+  .lab-menu__close {
+    background: var(--bg-white);
+    color: var(--ink-graphite);
+    border: none;
+    padding: 0.5rem 1rem;
+    font-family: var(--font-mono);
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .lab-menu__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+
+  @media (min-width: 960px) {
+    .lab-menu__grid {
+      grid-template-columns: 1.2fr 1fr;
+    }
+  }
+
+  .lab-menu__big-link {
+    display: flex;
+    align-items: baseline;
+    gap: 1.25rem;
+    padding: 0.9rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+    font-size: clamp(1.5rem, 3vw, 2.5rem);
+    font-weight: 800;
+    transition: padding-left 220ms var(--ease-mechanical);
+  }
+
+  .lab-menu__big-link:hover {
+    padding-left: 1rem;
+  }
+
+  .lab-menu__num {
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    opacity: 0.8;
+  }
+
+  .lab-menu__arrow {
+    margin-left: auto;
+    font-family: var(--font-mono);
+  }
+
+  .lab-menu__secondary {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 2rem;
+  }
+
+  .lab-menu__col {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  .lab-menu__col-title {
+    margin: 0 0 0.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    opacity: 0.8;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+    padding-bottom: 0.4rem;
+  }
+
+  .lab-menu__col a {
+    font-size: 0.95rem;
+    font-weight: 600;
+  }
+
+  .lab-menu__col a:hover {
+    text-decoration: underline;
+  }
+</style>

@@ -1,0 +1,95 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import QueryWorkbench from '@components/QueryWorkbench.astro';
+import RankingDisclosure from '@components/RankingDisclosure.astro';
+import { getCollection } from 'astro:content';
+import { canonicalUrl, buildBreadcrumbSchema } from '@lib/seo';
+
+const pricingTopics = await getCollection('topics', ({ data }) => !data.draft && data.section === 'pricing');
+
+const schemas = [
+  buildBreadcrumbSchema([
+    { name: '首页', url: '/' },
+    { name: '套餐研究', url: '/pricing/' },
+  ]),
+  {
+    '@type': 'CollectionPage',
+    '@id': `${canonicalUrl('/pricing/')}#collection`,
+    name: '机场套餐价格查询与流量成本研究中心',
+    url: canonicalUrl('/pricing/'),
+  },
+];
+---
+
+<BaseLayout
+  title="机场套餐价格查询中心（月付、年付、不限时与流量成本研究）| 查梯子 CHAtizi"
+  description="查梯子套餐研究实验室：按折前月付价格、标称月流量与单位流量成本筛选六大真实品牌方案，并提供月付、年付、不限时套餐知识专题。"
+  jsonLd={schemas}
+>
+  <section class="lab-section lab-section--paper" style="border-top:none;padding-block:3rem 2.5rem;">
+    <div class="lab-container">
+      <nav class="lab-breadcrumb" aria-label="面包屑导航">
+        <a href="/">首页</a><span>/</span><span>套餐研究</span>
+      </nav>
+      <span class="lab-tag lab-tag--red">PRICING // 04</span>
+      <h1 style="margin:0.8rem 0 0.8rem;font-size:var(--text-3xl);font-weight:900;">套餐价格查询与流量成本研究</h1>
+      <p class="text-muted" style="max-width:68ch;margin:0;">
+        当前收录六大品牌真实折前月付基准套餐（15元—25元/月，50GB—120GB）。年付与不限时专题仅提供选购知识与风险分析，不虚构未收录套餐。
+      </p>
+    </div>
+  </section>
+
+  <section class="lab-section">
+    <div class="lab-container">
+      <QueryWorkbench />
+
+      <div style="margin-top:3rem;">
+        <div class="section-index">
+          <div>
+            <span class="section-index__num">PRICING TOPICS</span>
+            <h2 class="section-index__title">套餐与计费专题研究</h2>
+          </div>
+        </div>
+        <div class="topic-grid">
+          {pricingTopics.map((t, i) => (
+            <a href={`/pricing/${t.slug}/`} class="topic-card">
+              <span class="font-mono text-red">P-0{i + 1}</span>
+              <h3>{t.data.title}</h3>
+              <p class="text-muted">{t.data.description}</p>
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <div style="margin-top:2.5rem;">
+        <RankingDisclosure />
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .topic-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.25rem;
+  }
+  .topic-card {
+    padding: 1.4rem;
+    background: var(--bg-white);
+    border: var(--stroke-dark);
+    transition: border-color 160ms ease;
+  }
+  .topic-card:hover {
+    border-color: var(--accent-vermilion);
+  }
+  .topic-card h3 {
+    margin: 0.45rem 0 0.5rem;
+    font-size: 1.15rem;
+    font-weight: 800;
+  }
+  .topic-card p {
+    margin: 0;
+    font-size: 0.88rem;
+  }
+</style>

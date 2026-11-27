@@ -1,0 +1,81 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+import { canonicalUrl, buildBreadcrumbSchema } from '@lib/seo';
+
+const entries = await getCollection('notes', ({ data }) => !data.draft);
+const schemas = [
+  buildBreadcrumbSchema([
+    { name: '首页', url: '/' },
+    { name: '编辑博客与专题', url: '/notes/' },
+  ]),
+  {
+    '@type': 'CollectionPage',
+    '@id': `${canonicalUrl('/notes/')}#collection`,
+    name: '编辑研究笔记与长尾文章 — 查梯子 CHAtizi',
+    url: canonicalUrl('/notes/'),
+  },
+];
+---
+
+<BaseLayout
+  title="编辑研究笔记与长尾选购问答 | 查梯子 CHAtizi"
+  description="查梯子编辑部持续更新的长尾选购问答与实务笔记：覆盖50GB/60GB/100GB/120GB流量够用吗、15元与18元套餐怎么选、优惠码使用与防坑指南。"
+  jsonLd={schemas}
+>
+  <section class="lab-section lab-section--paper" style="border-top:none;padding-block:3rem 2.5rem;">
+    <div class="lab-container">
+      <nav class="lab-breadcrumb" aria-label="面包屑导航">
+        <a href="/">首页</a><span>/</span><span>编辑研究笔记</span>
+      </nav>
+      <span class="lab-tag lab-tag--red">NOTES // 长尾研究</span>
+      <h1 style="margin:0.8rem 0 0.8rem;font-size:var(--text-3xl);font-weight:900;">编辑研究笔记与长尾问答</h1>
+      <p class="text-muted" style="max-width:68ch;margin:0;">
+        针对用户真实搜索的具体问题逐一拆解，共收录 {entries.length} 篇独立原创研究文章。
+      </p>
+    </div>
+  </section>
+
+  <section class="lab-section">
+    <div class="lab-container">
+      <div class="notes-table">
+        {entries.map((e, i) => (
+          <a href={`/notes/${e.slug}/`} class="nt-row">
+            <span class="font-mono text-red">N-{String(i + 1).padStart(2, '0')}</span>
+            <div>
+              <h2>{e.data.title}</h2>
+              <p class="text-muted">{e.data.description}</p>
+            </div>
+            <span class="lab-tag lab-tag--paper">{e.data.cluster}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .notes-table {
+    border-top: var(--stroke-dark);
+  }
+  .nt-row {
+    display: grid;
+    grid-template-columns: 64px 1fr auto;
+    gap: 1rem;
+    align-items: center;
+    padding: 1.2rem 0.5rem;
+    border-bottom: var(--stroke-1);
+  }
+  .nt-row:hover {
+    background: var(--bg-white);
+  }
+  .nt-row h2 {
+    margin: 0 0 0.3rem;
+    font-size: 1.12rem;
+    font-weight: 800;
+  }
+  .nt-row p {
+    margin: 0;
+    font-size: 0.88rem;
+  }
+</style>

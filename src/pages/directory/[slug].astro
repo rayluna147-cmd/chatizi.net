@@ -1,0 +1,277 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import AffiliateButton from '@components/AffiliateButton.astro';
+import CouponCopy from '@components/CouponCopy.astro';
+import RankingDisclosure from '@components/RankingDisclosure.astro';
+import { getProviders, getUnitCost, getEvidenceByProvider } from '@lib/providers';
+import { getCollection } from 'astro:content';
+import { canonicalUrl, buildBreadcrumbSchema } from '@lib/seo';
+
+export async function getStaticPaths() {
+  const providers = getProviders();
+  return providers.map((provider) => ({
+    params: { slug: provider.slug },
+    props: { provider },
+  }));
+}
+
+const { provider } = Astro.props;
+const allProviders = getProviders();
+const evidence = getEvidenceByProvider(provider.slug);
+const unitCost = getUnitCost(provider);
+
+const comparisons = (await getCollection('comparisons', ({ data }) => !data.draft)).filter(
+  (c) => c.data.providerA === provider.slug || c.data.providerB === provider.slug
+);
+
+const schemas = [
+  buildBreadcrumbSchema([
+    { name: '首页', url: '/' },
+    { name: '品牌档案', url: '/directory/' },
+    { name: provider.name, url: provider.directoryPath },
+  ]),
+  {
+    '@type': 'Service',
+    '@id': `${canonicalUrl(provider.directoryPath)}#service`,
+    name: `${provider.name} 网络代理服务档案`,
+    description: provider.tagline,
+    provider: {
+      '@type': 'Organization',
+      name: provider.name,
+    },
+    offers: {
+      '@type': 'Offer',
+      price: provider.priceMonthly,
+      priceCurrency: provider.currency,
+      description: `折前月付 ${provider.priceMonthly} 元 / 标称 ${provider.dataGB}GB 月流量`,
+    },
+  },
+];
+---
+
+<BaseLayout
+  title={`${provider.name}品牌档案：${provider.priceMonthly}元${provider.dataGB}GB套餐、优惠码${provider.coupon}与资料核实 | 查梯子`}
+  description={`${provider.name}（${provider.code}）真实品牌档案：综合推荐第${provider.rank}名，折前月付${provider.priceMonthly}元含${provider.dataGB}GB标称流量，真实优惠码${provider.coupon}，附官网直达与深度评测。`}
+  jsonLd={schemas}
+>
+  <section class="dossier-hero">
+    <div class="lab-container">
+      <nav class="lab-breadcrumb" aria-label="面包屑导航">
+        <a href="/">首页</a><span>/</span>
+        <a href="/directory/">品牌档案</a><span>/</span>
+        <span>{provider.name}</span>
+      </nav>
+
+      <div class="dossier-grid">
+        <div>
+          <div class="dossier-tags font-mono">
+            <span class="lab-tag lab-tag--red">{provider.code} · 综合推荐第0{provider.rank}名</span>
+            <span class="lab-tag lab-tag--dark">{provider.tierLabel}</span>
+            <span class="text-muted">核实日期：{provider.verifiedDate}</span>
+          </div>
+          <h1 class="dossier-title">{provider.name} 品牌档案</h1>
+          <p class="dossier-lead">{provider.tagline}</p>
+
+          <div class="dossier-cta">
+            <AffiliateButton slug={provider.slug} label={`前往 ${provider.name} 官网`} variant="red" />
+            <a href={provider.assessmentPath} class="lab-btn lab-btn--outline">阅读2500字深度评测 →</a>
+          </div>
+        </div>
+
+        <div class="dossier-panel">
+          <div class="dossier-panel__head font-mono">
+            <span>VERIFIED PLAN SPEC</span>
+            <span>{provider.billingCycle}</span>
+          </div>
+          <dl class="dossier-dl font-mono">
+            <div><dt>折前月付价格</dt><dd class="text-red">¥{provider.priceMonthly} / 月</dd></div>
+            <div><dt>标称月流量</dt><dd>{provider.dataGB} GB</dd></div>
+            <div><dt>标称单位成本</dt><dd>¥{unitCost.toFixed(2)} / GB</dd></div>
+            <div><dt>资料来源</dt><dd style="font-size:0.78rem;">{provider.sourceLabel}</dd></div>
+          </dl>
+          <div style="padding:1rem;border-top:var(--stroke-1);">
+            <CouponCopy code={provider.coupon} brandName={provider.name} />
+            <p class="text-muted" style="font-size:0.76rem;margin:0.5rem 0 0;">
+              注：优惠码为真实原始代码，具体折扣以官网结算页为准，本站不预先虚构折后价。
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="lab-section">
+    <div class="lab-container dossier-body">
+      <div class="prose-lab">
+        <h2>一、推荐顺位与定位说明</h2>
+        <p>{provider.rankingReason}</p>
+
+        <h2>二、已核实特点与当前限制</h2>
+        <h3>明确特点</h3>
+        <ul>
+          {provider.highlights.map((h) => <li>{h}</li>)}
+        </ul>
+        <h3>当前限制与待核实维度</h3>
+        <ul>
+          {provider.limitations.map((l) => <li>{l}</li>)}
+        </ul>
+
+        <h2>三、适用人群参考</h2>
+        <ul>
+          {provider.bestFor.map((b) => <li>{b}</li>)}
+        </ul>
+
+        {evidence && (
+          <>
+            <h2>四、档案证据审计状态</h2>
+            <p>{evidence.notes}</p>
+            <p class="font-mono" style="font-size:0.84rem;">
+              已核实字段：{evidence.verifiedFields.join(' / ')}<br />
+              待补充实测字段：{evidence.pendingFields.join(' / ')}
+            </p>
+          </>
+        )}
+
+        {comparisons.length > 0 && (
+          <>
+            <h2>五、相关品牌横向对比</h2>
+            <ul>
+              {comparisons.map((c) => (
+                <li><a href={`/versus/${c.slug}/`}>{c.data.title}</a></li>
+              ))}
+            </ul>
+          </>
+        )}
+      </div>
+
+      <aside class="dossier-aside">
+        <div class="aside-box">
+          <p class="font-mono text-red" style="font-size:0.76rem;font-weight:700;margin:0 0 0.8rem;">
+            OTHER ARCHIVES // 其他品牌档案
+          </p>
+          <ul class="aside-list">
+            {allProviders
+              .filter((x) => x.slug !== provider.slug)
+              .map((x) => (
+                <li>
+                  <a href={x.directoryPath}>
+                    <span class="font-mono text-red">0{x.rank}</span>
+                    <strong>{x.name}</strong>
+                    <span class="font-mono text-muted">¥{x.priceMonthly}/{x.dataGB}GB</span>
+                  </a>
+                </li>
+              ))}
+          </ul>
+        </div>
+      </aside>
+    </div>
+
+    <div class="lab-container" style="margin-top:2.5rem;">
+      <RankingDisclosure />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .dossier-hero {
+    padding-block: 3rem;
+    background: var(--bg-paper);
+    border-bottom: var(--stroke-dark);
+  }
+  .dossier-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    align-items: start;
+  }
+  @media (min-width: 960px) {
+    .dossier-grid {
+      grid-template-columns: 1.2fr 0.85fr;
+    }
+  }
+  .dossier-tags {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem;
+    font-size: 0.78rem;
+    margin-bottom: 1rem;
+  }
+  .dossier-title {
+    margin: 0 0 0.85rem;
+    font-size: var(--text-3xl);
+    font-weight: 900;
+  }
+  .dossier-lead {
+    margin: 0 0 1.5rem;
+    color: var(--ink-secondary);
+    font-size: 1.05rem;
+  }
+  .dossier-cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+  .dossier-panel {
+    background: var(--bg-white);
+    border: 2px solid var(--ink-graphite);
+  }
+  .dossier-panel__head {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.7rem 1rem;
+    background: var(--ink-graphite);
+    color: var(--bg-ceramic);
+    font-size: 0.75rem;
+    font-weight: 700;
+  }
+  .dossier-dl {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    padding: 1.15rem;
+    margin: 0;
+  }
+  .dossier-dl dt {
+    font-size: 0.72rem;
+    color: var(--ink-secondary);
+  }
+  .dossier-dl dd {
+    margin: 0.25rem 0 0;
+    font-size: 1.15rem;
+    font-weight: 800;
+  }
+  .dossier-body {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+  @media (min-width: 1024px) {
+    .dossier-body {
+      grid-template-columns: minmax(0, 1fr) 300px;
+      align-items: start;
+    }
+  }
+  .aside-box {
+    background: var(--bg-white);
+    border: var(--stroke-dark);
+    padding: 1.25rem;
+  }
+  .aside-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+  .aside-list a {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding-bottom: 0.55rem;
+    border-bottom: var(--stroke-1);
+    font-size: 0.9rem;
+  }
+</style>

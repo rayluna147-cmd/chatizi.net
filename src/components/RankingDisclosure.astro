@@ -1,0 +1,20 @@
+---
+import { RANKING_POLICY, EVIDENCE_DISCLOSURE } from '@lib/providers';
+interface Props {
+  compact?: boolean;
+}
+const { compact = false } = Astro.props;
+---
+
+<aside class="lab-disclosure" aria-label="推荐顺序与商业披露">
+  <p style="margin: 0 0 0.4rem;">
+    <strong>[INDEX LAB 披露]</strong> {RANKING_POLICY}
+  </p>
+  {!compact && (
+    <p style="margin: 0;">
+      {EVIDENCE_DISCLOSURE} 详情请参阅
+      <a href="/methodology/" style="text-decoration: underline;">推荐与评测方法</a> 及
+      <a href="/disclosure/" style="text-decoration: underline;">商业合作披露</a>。
+    </p>
+  )}
+</aside>

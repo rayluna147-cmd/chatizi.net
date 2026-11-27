@@ -1,0 +1,81 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+import { canonicalUrl, buildBreadcrumbSchema } from '@lib/seo';
+
+const entries = await getCollection('wiki', ({ data }) => !data.draft);
+const schemas = [
+  buildBreadcrumbSchema([
+    { name: '首页', url: '/' },
+    { name: '网络百科', url: '/wiki/' },
+  ]),
+  {
+    '@type': 'CollectionPage',
+    '@id': `${canonicalUrl('/wiki/')}#collection`,
+    name: '网络技术百科 — 查梯子 CHAtizi',
+    url: canonicalUrl('/wiki/'),
+  },
+];
+---
+
+<BaseLayout
+  title="网络百科（IPLC、流量倍率、TUN模式、DNS与故障排查）| 查梯子 CHAtizi"
+  description="查梯子网络百科：用通俗准确的中文解释机场、VPN、IPLC/IEPL、流量倍率、网络延迟与丢包、DNS解析异常与账号安全保护等核心网络知识。"
+  jsonLd={schemas}
+>
+  <section class="lab-section lab-section--paper" style="border-top:none;padding-block:3rem 2.5rem;">
+    <div class="lab-container">
+      <nav class="lab-breadcrumb" aria-label="面包屑导航">
+        <a href="/">首页</a><span>/</span><span>网络百科</span>
+      </nav>
+      <span class="lab-tag lab-tag--red">WIKI // 06</span>
+      <h1 style="margin:0.8rem 0 0.8rem;font-size:var(--text-3xl);font-weight:900;">网络技术百科与排错手册</h1>
+      <p class="text-muted" style="max-width:68ch;margin:0;">
+        从零基础概念到进阶排错，帮助你真正看懂套餐页里的术语，不再为营销黑话买单。
+      </p>
+    </div>
+  </section>
+
+  <section class="lab-section">
+    <div class="lab-container">
+      <div class="wiki-list">
+        {entries.map((e, i) => (
+          <a href={`/wiki/${e.slug}/`} class="wiki-row">
+            <span class="font-mono text-red">WK-{String(i + 1).padStart(2, '0')}</span>
+            <div>
+              <h2>{e.data.title}</h2>
+              <p class="text-muted">{e.data.description}</p>
+            </div>
+            <span class="lab-tag lab-tag--paper">{e.data.difficulty}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .wiki-list {
+    border-top: var(--stroke-dark);
+  }
+  .wiki-row {
+    display: grid;
+    grid-template-columns: 70px 1fr auto;
+    gap: 1rem;
+    align-items: center;
+    padding: 1.2rem 0.5rem;
+    border-bottom: var(--stroke-1);
+  }
+  .wiki-row:hover {
+    background: var(--bg-white);
+  }
+  .wiki-row h2 {
+    margin: 0 0 0.3rem;
+    font-size: 1.15rem;
+    font-weight: 800;
+  }
+  .wiki-row p {
+    margin: 0;
+    font-size: 0.88rem;
+  }
+</style>

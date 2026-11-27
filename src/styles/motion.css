@@ -1,0 +1,156 @@
+/* ==========================================================================
+   CHAtizi INDEX LAB — Motion Design System
+   Mechanical Archive Fold, Red Curtain Transition, Kinetic Typography
+   ========================================================================== */
+
+/* Red Archive Curtain Transition */
+.lab-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-curtain);
+  pointer-events: none;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.lab-curtain__panel {
+  background: var(--accent-vermilion);
+  transform: scaleY(0);
+  transform-origin: top;
+  will-change: transform;
+}
+
+.lab-curtain.is-leaving .lab-curtain__panel {
+  transform: scaleY(1);
+  transition: transform 320ms var(--ease-snap);
+}
+
+.lab-curtain.is-leaving .lab-curtain__panel:nth-child(2) { transition-delay: 35ms; }
+.lab-curtain.is-leaving .lab-curtain__panel:nth-child(3) { transition-delay: 70ms; }
+.lab-curtain.is-leaving .lab-curtain__panel:nth-child(4) { transition-delay: 105ms; }
+
+/* Kinetic Clip Reveal */
+.kinetic-line {
+  display: block;
+  overflow: hidden;
+}
+
+.kinetic-line__inner {
+  display: block;
+  will-change: transform;
+}
+
+/* Mechanical Index Row */
+.index-row {
+  position: relative;
+  border-bottom: var(--stroke-dark);
+  transition: background-color 240ms var(--ease-mechanical);
+}
+
+.index-row::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 0;
+  background: var(--accent-vermilion);
+  transition: width 260ms var(--ease-mechanical);
+}
+
+.index-row:hover::before,
+.index-row.is-active::before {
+  width: 6px;
+}
+
+.index-row:hover,
+.index-row.is-active {
+  background: var(--bg-white);
+}
+
+/* Mechanical Fold Drawer */
+.fold-drawer {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 340ms var(--ease-mechanical);
+}
+
+.fold-drawer.is-open {
+  grid-template-rows: 1fr;
+}
+
+.fold-drawer__inner {
+  overflow: hidden;
+}
+
+/* Magnetic Button Arrow */
+.lab-btn__arrow {
+  display: inline-block;
+  transition: transform 220ms var(--ease-mechanical);
+}
+
+.lab-btn:hover .lab-btn__arrow {
+  transform: translate(3px, -2px);
+}
+
+/* Dynamic Scale Ruler */
+.ruler-track {
+  position: relative;
+  height: 10px;
+  background: var(--bg-paper);
+  border: 1px solid var(--border-strong);
+  overflow: hidden;
+}
+
+.ruler-fill {
+  height: 100%;
+  background: var(--accent-vermilion);
+  transform-origin: left;
+  transition: width 460ms var(--ease-mechanical);
+}
+
+/* Reading Progress Hairline */
+.reading-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0%;
+  background: var(--accent-vermilion);
+  z-index: calc(var(--z-nav) + 10);
+  pointer-events: none;
+}
+
+/* Fullscreen Red Fold Menu */
+.lab-menu-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-drawer);
+  background: var(--accent-vermilion);
+  color: var(--bg-white);
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 480ms var(--ease-snap);
+  overflow-y: auto;
+  visibility: hidden;
+}
+
+.lab-menu-overlay.is-open {
+  clip-path: inset(0 0 0 0);
+  visibility: visible;
+}
+
+/* Search Modal */
+.lab-search-modal {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-search);
+  background: rgba(32, 32, 30, 0.72);
+  display: none;
+  align-items: flex-start;
+  justify-content: center;
+  padding: clamp(1rem, 5vh, 4rem) 1rem;
+}
+
+.lab-search-modal.is-open {
+  display: flex;
+}

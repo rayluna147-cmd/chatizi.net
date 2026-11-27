@@ -1,0 +1,345 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import RankingDisclosure from '@components/RankingDisclosure.astro';
+import AffiliateButton from '@components/AffiliateButton.astro';
+import CouponCopy from '@components/CouponCopy.astro';
+import { getProvidersBySlugs, getUnitCost } from '@lib/providers';
+import {
+  canonicalUrl,
+  buildBreadcrumbSchema,
+  buildArticleSchema,
+  buildFaqSchema,
+  type BreadcrumbItem,
+} from '@lib/seo';
+
+interface Heading {
+  depth: number;
+  slug: string;
+  text: string;
+}
+
+interface Props {
+  title: string;
+  description: string;
+  pubDate: string;
+  updatedDate: string;
+  category: string;
+  author?: string;
+  indexCode?: string;
+  breadcrumbs: BreadcrumbItem[];
+  headings?: Heading[];
+  faq?: Array<{ question: string; answer: string }>;
+  relatedProviders?: string[];
+  sources?: string[];
+}
+
+const {
+  title,
+  description,
+  pubDate,
+  updatedDate,
+  category,
+  author = '查梯子编辑部',
+  indexCode = 'DOC',
+  breadcrumbs,
+  headings = [],
+  faq = [],
+  relatedProviders = [],
+  sources = [],
+} = Astro.props;
+
+const url = canonicalUrl(Astro.url.pathname);
+const providers = getProvidersBySlugs(relatedProviders);
+const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
+
+const schemas: Array<Record<string, unknown>> = [
+  buildBreadcrumbSchema(breadcrumbs),
+  buildArticleSchema({
+    url,
+    title,
+    description,
+    pubDate,
+    updatedDate,
+    author,
+  }),
+];
+const faqSchema = buildFaqSchema(faq);
+if (faqSchema) schemas.push(faqSchema);
+---
+
+<BaseLayout title={`${title} | 查梯子 CHAtizi`} description={description} jsonLd={schemas}>
+  <article class="article-page">
+    <header class="article-hero">
+      <div class="lab-container">
+        <nav class="lab-breadcrumb" aria-label="面包屑导航">
+          {breadcrumbs.map((b, i) => (
+            <>
+              {i > 0 && <span aria-hidden="true">/</span>}
+              {i < breadcrumbs.length - 1 ? <a href={b.url}>{b.name}</a> : <span>{b.name}</span>}
+            </>
+          ))}
+        </nav>
+
+        <div class="article-hero__meta">
+          <span class="lab-tag lab-tag--red">{indexCode}</span>
+          <span class="lab-tag lab-tag--paper">{category}</span>
+          <span class="font-mono text-muted">发布：{pubDate}</span>
+          <span class="font-mono text-muted">更新：{updatedDate}</span>
+          <span class="font-mono text-muted">编辑：{author}</span>
+        </div>
+
+        <h1 class="article-hero__title">{title}</h1>
+        <p class="article-hero__desc">{description}</p>
+      </div>
+    </header>
+
+    <div class="lab-container article-grid">
+      <div class="article-main">
+        <div class="prose-lab">
+          <slot />
+        </div>
+
+        {faq.length > 0 && (
+          <section class="article-faq" aria-labelledby="faq-heading">
+            <h2 id="faq-heading">常见问题解答（FAQ）</h2>
+            <div class="faq-list">
+              {faq.map((item) => (
+                <details class="faq-item" open>
+                  <summary>{item.question}</summary>
+                  <p>{item.answer}</p>
+                </details>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {sources.length > 0 && (
+          <section class="article-sources">
+            <p class="font-mono" style="font-size:0.78rem;font-weight:700;margin:0 0 0.4rem;">
+              数据来源与核实记录
+            </p>
+            <ul>
+              {sources.map((s) => <li>{s}</li>)}
+            </ul>
+          </section>
+        )}
+
+        <div style="margin-top:2rem;">
+          <RankingDisclosure />
+        </div>
+      </div>
+
+      <aside class="article-sidebar">
+        {toc.length > 0 && (
+          <div class="sidebar-box">
+            <p class="sidebar-box__head font-mono">INDEX // 文章目录</p>
+            <nav class="toc-list" aria-label="文章目录">
+              {toc.map((h) => (
+                <a
+                  href={`#${h.slug}`}
+                  class={`toc-link ${h.depth === 3 ? 'toc-link--sub' : ''}`}
+                >
+                  {h.text}
+                </a>
+              ))}
+            </nav>
+          </div>
+        )}
+
+        {providers.length > 0 && (
+          <div class="sidebar-box">
+            <p class="sidebar-box__head font-mono">RELATED // 关联真实套餐</p>
+            <div class="sidebar-providers">
+              {providers.map((p) => (
+                <div class="sp-card">
+                  <div class="sp-card__top">
+                    <span class="font-mono text-red">0{p.rank}</span>
+                    <strong><a href={p.directoryPath}>{p.name}</a></strong>
+                    <span class="font-mono">¥{p.priceMonthly}/{p.dataGB}GB</span>
+                  </div>
+                  <p class="font-mono text-muted" style="font-size:0.74rem;margin:0.3rem 0 0.6rem;">
+                    标称单价 ¥{getUnitCost(p).toFixed(2)}/GB
+                  </p>
+                  <CouponCopy code={p.coupon} brandName={p.name} compact />
+                  <div style="margin-top:0.65rem;display:flex;gap:0.4rem;flex-wrap:wrap;">
+                    <AffiliateButton slug={p.slug} label="官网" size="sm" variant={p.rank === 1 ? 'red' : 'dark'} />
+                    <a href={p.assessmentPath} class="lab-btn lab-btn--outline lab-btn--sm">评测</a>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+      </aside>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .article-hero {
+    padding-block: 3rem 2.5rem;
+    background: var(--bg-paper);
+    border-bottom: var(--stroke-dark);
+  }
+
+  .article-hero__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.7rem;
+    margin-bottom: 1.1rem;
+    font-size: 0.78rem;
+  }
+
+  .article-hero__title {
+    margin: 0 0 1rem;
+    font-size: var(--text-3xl);
+    font-weight: 900;
+    line-height: 1.2;
+    max-width: 24ch;
+  }
+
+  .article-hero__desc {
+    margin: 0;
+    font-size: 1.05rem;
+    color: var(--ink-secondary);
+    max-width: 68ch;
+  }
+
+  .article-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 3rem;
+    padding-block: 3rem 5rem;
+  }
+
+  @media (min-width: 1024px) {
+    .article-grid {
+      grid-template-columns: minmax(0, 1fr) 320px;
+      align-items: start;
+    }
+  }
+
+  .article-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  @media (min-width: 1024px) {
+    .article-sidebar {
+      position: sticky;
+      top: 88px;
+    }
+  }
+
+  .sidebar-box {
+    background: var(--bg-white);
+    border: var(--stroke-dark);
+    padding: 1.15rem;
+  }
+
+  .sidebar-box__head {
+    margin: 0 0 0.85rem;
+    padding-bottom: 0.5rem;
+    border-bottom: var(--stroke-1);
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--accent-vermilion);
+    letter-spacing: 0.08em;
+  }
+
+  .toc-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  .toc-link {
+    font-size: 0.85rem;
+    color: var(--ink-graphite);
+    line-height: 1.4;
+  }
+
+  .toc-link--sub {
+    padding-left: 0.85rem;
+    font-size: 0.8rem;
+    color: var(--ink-secondary);
+  }
+
+  .toc-link:hover {
+    color: var(--accent-vermilion);
+  }
+
+  .sidebar-providers {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .sp-card {
+    padding-bottom: 1rem;
+    border-bottom: var(--stroke-1);
+  }
+
+  .sp-card:last-child {
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+
+  .sp-card__top {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    font-size: 0.92rem;
+  }
+
+  .article-faq {
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: var(--stroke-dark);
+  }
+
+  .article-faq h2 {
+    margin: 0 0 1.25rem;
+    font-size: 1.5rem;
+    font-weight: 800;
+  }
+
+  .faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .faq-item {
+    background: var(--bg-white);
+    border: var(--stroke-1);
+    padding: 0.9rem 1.1rem;
+  }
+
+  .faq-item summary {
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .faq-item p {
+    margin: 0.65rem 0 0;
+    font-size: 0.94rem;
+    color: var(--ink-secondary);
+  }
+
+  .article-sources {
+    margin-top: 2rem;
+    padding: 1rem 1.25rem;
+    background: var(--bg-white);
+    border: var(--stroke-1);
+    font-size: 0.85rem;
+  }
+
+  .article-sources ul {
+    margin: 0;
+    padding-left: 1.2rem;
+    color: var(--ink-secondary);
+  }
+</style>

@@ -1,0 +1,240 @@
+---
+import { getProviders } from '@lib/providers';
+const providers = getProviders();
+---
+
+<div
+  class="lab-search-modal"
+  id="lab-search-modal"
+  role="dialog"
+  aria-modal="true"
+  aria-label="全站全文搜索"
+>
+  <div class="lab-search-panel">
+    <div class="lab-search-panel__head">
+      <span class="font-mono" style="font-size: 0.78rem; color: var(--accent-vermilion); font-weight: 700;">
+        INDEX LAB // FULL-TEXT SEARCH
+      </span>
+      <button type="button" class="lab-search-panel__close" id="close-search-btn">
+        ESC 关闭
+      </button>
+    </div>
+
+    <div class="lab-search-panel__input-wrap">
+      <input
+        type="search"
+        id="lab-search-input"
+        placeholder="输入品牌名（光年梯、极连云…）、价格（15元/18元）、流量（120GB）或关键词…"
+        autocomplete="off"
+      />
+      <a href="/search/" class="lab-btn lab-btn--sm">完整搜索页</a>
+    </div>
+
+    <div class="lab-search-panel__quick">
+      <span class="font-mono" style="font-size: 0.72rem; color: var(--ink-secondary);">快捷索引：</span>
+      {providers.map((p) => (
+        <a href={p.directoryPath} class="lab-tag lab-tag--paper">{p.name}</a>
+      ))}
+      <a href="/find/" class="lab-tag lab-tag--red">机场推荐</a>
+    </div>
+
+    <div id="lab-search-results" class="lab-search-results" aria-live="polite">
+      <p class="lab-search-empty">键入关键词即可检索全站品牌档案、深度评测、对比研究与网络百科。</p>
+    </div>
+  </div>
+</div>
+
+<script define:vars={{ providersData: providers }}>
+  const modal = document.getElementById('lab-search-modal');
+  const input = document.getElementById('lab-search-input');
+  const resultsEl = document.getElementById('lab-search-results');
+  let pagefindInstance = null;
+
+  async function ensurePagefind() {
+    if (pagefindInstance) return pagefindInstance;
+    try {
+      const pfPath = '/pagefind/pagefind.js';
+      pagefindInstance = await import(/* @vite-ignore */ pfPath);
+      if (pagefindInstance.init) await pagefindInstance.init();
+      return pagefindInstance;
+    } catch {
+      return null;
+    }
+  }
+
+  async function runSearch(query) {
+    if (!resultsEl) return;
+    const q = query.trim();
+    if (!q) {
+      resultsEl.innerHTML =
+        '<p class="lab-search-empty">键入关键词即可检索全站品牌档案、深度评测、对比研究与网络百科。</p>';
+      return;
+    }
+
+    // 1. Instant local provider match
+    const qLower = q.toLowerCase();
+    const matchedProviders = providersData.filter(
+      (p) =>
+        p.name.toLowerCase().includes(qLower) ||
+        p.slug.toLowerCase().includes(qLower) ||
+        p.coupon.toLowerCase().includes(qLower) ||
+        `${p.priceMonthly}元`.includes(qLower) ||
+        `${p.dataGB}gb`.includes(qLower)
+    );
+
+    let html = '';
+    if (matchedProviders.length) {
+      html += '<div class="search-group-title">品牌档案直达</div>';
+      html += matchedProviders
+        .map(
+          (p) => `
+        <a class="search-hit" href="${p.directoryPath}">
+          <div class="search-hit__top">
+            <span class="lab-tag lab-tag--red">${p.code} · 第${p.rank}名</span>
+            <strong>${p.name}</strong>
+            <span class="font-mono">${p.priceMonthly}元/月 · ${p.dataGB}GB · 优惠码 ${p.coupon}</span>
+          </div>
+          <p>${p.tagline}</p>
+        </a>`
+        )
+        .join('');
+    }
+
+    // 2. Pagefind full-text index
+    const pf = await ensurePagefind();
+    if (pf) {
+      const search = await pf.search(q);
+      const top = await Promise.all(search.results.slice(0, 8).map((r) => r.data()));
+      if (top.length) {
+        html += '<div class="search-group-title">全站文章与专题检索</div>';
+        html += top
+          .map(
+            (item) => `
+          <a class="search-hit" href="${item.url}">
+            <div class="search-hit__top">
+              <strong>${item.meta?.title || item.url}</strong>
+              <span class="font-mono" style="font-size:0.72rem;color:#62625D;">${item.url}</span>
+            </div>
+            <p>${item.excerpt || ''}</p>
+          </a>`
+          )
+          .join('');
+      }
+    }
+
+    resultsEl.innerHTML =
+      html ||
+      '<p class="lab-search-empty">未找到匹配结果，请尝试更换关键词（如：光年梯、15元、100GB、Clash）。</p>';
+  }
+
+  let debounceTimer;
+  input?.addEventListener('input', (e) => {
+    clearTimeout(debounceTimer);
+    debounceTimer = setTimeout(() => runSearch(e.target.value), 160);
+  });
+
+  window.addEventListener('lab:open-search', () => {
+    modal?.classList.add('is-open');
+    setTimeout(() => input?.focus(), 40);
+  });
+</script>
+
+<style>
+  .lab-search-panel {
+    width: 100%;
+    max-width: 780px;
+    background: var(--bg-ceramic);
+    border: 2px solid var(--ink-graphite);
+    padding: 1.25rem;
+    max-height: 82vh;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .lab-search-panel__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .lab-search-panel__close {
+    background: var(--ink-graphite);
+    color: var(--bg-ceramic);
+    border: none;
+    padding: 0.3rem 0.7rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    cursor: pointer;
+  }
+
+  .lab-search-panel__input-wrap {
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  .lab-search-panel__input-wrap input {
+    flex: 1;
+    padding: 0.75rem 1rem;
+    border: 1.5px solid var(--ink-graphite);
+    background: var(--bg-white);
+    font-size: 1rem;
+  }
+
+  .lab-search-panel__quick {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  .lab-search-results {
+    overflow-y: auto;
+    border-top: var(--stroke-1);
+    padding-top: 0.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .lab-search-empty {
+    margin: 1rem 0;
+    color: var(--ink-secondary);
+    font-size: 0.9rem;
+  }
+
+  :global(.search-group-title) {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--ink-secondary);
+    margin-top: 0.4rem;
+    text-transform: uppercase;
+  }
+
+  :global(.search-hit) {
+    display: block;
+    padding: 0.8rem;
+    background: var(--bg-white);
+    border: var(--stroke-1);
+    transition: border-color 140ms ease;
+  }
+
+  :global(.search-hit:hover) {
+    border-color: var(--accent-vermilion);
+  }
+
+  :global(.search-hit__top) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 0.35rem;
+  }
+
+  :global(.search-hit p) {
+    margin: 0;
+    font-size: 0.86rem;
+    color: var(--ink-secondary);
+  }
+</style>

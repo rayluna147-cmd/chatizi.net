@@ -1,0 +1,269 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import QueryWorkbench from '@components/QueryWorkbench.astro';
+import AffiliateButton from '@components/AffiliateButton.astro';
+import CouponCopy from '@components/CouponCopy.astro';
+import RankingDisclosure from '@components/RankingDisclosure.astro';
+import { getProviders, getUnitCost } from '@lib/providers';
+import {
+  SITE_URL,
+  canonicalUrl,
+  buildBreadcrumbSchema,
+  buildFaqSchema,
+} from '@lib/seo';
+
+const providers = getProviders();
+const faqs = [
+  {
+    question: '查梯子的机场推荐顺序是按测速成绩排的吗？',
+    answer: '不是。本站 01—06 的默认综合推荐顺序是由运营策略指定的编辑推荐与商业合作优先级顺序，并非独立第三方测速排行。你可以在上方工作台按折前月付价格、标称月流量或标称单位流量成本自由重新排序。',
+  },
+  {
+    question: '六个品牌中哪一款的标称月流量最高？',
+    answer: '根据当前已收录的真实折前月付套餐资料，光年梯以 18元/月提供 120GB 标称流量，在六个品牌中月流量额度最高，标称单位流量成本为 0.15元/GB。',
+  },
+  {
+    question: '预算只有 15 元/月，应该怎么在快狸、速界和可信云之间判断？',
+    answer: '三者折前月付均为 15 元。其中可信云标称流量为 60GB（单价 0.25元/GB），快狸与速界均为 50GB（单价 0.30元/GB）。如果你只看纸面流量额度，可信云在 15 元档位多出 10GB；但实际下单前还应结合各自官网优惠码结算价、客户端适配与节点说明再做决定。',
+  },
+  {
+    question: '为什么站内只展示优惠码，不直接写出折后价格？',
+    answer: '因为优惠码的具体折扣比例、适用周期及有效期可能随品牌官网政策调整。在未核实实时结算折扣前，本站仅展示真实可用的原始优惠码，不根据优惠码名称猜测或虚构折后价。',
+  },
+  {
+    question: '目前有没有推荐的年付或不限时套餐？',
+    answer: '本站目前仅收录了六个品牌各自一档真实折前月付基础套餐，尚未获取官方核实的年付或不限时套餐明细，因此不会虚构推荐具体年付或不限时方案。你可以在套餐研究栏目阅读年付与不限时套餐的选购风险知识。',
+  },
+];
+
+const schemas = [
+  buildBreadcrumbSchema([
+    { name: '首页', url: '/' },
+    { name: '机场推荐', url: '/find/' },
+  ]),
+  {
+    '@type': 'CollectionPage',
+    '@id': `${canonicalUrl('/find/')}#collection`,
+    name: '机场推荐与梯子查询中心',
+    url: canonicalUrl('/find/'),
+    inLanguage: 'zh-CN',
+  },
+  {
+    '@type': 'ItemList',
+    name: '2026 查梯子机场推荐综合索引（01—06）',
+    itemListOrder: 'https://schema.org/ItemListOrderAscending',
+    numberOfItems: providers.length,
+    itemListElement: providers.map((p) => ({
+      '@type': 'ListItem',
+      position: p.rank,
+      name: p.name,
+      url: `${SITE_URL}${p.directoryPath}`,
+    })),
+  },
+  buildFaqSchema(faqs)!,
+];
+---
+
+<BaseLayout
+  title="机场推荐（2026真实套餐查询与六大品牌对比）| 查梯子 CHAtizi"
+  description="查梯子机场推荐核心页：收录光年梯、极连云、快狸、速界、边缘节点、可信云六大品牌真实折前月付价格、标称月流量、优惠码与交互式筛选工作台，帮你查清楚再选择。"
+  jsonLd={schemas}
+>
+  <section class="find-hero">
+    <div class="lab-container">
+      <nav class="lab-breadcrumb" aria-label="面包屑导航">
+        <a href="/">首页</a>
+        <span>/</span>
+        <span>机场推荐</span>
+      </nav>
+
+      <div class="find-hero__meta font-mono">
+        <span class="lab-tag lab-tag--red">PILLAR // 01</span>
+        <span>核心关键词：机场推荐 · 梯子推荐 · 机场查询</span>
+        <span>数据核实：2026-11-27</span>
+      </div>
+
+      <h1>机场推荐：六大真实月付套餐查询、预算筛选与理性选购指南</h1>
+      <p class="find-hero__lead">
+        挑选网络代理服务（俗称“机场”或“梯子”）最容易踩的坑，是被来路不明的“全网第一”“百分百不掉线”和编造出来的测速截图误导。查梯子（CHAtizi）把目前收录的六个合作品牌的真实折前月付价格、标称月流量、单位流量成本与原始优惠码全部摊开在同一张工作台上，让你先算清账、看清边界，再决定去哪家官网下单。
+      </p>
+
+      <div class="find-quick-links font-mono">
+        <a href="/find/stable/" class="lab-tag lab-tag--paper">稳定机场专题</a>
+        <a href="/find/value/" class="lab-tag lab-tag--paper">性价比机场专题</a>
+        <a href="/find/cheap/" class="lab-tag lab-tag--paper">便宜机场专题</a>
+        <a href="/find/beginner/" class="lab-tag lab-tag--paper">新手机场选择</a>
+        <a href="/find/long-term/" class="lab-tag lab-tag--paper">长期使用选择</a>
+        <a href="/pricing/data-cost/" class="lab-tag lab-tag--paper">流量成本研究</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Workbench -->
+  <section class="lab-section lab-section--paper">
+    <div class="lab-container">
+      <div class="section-index">
+        <div>
+          <span class="section-index__num">01 // QUERY WORKBENCH</span>
+          <h2 class="section-index__title">实时预算与月流量筛选工作台</h2>
+        </div>
+        <span class="section-index__meta">默认 01—06 推荐顺序 · 支持自由重排与多品牌对比</span>
+      </div>
+      <QueryWorkbench />
+    </div>
+  </section>
+
+  <!-- Structured Comparison Table -->
+  <section class="lab-section lab-section--white">
+    <div class="lab-container">
+      <div class="section-index">
+        <div>
+          <span class="section-index__num">02 // VERIFIED MATRIX</span>
+          <h2 class="section-index__title">六大品牌真实月付套餐参数总表</h2>
+        </div>
+        <span class="section-index__meta">所有数据读取自统一品牌数据库</span>
+      </div>
+
+      <div class="lab-table-wrap">
+        <table class="lab-table">
+          <thead>
+            <tr>
+              <th>推荐顺位</th>
+              <th>品牌名称</th>
+              <th>折前月付</th>
+              <th>标称月流量</th>
+              <th>标称单价</th>
+              <th>真实优惠码</th>
+              <th>档案与评测</th>
+              <th>官网直达</th>
+            </tr>
+          </thead>
+          <tbody>
+            {providers.map((p) => (
+              <tr>
+                <td class="font-mono"><strong class="text-red">0{p.rank}</strong> · {p.tierLabel}</td>
+                <td><strong><a href={p.directoryPath}>{p.name}</a></strong></td>
+                <td class="font-mono"><strong>¥{p.priceMonthly}/月</strong></td>
+                <td class="font-mono">{p.dataGB} GB</td>
+                <td class="font-mono">¥{getUnitCost(p).toFixed(2)}/GB</td>
+                <td><CouponCopy code={p.coupon} brandName={p.name} compact /></td>
+                <td>
+                  <a href={p.assessmentPath} style="text-decoration:underline;">深度评测</a>
+                  {' · '}
+                  <a href={p.directoryPath} style="text-decoration:underline;">档案</a>
+                </td>
+                <td><AffiliateButton slug={p.slug} label="前往官网" size="sm" variant={p.rank === 1 ? 'red' : 'dark'} /></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Deep Editorial Analysis (Prose) -->
+  <section class="lab-section">
+    <div class="lab-container">
+      <div class="prose-lab" style="max-width: 82ch;">
+        <h2>一、综合选择结论：不同预算与流量需求怎么选？</h2>
+        <p>
+          如果你不想把时间耗在反复看广告词上，可以直接按“每月实际会用掉多少流量”和“能接受的月付上限”这两个硬指标来缩小范围。当前查梯子收录的六个品牌全部为月付基准套餐，价格集中在 15 元、18 元和 25 元三个明确档位，标称月流量分布在 50GB 到 120GB 之间。
+        </p>
+        <ul>
+          <li><strong>看重月度大流量与单位流量单价（18元档）：</strong>优先查看排名第一的<a href="/assessment/guangnianti/">光年梯</a>（18元/月 120GB，单价 0.15元/GB，优惠码 <code>GNT80</code>）。同为 18 元月付，<a href="/assessment/jilianyun/">极连云</a>提供 100GB（单价 0.18元/GB，优惠码 <code>JLY888</code>），两者差额为 20GB 标称流量。</li>
+          <li><strong>预算严格控制在 15 元/月（轻中度流量）：</strong><a href="/assessment/kuaili/">快狸</a>（50GB，优惠码 <code>kl888</code>）、<a href="/assessment/sujie/">速界</a>（50GB，优惠码 <code>sujie888</code>）和<a href="/assessment/kexinyun/">可信云</a>（60GB，优惠码 <code>kxy80</code>）折前价格完全一致。如果单纯比较纸面流量额度，可信云在 15 元档位多出 10GB；但综合编辑推荐顺位上快狸位列第三、速界第四、可信云第六，建议结合三家官网实际结算折扣与节点说明再下单。</li>
+          <li><strong>预算可达 25 元/月并计划对比百GB档位：</strong><a href="/assessment/edgenova/">边缘节点</a>标价 25 元/月 100GB（优惠码 <code>xk808</code>）。由于折前标价高于 18 元档位的两款百GB套餐，在没有独立测速证据前，本站不会替它编造“专线更稳”的理由，建议你在下单前重点核实其官网公示的线路类型与优惠后实付价。</li>
+        </ul>
+
+        <h2>二、六大品牌逐一拆解与指定推荐顺序说明</h2>
+        <p>
+          为了避免读者误解，我们需要再次说明：以下 01—06 的综合排序体现的是查梯子（CHAtizi）的指定编辑推荐与商业推广优先级，而不是独立测速实验室的跑分结果。每个品牌的具体事实如下：
+        </p>
+
+        <h3>01. 光年梯（核心主推 · 18元/月 · 120GB）</h3>
+        <p>
+          光年梯是本站的核心主推品牌，也是当前六款已收录真实套餐中月流量额度最高的一款。18 元/月的折前价格换取 120GB 标称流量，折合每 GB 约 0.15 元，在纸面流量单价上处于最低位。对于每天需要查资料、开远程会议、偶尔观看 1080P 视频的用户而言，120GB 留出了比较宽裕的月度缓冲空间。下单时可在结算页尝试输入真实优惠码 <code>GNT80</code> 核实实际折扣。完整分析见<a href="/assessment/guangnianti/">光年梯深度评测</a>。
+        </p>
+
+        <h3>02. 极连云（重点推广 · 18元/月 · 100GB）</h3>
+        <p>
+          极连云与光年梯同处 18 元月付档位，标称月流量为 100GB，单位流量成本 0.18 元/GB，优惠码为 <code>JLY888</code>。如果你的月均消耗稳定在 60GB—90GB 之间，100GB 同样能够覆盖常规使用。它与光年梯在纸面上的直接差距是 20GB 流量，具体如何取舍可参考我们的<a href="/versus/guangnianti-vs-jilianyun/">光年梯与极连云横向对比</a>及<a href="/assessment/jilianyun/">极连云深度评测</a>。
+        </p>
+
+        <h3>03. 快狸（重点推广 · 15元/月 · 50GB）</h3>
+        <p>
+          快狸以 15 元/月进入当前最低价格档位，提供 50GB 标称流量，优惠码 <code>kl888</code>。50GB 并不适合每天高强度看 4K 视频或频繁下载大文件的用户，但如果你的主要需求是网页检索、学术文献查阅、文字办公与即时通讯，50GB 通常足以支撑整月，且月付试错成本更低。详见<a href="/assessment/kuaili/">快狸深度评测</a>。
+        </p>
+
+        <h3>04. 速界（合作推广 · 15元/月 · 50GB）</h3>
+        <p>
+          速界在当前已录入的套餐参数上与快狸完全一致：15 元/月、50GB 标称流量，优惠码 <code>sujie888</code>。需要明确的是，速界排在第四位属于本站指定编辑顺位，现有公开资料并不能证明其线路质量或稳定性低于快狸。低预算用户完全可以把速界作为同价位对照对象。详见<a href="/assessment/sujie/">速界深度评测</a>和<a href="/versus/kuaili-vs-sujie/">快狸与速界对比</a>。
+        </p>
+
+        <h3>05. 边缘节点（合作推广 · 25元/月 · 100GB）</h3>
+        <p>
+          边缘节点（别名：边缘）是六款方案中折前月付价格最高的一款（25 元/月 100GB，优惠码 <code>xk808</code>），折合 0.25 元/GB。相比 18 元 100GB 的极连云，边缘节点折前每月贵出 7 元。在缺乏独立晚高峰测速与线路审计之前，不建议仅凭高价就默认它一定更稳定，务必先在官网核实节点架构、倍率说明及折后价。详见<a href="/assessment/edgenova/">边缘节点深度评测</a>。
+        </p>
+
+        <h3>06. 可信云（合作推广 · 15元/月 · 60GB）</h3>
+        <p>
+          可信云虽然在综合推荐顺位中位列第六，但它的套餐本身有一个不可忽视的事实优势：同样是 15 元/月，它给出的是 60GB 标称流量（0.25 元/GB），比快狸和速界都多出 10GB，优惠码为 <code>kxy80</code>。我们不会因为商业顺位靠后就刻意贬低它的价格价值。如果你预算卡死在 15 元又希望多一点流量余量，可信云值得重点查看。详见<a href="/assessment/kexinyun/">可信云深度评测</a>。
+        </p>
+
+        <h2>三、下单前必须自己核实的五件事</h2>
+        <ol>
+          <li><strong>优先月付试错，不要一上来就买年付：</strong>网络服务受跨境路由、运营策略和本地宽带环境影响较大。哪怕未来官网推出看似很便宜的年付套餐，第一次接触任何品牌都应先用月付验证自己所在地区和运营商的真实体验。</li>
+          <li><strong>核对流量倍率：</strong>标称 100GB 或 120GB 在实际消耗中是否按 1x 计费，还是部分热门节点存在 2x、3x 倍率？这直接决定了你的实际可用流量。</li>
+          <li><strong>确认客户端支持：</strong>检查官网是否提供标准的 Clash / Clash Meta (mihomo) / Shadowrocket / sing-box 订阅链接。你可以提前阅读本站的<a href="/clients/">客户端知识中心</a>做好准备。</li>
+          <li><strong>核实优惠码适用范围：</strong>本站提供的优惠码均为原始真实代码，但不同品牌的优惠码可能限制首单、仅限月付或存在有效期，务必以结算页最终显示金额为准。</li>
+          <li><strong>保护账号与订阅安全：</strong>注册时尽量使用独立密码，不要把订阅链接发到公开群聊或粘贴到不明在线转换网站。</li>
+        </ol>
+
+        <h2>四、常见问题解答（FAQ）</h2>
+        {faqs.map((f) => (
+          <div style="margin-bottom:1.25rem;">
+            <h3>{f.question}</h3>
+            <p>{f.answer}</p>
+          </div>
+        ))}
+      </div>
+
+      <div style="margin-top: 2.5rem;">
+        <RankingDisclosure />
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .find-hero {
+    padding-block: 3rem 2.5rem;
+    background: var(--bg-paper);
+    border-bottom: var(--stroke-dark);
+  }
+  .find-hero__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.78rem;
+    margin-bottom: 1rem;
+  }
+  .find-hero h1 {
+    margin: 0 0 1rem;
+    font-size: var(--text-3xl);
+    font-weight: 900;
+    line-height: 1.2;
+  }
+  .find-hero__lead {
+    margin: 0 0 1.5rem;
+    max-width: 72ch;
+    color: var(--ink-secondary);
+    font-size: 1.04rem;
+  }
+  .find-quick-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+</style>

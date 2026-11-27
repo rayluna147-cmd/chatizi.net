@@ -1,0 +1,71 @@
+---
+interface Props {
+  code: string;
+  brandName?: string;
+  compact?: boolean;
+}
+
+const { code, brandName, compact = false } = Astro.props;
+---
+
+<div class={`coupon-box ${compact ? 'coupon-box--compact' : ''}`} data-coupon-wrap>
+  <span class="coupon-box__label">优惠码</span>
+  <code class="coupon-box__code" data-coupon-value={code}>{code}</code>
+  <button
+    type="button"
+    class="coupon-box__btn"
+    data-copy-coupon={code}
+    aria-label={`复制 ${brandName || ''} 优惠码 ${code}`}
+  >
+    复制
+  </button>
+  <span class="coupon-box__status" role="status" aria-live="polite" data-copy-status></span>
+</div>
+
+<style>
+  .coupon-box {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.35rem 0.55rem;
+    background: var(--bg-ceramic);
+    border: 1px dashed var(--ink-graphite);
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+  }
+  .coupon-box--compact {
+    padding: 0.25rem 0.45rem;
+    font-size: 0.75rem;
+  }
+  .coupon-box__label {
+    color: var(--ink-secondary);
+    font-size: 0.7rem;
+  }
+  .coupon-box__code {
+    font-weight: 700;
+    color: var(--accent-vermilion);
+    letter-spacing: 0.04em;
+    user-select: all;
+  }
+  .coupon-box__btn {
+    padding: 0.18rem 0.55rem;
+    background: var(--ink-graphite);
+    color: var(--bg-ceramic);
+    border: none;
+    cursor: pointer;
+    font-family: var(--font-heading);
+    font-size: 0.72rem;
+    font-weight: 700;
+    transition: background-color 160ms ease;
+  }
+  .coupon-box__btn:hover {
+    background: var(--accent-vermilion);
+    color: var(--bg-white);
+  }
+  .coupon-box__status {
+    font-size: 0.7rem;
+    color: var(--accent-vermilion-dark);
+    font-weight: 700;
+  }
+</style>

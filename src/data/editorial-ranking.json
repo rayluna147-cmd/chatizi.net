@@ -1,0 +1,13 @@
+{
+  "version": "1.0.0",
+  "updatedDate": "2026-11-27",
+  "policy": "综合推荐顺序为查梯子（CHAtizi）指定编辑推荐与商业推广优先级排序，非独立测速排行榜。用户可在查询工作台按折前月付价格、标称月流量或标称单位流量成本自由重排。",
+  "order": [
+    "guangnianti",
+    "jilianyun",
+    "kuaili",
+    "sujie",
+    "edgenova",
+    "kexinyun"
+  ]
+}

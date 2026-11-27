@@ -1,0 +1,925 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import QueryWorkbench from '@components/QueryWorkbench.astro';
+import AffiliateButton from '@components/AffiliateButton.astro';
+import CouponCopy from '@components/CouponCopy.astro';
+import RankingDisclosure from '@components/RankingDisclosure.astro';
+import { getProviders, getUnitCost } from '@lib/providers';
+import { getCollection } from 'astro:content';
+import { SITE_URL, buildBreadcrumbSchema } from '@lib/seo';
+
+const providers = getProviders();
+const notes = (await getCollection('notes', ({ data }) => !data.draft)).slice(0, 6);
+const comparisons = (await getCollection('comparisons', ({ data }) => !data.draft)).slice(0, 6);
+
+const homeSchema = [
+  buildBreadcrumbSchema([{ name: '首页', url: '/' }]),
+  {
+    '@type': 'ItemList',
+    name: '查梯子 CHAtizi 综合推荐机场品牌顺序',
+    itemListOrder: 'https://schema.org/ItemListOrderAscending',
+    numberOfItems: providers.length,
+    itemListElement: providers.map((p) => ({
+      '@type': 'ListItem',
+      position: p.rank,
+      name: p.name,
+      url: `${SITE_URL}${p.directoryPath}`,
+    })),
+  },
+];
+---
+
+<BaseLayout
+  title="查梯子 CHAtizi — 机场推荐、品牌档案查询与套餐价格比较实验室"
+  description="查梯子（CHAtizi）INDEX LAB 动态索引实验室：提供真实机场推荐、六大合作品牌档案查询、折前月付价格与流量成本计算、2500字独立深度评测、客户端与网络百科。"
+  jsonLd={homeSchema}
+>
+  <!-- 01. FIRST SCREEN: 3D MECHANICAL ARCHIVE APPARATUS -->
+  <section class="hero-lab">
+    <div class="lab-container hero-lab__grid">
+      <div class="hero-lab__copy">
+        <div class="hero-lab__kicker font-mono">
+          <span class="lab-tag lab-tag--red">INDEX LAB // 00</span>
+          <span>CHAtizi · 查梯子动态索引实验室</span>
+        </div>
+
+        <div class="hero-lab__display font-display" aria-hidden="true">
+          <span class="kinetic-line"><span class="kinetic-line__inner">FIND.</span></span>
+          <span class="kinetic-line"><span class="kinetic-line__inner text-red">CHECK.</span></span>
+          <span class="kinetic-line"><span class="kinetic-line__inner">COMPARE.</span></span>
+        </div>
+
+        <h1 class="hero-lab__h1">
+          查清楚，再选择：机场推荐、真实品牌档案与套餐价格查询平台
+        </h1>
+
+        <p class="hero-lab__lead">
+          拒绝模板化榜单与虚构测速。本站统一管理六大合作网络服务品牌真实折前月付套餐、标称月流量与优惠码，以实验室档案索引结构帮助你完成筛选、横向比对与理性决策。
+        </p>
+
+        <div class="hero-lab__cta">
+          <a href="/find/" class="lab-btn lab-btn--red" data-magnetic>
+            <span>进入机场推荐中心</span>
+            <span class="lab-btn__arrow">→</span>
+          </a>
+          <a href="/directory/" class="lab-btn lab-btn--outline">
+            <span>查阅品牌档案</span>
+          </a>
+          <a href="/pricing/" class="lab-btn lab-btn--outline">
+            <span>比较套餐价格</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-lab__stage">
+        <div class="stage-frame">
+          <div class="stage-frame__bar font-mono">
+            <span>APPARATUS // 6-ARCHIVE MATRIX</span>
+            <span id="stage-active-label">IDX-01 光年梯</span>
+          </div>
+          <div id="index-lab-canvas" class="stage-canvas" aria-label="三维机械档案索引装置">
+            <!-- Static Industrial Fallback when WebGL unavailable -->
+            <div class="stage-fallback">
+              {providers.map((p) => (
+                <div class={`sf-plate ${p.rank === 1 ? 'sf-plate--red' : ''}`}>
+                  <span class="font-mono">{p.code}</span>
+                  <strong>{p.name}</strong>
+                  <span class="font-mono">¥{p.priceMonthly} / {p.dataGB}GB</span>
+                </div>
+              ))}
+            </div>
+          </div>
+          <div class="stage-frame__foot font-mono">
+            <span>POINTER PARALLAX · SCROLL EXPAND</span>
+            <span>6 VERIFIED RECORDS</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02. SECOND SCREEN: GIANT VERMILION QUERY BLOCK -->
+  <section class="lab-section lab-section--red" data-lab-reveal>
+    <div class="lab-container">
+      <div class="red-query">
+        <div class="red-query__head">
+          <span class="font-mono" style="letter-spacing:0.14em;font-weight:700;">01 // QUICK ARCHIVE LOOKUP</span>
+          <h2>直接查品牌、查预算、查流量</h2>
+        </div>
+
+        <form action="/search/" method="get" class="red-query__form">
+          <label for="hero-q" class="sr-only">搜索品牌、价格或网络关键词</label>
+          <input
+            type="search"
+            id="hero-q"
+            name="q"
+            placeholder="输入品牌名（光年梯 / 极连云 / 快狸 / 速界 / 边缘节点 / 可信云）或 15元 / 100GB / Clash…"
+          />
+          <button type="submit" class="lab-btn">检索全站档案 →</button>
+        </form>
+
+        <div class="red-query__chips font-mono">
+          <span>快捷入口：</span>
+          <a href="/find/">机场推荐核心榜</a>
+          <a href="/find/cheap/">15元低预算档位</a>
+          <a href="/find/value/">18元百GB高性价比</a>
+          <a href="/pricing/data-cost/">单位流量成本表</a>
+          <a href="/versus/guangnianti-vs-jilianyun/">光年梯 vs 极连云</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03. THIRD SCREEN: 6-BRAND DYNAMIC RANKING (01-06 FIXED ORDER) -->
+  <section class="lab-section" id="ranking-index">
+    <div class="lab-container">
+      <div class="section-index">
+        <div>
+          <span class="section-index__num">02 // EDITORIAL INDEX 01—06</span>
+          <h2 class="section-index__title">六大合作品牌综合推荐索引</h2>
+        </div>
+        <span class="section-index__meta">固定编辑推荐顺序 · 统一真实数据源</span>
+      </div>
+
+      <div class="ranking-split">
+        <div class="ranking-rows" id="home-ranking-rows">
+          {providers.map((p, idx) => (
+            <article
+              class={`index-row r-item ${idx === 0 ? 'is-active' : ''}`}
+              data-rank-row={idx}
+              data-slug={p.slug}
+            >
+              <button type="button" class="r-item__trigger" aria-expanded={idx === 0 ? 'true' : 'false'}>
+                <span class="r-item__num font-display">0{p.rank}</span>
+                <span class="r-item__name">
+                  <strong>{p.name}</strong>
+                  <small class="font-mono text-muted">{p.tierLabel} · {p.code}</small>
+                </span>
+                <span class="r-item__spec font-mono">
+                  <strong>¥{p.priceMonthly}/月</strong>
+                  <span>{p.dataGB}GB</span>
+                </span>
+                <span class="r-item__toggle font-mono">{idx === 0 ? '−' : '+'}</span>
+              </button>
+
+              <div class={`fold-drawer ${idx === 0 ? 'is-open' : ''}`}>
+                <div class="fold-drawer__inner">
+                  <div class="r-item__body">
+                    <p>{p.rankingReason}</p>
+                    <div class="r-item__meta">
+                      <CouponCopy code={p.coupon} brandName={p.name} compact />
+                      <span class="font-mono text-muted" style="font-size:0.78rem;">
+                        标称单价：¥{getUnitCost(p).toFixed(2)}/GB（折前）
+                      </span>
+                    </div>
+                    <div class="r-item__actions">
+                      <AffiliateButton slug={p.slug} label={`前往 ${p.name} 官网`} size="sm" variant={p.rank === 1 ? 'red' : 'dark'} />
+                      <a href={p.assessmentPath} class="lab-btn lab-btn--outline lab-btn--sm">阅读深度评测</a>
+                      <a href={p.directoryPath} class="lab-btn lab-btn--outline lab-btn--sm">查看档案</a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+
+        <aside class="ranking-preview" id="ranking-preview" aria-live="polite">
+          <div class="rp-card">
+            <div class="rp-card__top font-mono">
+              <span id="rp-code">IDX-01</span>
+              <span id="rp-tier" class="lab-tag lab-tag--red">核心主推</span>
+            </div>
+            <img id="rp-logo" src={providers[0].logo} alt={`${providers[0].name} 档案标识`} width="120" height="120" />
+            <h3 id="rp-name">{providers[0].name}</h3>
+            <p id="rp-tagline" class="text-muted">{providers[0].tagline}</p>
+            <dl class="rp-specs font-mono">
+              <div><dt>折前月付</dt><dd id="rp-price">¥{providers[0].priceMonthly}/月</dd></div>
+              <div><dt>标称月流量</dt><dd id="rp-gb">{providers[0].dataGB} GB</dd></div>
+              <div><dt>标称单价</dt><dd id="rp-unit">¥{getUnitCost(providers[0]).toFixed(2)}/GB</dd></div>
+              <div><dt>真实优惠码</dt><dd id="rp-coupon" class="text-red">{providers[0].coupon}</dd></div>
+            </dl>
+            <div class="rp-actions">
+              <a id="rp-review-link" href={providers[0].assessmentPath} class="lab-btn lab-btn--outline" style="width:100%;">
+                进入独立评测 →
+              </a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04. FOURTH SCREEN: INTERACTIVE BUDGET & TRAFFIC WORKBENCH -->
+  <section class="lab-section lab-section--paper" data-lab-reveal>
+    <div class="lab-container">
+      <div class="section-index">
+        <div>
+          <span class="section-index__num">03 // INTERACTIVE WORKBENCH</span>
+          <h2 class="section-index__title">交互式预算与流量筛选工作台</h2>
+        </div>
+        <span class="section-index__meta">自由重排 · 2-3品牌同屏对比</span>
+      </div>
+      <QueryWorkbench />
+    </div>
+  </section>
+
+  <!-- 05. FIFTH SCREEN: ASYMMETRIC DEEP REVIEW PUBLICATION -->
+  <section class="lab-section" data-lab-reveal>
+    <div class="lab-container">
+      <div class="section-index">
+        <div>
+          <span class="section-index__num">04 // ASSESSMENT PUBLICATION</span>
+          <h2 class="section-index__title">六大品牌独立深度评测</h2>
+        </div>
+        <a href="/assessment/" class="font-mono text-red" style="font-weight:700;">全部评测中心 →</a>
+      </div>
+
+      <div class="pub-layout">
+        <!-- Flagship Review: 光年梯 -->
+        <article class="pub-flagship">
+          <div class="pub-flagship__meta font-mono">
+            <span class="lab-tag lab-tag--red">旗舰评测 // NO.01</span>
+            <span>18元/月 · 120GB · 优惠码 GNT80</span>
+          </div>
+          <h3>
+            <a href="/assessment/guangnianti/">光年梯机场评测：18元120GB套餐到底适合哪些用户？</a>
+          </h3>
+          <p>
+            在当前六款已收录真实月付方案中，光年梯以18元/月提供120GB标称流量，标称单位流量成本低至0.15元/GB。本文从真实套餐结构、流量消耗模型、同价位横向对比与待核实维度展开2500字以上独立剖析。
+          </p>
+          <div class="pub-flagship__foot">
+            <a href="/assessment/guangnianti/" class="lab-btn lab-btn--red">阅读完整评测 →</a>
+            <AffiliateButton slug="guangnianti" label="光年梯官网" variant="outline" />
+          </div>
+        </article>
+
+        <!-- Two Featured Reviews: 极连云 & 快狸 -->
+        <div class="pub-featured">
+          <article class="pub-item">
+            <span class="font-mono text-red">NO.02 // FEATURED</span>
+            <h4><a href="/assessment/jilianyun/">极连云机场怎么样？100GB月付套餐与购买选择分析</a></h4>
+            <p class="text-muted">18元/月提供100GB流量，拆解百GB月付预算区间内与光年梯、边缘节点的真实取舍。</p>
+            <a href="/assessment/jilianyun/" class="font-mono">阅读评测 →</a>
+          </article>
+
+          <article class="pub-item">
+            <span class="font-mono text-red">NO.03 // FEATURED</span>
+            <h4><a href="/assessment/kuaili/">快狸机场深度评测：15元50GB套餐的预算与流量取舍</a></h4>
+            <p class="text-muted">低至15元/月的入门门槛，50GB流量在日常网页、办公与轻度视频场景下究竟够不够用？</p>
+            <a href="/assessment/kuaili/" class="font-mono">阅读评测 →</a>
+          </article>
+        </div>
+
+        <!-- Compact Editorial Index: 速界, 边缘节点, 可信云 -->
+        <div class="pub-compact">
+          <p class="font-mono text-muted" style="font-size:0.75rem;margin:0 0 0.75rem;">更多品牌评测索引</p>
+          <a href="/assessment/sujie/" class="pub-compact__row">
+            <span class="font-mono text-red">04</span>
+            <strong>速界机场评测：低预算用户如何判断这款15元50GB套餐？</strong>
+            <span class="font-mono">→</span>
+          </a>
+          <a href="/assessment/edgenova/" class="pub-compact__row">
+            <span class="font-mono text-red">05</span>
+            <strong>边缘节点机场评测：25元100GB套餐值得考虑吗？</strong>
+            <span class="font-mono">→</span>
+          </a>
+          <a href="/assessment/kexinyun/" class="pub-compact__row">
+            <span class="font-mono text-red">06</span>
+            <strong>可信云机场评测：15元60GB套餐的实际选择价值</strong>
+            <span class="font-mono">→</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06. SIXTH SCREEN: BRAND COMPARISON RESEARCH -->
+  <section class="lab-section lab-section--white" data-lab-reveal>
+    <div class="lab-container">
+      <div class="section-index">
+        <div>
+          <span class="section-index__num">05 // VERSUS MATRIX</span>
+          <h2 class="section-index__title">品牌横向对比研究</h2>
+        </div>
+        <a href="/versus/" class="font-mono text-red" style="font-weight:700;">进入对比中心 →</a>
+      </div>
+
+      <div class="versus-strip">
+        {comparisons.map((c, idx) => (
+          <a href={`/versus/${c.slug}/`} class="versus-cell">
+            <span class="font-mono text-red">VS-0{idx + 1}</span>
+            <h3>{c.data.title}</h3>
+            <p class="text-muted">{c.data.verdictSummary}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 07. SEVENTH SCREEN: CLIENTS & NETWORK WIKI -->
+  <section class="lab-section lab-section--paper" data-lab-reveal>
+    <div class="lab-container">
+      <div class="section-index">
+        <div>
+          <span class="section-index__num">06 // CLIENTS & WIKI</span>
+          <h2 class="section-index__title">客户端知识库与网络技术百科</h2>
+        </div>
+        <span class="section-index__meta">从零基础入门到协议排错</span>
+      </div>
+
+      <div class="wiki-duo">
+        <div class="wiki-panel">
+          <span class="font-display wiki-panel__big">05</span>
+          <h3>客户端知识中心</h3>
+          <p>覆盖 Clash Verge、Clash Meta (mihomo)、Shadowrocket、sing-box 及 Windows / macOS / Android / iOS 全平台配置思路与常见排错。</p>
+          <a href="/clients/" class="lab-btn">浏览客户端文档 →</a>
+        </div>
+        <div class="wiki-panel">
+          <span class="font-display wiki-panel__big">06</span>
+          <h3>网络百科词条</h3>
+          <p>系统拆解 IPLC/IEPL、流量倍率、TUN 模式、延迟与丢包、DNS 污染、订阅链接安全与机场基础概念，不堆砌术语，直讲原理。</p>
+          <a href="/wiki/" class="lab-btn lab-btn--outline">查阅网络百科 →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 08. EIGHTH SCREEN: TOPICS & LATEST NOTES -->
+  <section class="lab-section" data-lab-reveal>
+    <div class="lab-container">
+      <div class="section-index">
+        <div>
+          <span class="section-index__num">07 // TOPICS & RESEARCH NOTES</span>
+          <h2 class="section-index__title">专题入口与最新长尾研究</h2>
+        </div>
+        <a href="/notes/" class="font-mono text-red" style="font-weight:700;">全部研究文章 →</a>
+      </div>
+
+      <div class="notes-list">
+        {notes.map((n, i) => (
+          <a href={`/notes/${n.slug}/`} class="note-line">
+            <span class="font-mono text-red">N-{String(i + 1).padStart(2, '0')}</span>
+            <strong>{n.data.title}</strong>
+            <span class="lab-tag lab-tag--paper">{n.data.cluster}</span>
+            <span class="font-mono text-muted">{n.data.updatedDate}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 09. NINTH SCREEN: METHODOLOGY & COMMERCIAL DISCLOSURE -->
+  <section class="lab-section lab-section--white">
+    <div class="lab-container">
+      <div class="section-index">
+        <div>
+          <span class="section-index__num">08 // METHODOLOGY & TRANSPARENCY</span>
+          <h2 class="section-index__title">编辑方法论与商业合作披露</h2>
+        </div>
+      </div>
+      <RankingDisclosure />
+    </div>
+  </section>
+</BaseLayout>
+
+<script define:vars={{ homeProviders: providers.map((p) => ({ ...p, unitCost: getUnitCost(p) })) }}>
+  // Interactive Ranking Rows + Preview Sync + 3D Scene Plate Sync
+  let sceneHandle = null;
+
+  async function mountHomeScene() {
+    const canvasHost = document.getElementById('index-lab-canvas');
+    if (!canvasHost) return;
+    try {
+      const mod = await import('/src/webgl/IndexLabScene.ts');
+      sceneHandle?.destroy();
+      sceneHandle = mod.mountIndexLabScene(canvasHost);
+    } catch {
+      // Fallback already rendered in HTML
+    }
+  }
+
+  function bindRankingInteraction() {
+    const rows = document.querySelectorAll('[data-rank-row]');
+    const stageLabel = document.getElementById('stage-active-label');
+    const rpCode = document.getElementById('rp-code');
+    const rpTier = document.getElementById('rp-tier');
+    const rpLogo = document.getElementById('rp-logo');
+    const rpName = document.getElementById('rp-name');
+    const rpTagline = document.getElementById('rp-tagline');
+    const rpPrice = document.getElementById('rp-price');
+    const rpGb = document.getElementById('rp-gb');
+    const rpUnit = document.getElementById('rp-unit');
+    const rpCoupon = document.getElementById('rp-coupon');
+    const rpReview = document.getElementById('rp-review-link');
+
+    function activate(idx) {
+      const p = homeProviders[idx];
+      if (!p) return;
+
+      rows.forEach((r, i) => {
+        const active = i === idx;
+        r.classList.toggle('is-active', active);
+        const drawer = r.querySelector('.fold-drawer');
+        const trigger = r.querySelector('.r-item__trigger');
+        const toggle = r.querySelector('.r-item__toggle');
+        drawer?.classList.toggle('is-open', active);
+        trigger?.setAttribute('aria-expanded', String(active));
+        if (toggle) toggle.textContent = active ? '−' : '+';
+      });
+
+      if (stageLabel) stageLabel.textContent = `${p.code} ${p.name}`;
+      if (rpCode) rpCode.textContent = p.code;
+      if (rpTier) rpTier.textContent = p.tierLabel;
+      if (rpLogo) {
+        rpLogo.setAttribute('src', p.logo);
+        rpLogo.setAttribute('alt', `${p.name} 档案标识`);
+      }
+      if (rpName) rpName.textContent = p.name;
+      if (rpTagline) rpTagline.textContent = p.tagline;
+      if (rpPrice) rpPrice.textContent = `¥${p.priceMonthly}/月`;
+      if (rpGb) rpGb.textContent = `${p.dataGB} GB`;
+      if (rpUnit) rpUnit.textContent = `¥${p.unitCost.toFixed(2)}/GB`;
+      if (rpCoupon) rpCoupon.textContent = p.coupon;
+      if (rpReview) rpReview.setAttribute('href', p.assessmentPath);
+
+      sceneHandle?.highlightPlate(idx);
+    }
+
+    rows.forEach((row, idx) => {
+      const trigger = row.querySelector('.r-item__trigger');
+      trigger?.addEventListener('click', () => activate(idx));
+      if (window.matchMedia('(pointer: fine)').matches) {
+        row.addEventListener('mouseenter', () => activate(idx));
+      }
+    });
+  }
+
+  document.addEventListener('astro:before-preparation', () => {
+    sceneHandle?.destroy();
+    sceneHandle = null;
+  });
+
+  document.addEventListener('astro:page-load', () => {
+    bindRankingInteraction();
+    mountHomeScene();
+  });
+</script>
+
+<style>
+  .hero-lab {
+    padding-block: clamp(2.5rem, 5vw, 4.5rem) clamp(3rem, 6vw, 5rem);
+  }
+
+  .hero-lab__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    align-items: center;
+  }
+
+  @media (min-width: 1024px) {
+    .hero-lab__grid {
+      grid-template-columns: 1.08fr 0.92fr;
+    }
+  }
+
+  .hero-lab__kicker {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.78rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .hero-lab__display {
+    font-size: clamp(3.2rem, 7.5vw, 6.2rem);
+    font-weight: 900;
+    line-height: 0.92;
+    letter-spacing: -0.04em;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-lab__h1 {
+    margin: 0 0 1rem;
+    font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+    font-weight: 800;
+    line-height: 1.35;
+  }
+
+  .hero-lab__lead {
+    margin: 0 0 1.75rem;
+    color: var(--ink-secondary);
+    max-width: 58ch;
+  }
+
+  .hero-lab__cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .stage-frame {
+    border: 2px solid var(--ink-graphite);
+    background: var(--bg-white);
+  }
+
+  .stage-frame__bar,
+  .stage-frame__foot {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.6rem 0.9rem;
+    font-size: 0.72rem;
+    background: var(--bg-paper);
+  }
+
+  .stage-frame__bar {
+    border-bottom: var(--stroke-dark);
+  }
+
+  .stage-frame__foot {
+    border-top: var(--stroke-dark);
+    color: var(--ink-secondary);
+  }
+
+  .stage-canvas {
+    height: clamp(300px, 42vw, 440px);
+    position: relative;
+    overflow: hidden;
+    background:
+      radial-gradient(circle at 75% 25%, rgba(228, 54, 35, 0.08), transparent 55%),
+      var(--bg-ceramic);
+  }
+
+  .stage-fallback {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+    padding: 1.25rem;
+    height: 100%;
+    align-content: center;
+  }
+
+  .sf-plate {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    padding: 0.75rem;
+    border: var(--stroke-dark);
+    background: var(--bg-white);
+    font-size: 0.82rem;
+  }
+
+  .sf-plate--red {
+    background: var(--accent-vermilion);
+    color: var(--bg-white);
+    border-color: var(--accent-vermilion);
+  }
+
+  /* Red Query Block */
+  .red-query {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .red-query__head h2 {
+    margin: 0.35rem 0 0;
+    font-size: var(--text-3xl);
+    font-weight: 900;
+  }
+
+  .red-query__form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+
+  .red-query__form input {
+    flex: 1 1 280px;
+    padding: 0.95rem 1.15rem;
+    border: 2px solid var(--ink-graphite);
+    background: var(--bg-white);
+    color: var(--ink-graphite);
+    font-size: 1rem;
+  }
+
+  .red-query__chips {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem;
+    font-size: 0.8rem;
+  }
+
+  .red-query__chips a {
+    padding: 0.25rem 0.6rem;
+    border: 1px solid rgba(255, 255, 255, 0.55);
+  }
+
+  .red-query__chips a:hover {
+    background: var(--bg-white);
+    color: var(--accent-vermilion);
+  }
+
+  /* Ranking Split */
+  .ranking-split {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    align-items: start;
+  }
+
+  @media (min-width: 1024px) {
+    .ranking-split {
+      grid-template-columns: 1.4fr 0.85fr;
+    }
+  }
+
+  .ranking-rows {
+    border-top: var(--stroke-dark);
+  }
+
+  .r-item__trigger {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 56px 1fr auto 28px;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.15rem 1rem;
+    background: transparent;
+    border: none;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .r-item__num {
+    font-size: 1.9rem;
+    font-weight: 900;
+    color: var(--accent-vermilion);
+    line-height: 1;
+  }
+
+  .r-item__name {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .r-item__name strong {
+    font-size: 1.2rem;
+    font-weight: 800;
+  }
+
+  .r-item__spec {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    font-size: 0.9rem;
+  }
+
+  .r-item__body {
+    padding: 0 1rem 1.35rem 4.5rem;
+  }
+
+  .r-item__body p {
+    margin: 0 0 0.85rem;
+    font-size: 0.94rem;
+    color: var(--ink-secondary);
+  }
+
+  .r-item__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.85rem;
+    margin-bottom: 0.9rem;
+  }
+
+  .r-item__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+  }
+
+  .rp-card {
+    background: var(--bg-white);
+    border: 2px solid var(--ink-graphite);
+    padding: 1.5rem;
+  }
+
+  @media (min-width: 1024px) {
+    .ranking-preview {
+      position: sticky;
+      top: 88px;
+    }
+  }
+
+  .rp-card__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+  }
+
+  .rp-card h3 {
+    margin: 1rem 0 0.35rem;
+    font-size: 1.6rem;
+    font-weight: 900;
+  }
+
+  .rp-specs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+    margin: 1.25rem 0;
+    padding-block: 1rem;
+    border-top: var(--stroke-1);
+    border-bottom: var(--stroke-1);
+  }
+
+  .rp-specs dt {
+    font-size: 0.7rem;
+    color: var(--ink-secondary);
+  }
+
+  .rp-specs dd {
+    margin: 0.2rem 0 0;
+    font-size: 1rem;
+    font-weight: 700;
+  }
+
+  /* Asymmetric Publication Layout */
+  .pub-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  @media (min-width: 1024px) {
+    .pub-layout {
+      grid-template-columns: 1.25fr 1fr;
+    }
+  }
+
+  .pub-flagship {
+    padding: 2rem;
+    background: var(--bg-white);
+    border: 2px solid var(--ink-graphite);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.25rem;
+  }
+
+  .pub-flagship__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.78rem;
+  }
+
+  .pub-flagship h3 {
+    margin: 0;
+    font-size: var(--text-2xl);
+    font-weight: 900;
+    line-height: 1.25;
+  }
+
+  .pub-flagship__foot {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .pub-featured {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .pub-item {
+    padding: 1.4rem;
+    background: var(--bg-paper);
+    border: var(--stroke-dark);
+  }
+
+  .pub-item h4 {
+    margin: 0.4rem 0 0.5rem;
+    font-size: 1.15rem;
+    font-weight: 800;
+  }
+
+  .pub-item p {
+    margin: 0 0 0.75rem;
+    font-size: 0.9rem;
+  }
+
+  .pub-compact {
+    grid-column: 1 / -1;
+    border-top: var(--stroke-dark);
+    padding-top: 1.25rem;
+  }
+
+  .pub-compact__row {
+    display: grid;
+    grid-template-columns: 40px 1fr 24px;
+    align-items: center;
+    padding: 0.9rem 0.5rem;
+    border-bottom: var(--stroke-1);
+    transition: background-color 160ms ease;
+  }
+
+  .pub-compact__row:hover {
+    background: var(--bg-white);
+  }
+
+  /* Versus Strip */
+  .versus-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    border-top: var(--stroke-dark);
+    border-left: var(--stroke-dark);
+  }
+
+  .versus-cell {
+    padding: 1.5rem;
+    border-right: var(--stroke-dark);
+    border-bottom: var(--stroke-dark);
+    background: var(--bg-ceramic);
+    transition: background-color 180ms ease;
+  }
+
+  .versus-cell:hover {
+    background: var(--bg-white);
+  }
+
+  .versus-cell h3 {
+    margin: 0.5rem 0;
+    font-size: 1.1rem;
+    font-weight: 800;
+  }
+
+  .versus-cell p {
+    margin: 0;
+    font-size: 0.88rem;
+  }
+
+  /* Wiki Duo */
+  .wiki-duo {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+  }
+
+  .wiki-panel {
+    padding: 2rem;
+    background: var(--bg-white);
+    border: var(--stroke-dark);
+  }
+
+  .wiki-panel__big {
+    font-size: 3.5rem;
+    font-weight: 900;
+    color: var(--accent-vermilion);
+    line-height: 1;
+  }
+
+  .wiki-panel h3 {
+    margin: 0.5rem 0 0.75rem;
+    font-size: 1.5rem;
+    font-weight: 800;
+  }
+
+  /* Notes List */
+  .notes-list {
+    border-top: var(--stroke-dark);
+  }
+
+  .note-line {
+    display: grid;
+    grid-template-columns: 56px 1fr auto auto;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 0.5rem;
+    border-bottom: var(--stroke-1);
+  }
+
+  .note-line:hover {
+    background: var(--bg-white);
+  }
+
+  @media (max-width: 700px) {
+    .note-line {
+      grid-template-columns: 44px 1fr;
+    }
+    .note-line .lab-tag,
+    .note-line .text-muted {
+      display: none;
+    }
+    .r-item__body {
+      padding-left: 1rem;
+    }
+  }
+</style>

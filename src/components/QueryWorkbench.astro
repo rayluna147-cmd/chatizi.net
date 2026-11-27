@@ -1,0 +1,477 @@
+---
+import { getProviders, getUnitCost } from '@lib/providers';
+import CouponCopy from './CouponCopy.astro';
+import AffiliateButton from './AffiliateButton.astro';
+
+const providers = getProviders();
+const enriched = providers.map((p) => ({
+  ...p,
+  unitCost: getUnitCost(p),
+}));
+---
+
+<div class="workbench" id="query-workbench" data-workbench>
+  <div class="workbench__controls">
+    <div class="wb-field">
+      <label for="wb-budget" class="font-mono">月付预算上限：<strong id="wb-budget-val">25</strong> 元/月</label>
+      <input type="range" id="wb-budget" min="15" max="25" step="1" value="25" />
+      <div class="wb-ticks font-mono">
+        <span>15元</span><span>18元</span><span>25元</span>
+      </div>
+    </div>
+
+    <div class="wb-field">
+      <label for="wb-data" class="font-mono">最低月流量需求：<strong id="wb-data-val">50</strong> GB</label>
+      <input type="range" id="wb-data" min="50" max="120" step="10" value="50" />
+      <div class="wb-ticks font-mono">
+        <span>50GB</span><span>80GB</span><span>100GB</span><span>120GB</span>
+      </div>
+    </div>
+
+    <div class="wb-field">
+      <label for="wb-sort" class="font-mono">排序维度</label>
+      <select id="wb-sort">
+        <option value="editorial">默认：指定编辑推荐顺序（01—06）</option>
+        <option value="price-asc">按折前月付价格：从低到高</option>
+        <option value="data-desc">按标称月流量：从高到低</option>
+        <option value="unit-asc">按标称单位流量成本：从低到高</option>
+      </select>
+    </div>
+
+    <div class="wb-field wb-field--reset">
+      <button type="button" class="lab-btn lab-btn--outline lab-btn--sm" id="wb-reset">
+        重置筛选
+      </button>
+    </div>
+  </div>
+
+  <div class="workbench__notice font-mono" id="wb-sort-notice">
+    当前排序：指定编辑推荐顺序（非独立测速排行）。标称单位流量成本 = 折前月付 ÷ 标称月流量，仅反映纸面流量单价。
+  </div>
+
+  <!-- Compare Tray -->
+  <div class="workbench__compare-bar" id="wb-compare-bar" hidden>
+    <span class="font-mono" id="wb-compare-text">已选 0 个品牌进行对比（最多3个）</span>
+    <div style="display:flex;gap:0.5rem;">
+      <button type="button" class="lab-btn lab-btn--red lab-btn--sm" id="wb-compare-open">查看横向对比</button>
+      <button type="button" class="lab-btn lab-btn--outline lab-btn--sm" id="wb-compare-clear">清空</button>
+    </div>
+  </div>
+
+  <div class="workbench__compare-drawer" id="wb-compare-drawer" hidden></div>
+
+  <!-- Static HTML List (Progressive Enhancement) -->
+  <div class="workbench__list" id="wb-list">
+    {enriched.map((p) => (
+      <article
+        class="wb-row"
+        data-wb-item
+        data-slug={p.slug}
+        data-name={p.name}
+        data-rank={p.rank}
+        data-price={p.priceMonthly}
+        data-gb={p.dataGB}
+        data-unit={p.unitCost}
+        data-coupon={p.coupon}
+        data-url={p.affiliateUrl}
+      >
+        <div class="wb-row__rank">
+          <span class="wb-num">0{p.rank}</span>
+          <span class={`lab-tag ${p.tier === 'PRIMARY' ? 'lab-tag--red' : 'lab-tag--paper'}`}>
+            {p.tierLabel}
+          </span>
+        </div>
+
+        <div class="wb-row__main">
+          <div class="wb-row__title">
+            <h3>
+              <a href={p.directoryPath}>{p.name}</a>
+            </h3>
+            <span class="font-mono text-muted">{p.code}</span>
+          </div>
+          <p class="wb-row__tagline">{p.tagline}</p>
+          <div class="wb-row__bars">
+            <div class="wb-bar-label font-mono">
+              <span>标称月流量：{p.dataGB}GB</span>
+              <span>单位成本：{p.unitCost.toFixed(2)}元/GB</span>
+            </div>
+            <div class="ruler-track">
+              <div class="ruler-fill" style={`width: ${Math.round((p.dataGB / 120) * 100)}%;`}></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="wb-row__price">
+          <div class="wb-price-num">
+            <strong>¥{p.priceMonthly}</strong>
+            <span>/月（折前）</span>
+          </div>
+          <CouponCopy code={p.coupon} brandName={p.name} compact />
+        </div>
+
+        <div class="wb-row__actions">
+          <AffiliateButton slug={p.slug} label="官网直达" size="sm" variant={p.rank === 1 ? 'red' : 'dark'} />
+          <div class="wb-row__sublinks">
+            <a href={p.assessmentPath}>深度评测</a>
+            <span>·</span>
+            <a href={p.directoryPath}>品牌档案</a>
+            <span>·</span>
+            <label class="wb-compare-check">
+              <input type="checkbox" data-compare-toggle={p.slug} />
+              <span>对比</span>
+            </label>
+          </div>
+        </div>
+      </article>
+    ))}
+  </div>
+
+  <div class="workbench__empty" id="wb-empty" hidden>
+    <p class="font-mono text-red" style="font-weight:700;">[NO MATCHING ARCHIVE]</p>
+    <p>当前六个已收录真实套餐中，没有同时满足该预算与流量条件的方案。请适当提高月付预算或降低最低流量需求，本站不虚构不存在的套餐。</p>
+  </div>
+</div>
+
+<script>
+  function initWorkbench() {
+    const root = document.getElementById('query-workbench');
+    if (!root) return;
+
+    const budgetInput = document.getElementById('wb-budget') as HTMLInputElement | null;
+    const dataInput = document.getElementById('wb-data') as HTMLInputElement | null;
+    const budgetVal = document.getElementById('wb-budget-val');
+    const dataVal = document.getElementById('wb-data-val');
+    const sortSelect = document.getElementById('wb-sort') as HTMLSelectElement | null;
+    const resetBtn = document.getElementById('wb-reset');
+    const listEl = document.getElementById('wb-list');
+    const emptyEl = document.getElementById('wb-empty');
+    const noticeEl = document.getElementById('wb-sort-notice');
+    const compareBar = document.getElementById('wb-compare-bar');
+    const compareText = document.getElementById('wb-compare-text');
+    const compareOpen = document.getElementById('wb-compare-open');
+    const compareClear = document.getElementById('wb-compare-clear');
+    const compareDrawer = document.getElementById('wb-compare-drawer');
+
+    if (!budgetInput || !dataInput || !sortSelect || !listEl) return;
+
+    const items = Array.from(listEl.querySelectorAll<HTMLElement>('[data-wb-item]'));
+    const selectedSlugs = new Set<string>();
+
+    function updateList() {
+      const maxPrice = Number(budgetInput!.value);
+      const minGB = Number(dataInput!.value);
+      const sortMode = sortSelect!.value;
+
+      if (budgetVal) budgetVal.textContent = String(maxPrice);
+      if (dataVal) dataVal.textContent = String(minGB);
+
+      if (noticeEl) {
+        const labels: Record<string, string> = {
+          editorial: '当前排序：指定编辑推荐顺序（01—06，含商业推广优先级，非测速排行）。',
+          'price-asc': '当前排序：按折前月付价格升序（用户主动重排，非默认推荐顺序）。',
+          'data-desc': '当前排序：按标称月流量降序（用户主动重排，非默认推荐顺序）。',
+          'unit-asc': '当前排序：按标称单位流量成本升序（仅反映纸面单价，不代表网络质量）。',
+        };
+        noticeEl.textContent = labels[sortMode] || labels.editorial;
+      }
+
+      const sorted = [...items].sort((a, b) => {
+        if (sortMode === 'price-asc') {
+          return Number(a.dataset.price) - Number(b.dataset.price) || Number(a.dataset.rank) - Number(b.dataset.rank);
+        }
+        if (sortMode === 'data-desc') {
+          return Number(b.dataset.gb) - Number(a.dataset.gb) || Number(a.dataset.rank) - Number(b.dataset.rank);
+        }
+        if (sortMode === 'unit-asc') {
+          return Number(a.dataset.unit) - Number(b.dataset.unit) || Number(a.dataset.rank) - Number(b.dataset.rank);
+        }
+        return Number(a.dataset.rank) - Number(b.dataset.rank);
+      });
+
+      let visibleCount = 0;
+      sorted.forEach((el) => {
+        const price = Number(el.dataset.price);
+        const gb = Number(el.dataset.gb);
+        const match = price <= maxPrice && gb >= minGB;
+        el.hidden = !match;
+        if (match) visibleCount++;
+        listEl!.appendChild(el);
+      });
+
+      if (emptyEl) emptyEl.hidden = visibleCount > 0;
+    }
+
+    function updateCompareBar() {
+      if (!compareBar || !compareText || !compareDrawer) return;
+      const count = selectedSlugs.size;
+      compareBar.hidden = count === 0;
+      compareText.textContent = `已选 ${count} 个品牌进行横向对比（建议 2—3 个）`;
+      if (count === 0) compareDrawer.hidden = true;
+    }
+
+    budgetInput.addEventListener('input', updateList);
+    dataInput.addEventListener('input', updateList);
+    sortSelect.addEventListener('change', updateList);
+    resetBtn?.addEventListener('click', () => {
+      budgetInput.value = '25';
+      dataInput.value = '50';
+      sortSelect.value = 'editorial';
+      updateList();
+    });
+
+    root.querySelectorAll<HTMLInputElement>('[data-compare-toggle]').forEach((cb) => {
+      cb.addEventListener('change', () => {
+        const slug = cb.dataset.compareToggle!;
+        if (cb.checked) {
+          if (selectedSlugs.size >= 3) {
+            cb.checked = false;
+            return;
+          }
+          selectedSlugs.add(slug);
+        } else {
+          selectedSlugs.delete(slug);
+        }
+        updateCompareBar();
+      });
+    });
+
+    compareClear?.addEventListener('click', () => {
+      selectedSlugs.clear();
+      root.querySelectorAll<HTMLInputElement>('[data-compare-toggle]').forEach((cb) => {
+        cb.checked = false;
+      });
+      updateCompareBar();
+    });
+
+    compareOpen?.addEventListener('click', () => {
+      if (!compareDrawer) return;
+      const chosen = items.filter((el) => selectedSlugs.has(el.dataset.slug || ''));
+      if (chosen.length < 2) {
+        compareDrawer.innerHTML = '<p style="margin:0;padding:1rem;">请至少勾选 2 个品牌进行横向参数对比。</p>';
+        compareDrawer.hidden = false;
+        return;
+      }
+      compareDrawer.innerHTML = `
+        <div class="lab-table-wrap">
+          <table class="lab-table">
+            <thead>
+              <tr>
+                <th>对比维度</th>
+                ${chosen.map((c) => `<th>${c.dataset.name}（第${c.dataset.rank}名）</th>`).join('')}
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>折前月付价格</td>
+                ${chosen.map((c) => `<td class="font-mono"><strong>¥${c.dataset.price}/月</strong></td>`).join('')}
+              </tr>
+              <tr>
+                <td>标称月流量</td>
+                ${chosen.map((c) => `<td class="font-mono">${c.dataset.gb} GB</td>`).join('')}
+              </tr>
+              <tr>
+                <td>标称单位流量成本</td>
+                ${chosen.map((c) => `<td class="font-mono">¥${Number(c.dataset.unit).toFixed(2)}/GB</td>`).join('')}
+              </tr>
+              <tr>
+                <td>真实优惠码</td>
+                ${chosen.map((c) => `<td class="font-mono text-red"><strong>${c.dataset.coupon}</strong></td>`).join('')}
+              </tr>
+              <tr>
+                <td>官网直达</td>
+                ${chosen.map((c) => `<td><a href="${c.dataset.url}" target="_blank" rel="nofollow sponsored noopener noreferrer" class="lab-btn lab-btn--red lab-btn--sm">前往官网 ↗</a></td>`).join('')}
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      `;
+      compareDrawer.hidden = false;
+    });
+
+    updateList();
+  }
+
+  initWorkbench();
+  document.addEventListener('astro:page-load', initWorkbench);
+</script>
+
+<style>
+  .workbench {
+    border: var(--stroke-dark);
+    background: var(--bg-white);
+  }
+
+  .workbench__controls {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 1.25rem;
+    padding: 1.5rem;
+    background: var(--bg-paper);
+    border-bottom: var(--stroke-dark);
+    align-items: end;
+  }
+
+  .wb-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  .wb-field label {
+    font-size: 0.8rem;
+  }
+
+  .wb-field input[type='range'] {
+    accent-color: var(--accent-vermilion);
+    cursor: pointer;
+  }
+
+  .wb-field select {
+    padding: 0.5rem 0.65rem;
+    border: 1px solid var(--ink-graphite);
+    background: var(--bg-white);
+    font-size: 0.85rem;
+  }
+
+  .wb-ticks {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.68rem;
+    color: var(--ink-secondary);
+  }
+
+  .workbench__notice {
+    padding: 0.7rem 1.5rem;
+    font-size: 0.76rem;
+    color: var(--ink-secondary);
+    border-bottom: var(--stroke-1);
+    background: var(--bg-ceramic);
+  }
+
+  .workbench__compare-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.85rem 1.5rem;
+    background: var(--ink-graphite);
+    color: var(--bg-ceramic);
+    font-size: 0.82rem;
+  }
+
+  .workbench__compare-drawer {
+    padding: 1.25rem;
+    background: var(--bg-ceramic);
+    border-bottom: var(--stroke-dark);
+  }
+
+  .wb-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+    padding: 1.4rem 1.5rem;
+    border-bottom: var(--stroke-1);
+    align-items: center;
+  }
+
+  .wb-row:last-child {
+    border-bottom: none;
+  }
+
+  @media (min-width: 920px) {
+    .wb-row {
+      grid-template-columns: 110px 1.6fr 190px 180px;
+    }
+  }
+
+  .wb-row__rank {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.4rem;
+  }
+
+  .wb-num {
+    font-family: var(--font-display);
+    font-size: 2.2rem;
+    font-weight: 900;
+    line-height: 1;
+    color: var(--accent-vermilion);
+  }
+
+  .wb-row__title {
+    display: flex;
+    align-items: baseline;
+    gap: 0.65rem;
+    margin-bottom: 0.3rem;
+  }
+
+  .wb-row__title h3 {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 800;
+  }
+
+  .wb-row__tagline {
+    margin: 0 0 0.7rem;
+    font-size: 0.9rem;
+    color: var(--ink-secondary);
+  }
+
+  .wb-bar-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.74rem;
+    margin-bottom: 0.3rem;
+  }
+
+  .wb-row__price {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    align-items: flex-start;
+  }
+
+  .wb-price-num strong {
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+    font-weight: 900;
+  }
+
+  .wb-price-num span {
+    font-size: 0.78rem;
+    color: var(--ink-secondary);
+  }
+
+  .wb-row__actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    align-items: flex-start;
+  }
+
+  .wb-row__sublinks {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.8rem;
+    color: var(--ink-secondary);
+  }
+
+  .wb-row__sublinks a:hover {
+    color: var(--accent-vermilion);
+  }
+
+  .wb-compare-check {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    cursor: pointer;
+  }
+
+  .workbench__empty {
+    padding: 2.5rem 1.5rem;
+    text-align: center;
+  }
+</style>

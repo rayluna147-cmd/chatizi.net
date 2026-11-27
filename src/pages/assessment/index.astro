@@ -1,0 +1,109 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import AffiliateButton from '@components/AffiliateButton.astro';
+import RankingDisclosure from '@components/RankingDisclosure.astro';
+import { getCollection } from 'astro:content';
+import { getProviders, getUnitCost } from '@lib/providers';
+import { canonicalUrl, buildBreadcrumbSchema } from '@lib/seo';
+
+const providers = getProviders();
+const reviews = await getCollection('reviews', ({ data }) => !data.draft);
+
+const ordered = providers
+  .map((p) => ({
+    provider: p,
+    review: reviews.find((r) => r.data.providerSlug === p.slug),
+  }))
+  .filter((x) => x.review);
+
+const schemas = [
+  buildBreadcrumbSchema([
+    { name: '首页', url: '/' },
+    { name: '深度评测', url: '/assessment/' },
+  ]),
+  {
+    '@type': 'CollectionPage',
+    '@id': `${canonicalUrl('/assessment/')}#collection`,
+    name: '品牌深度评测中心 — 查梯子 CHAtizi',
+    url: canonicalUrl('/assessment/'),
+  },
+];
+---
+
+<BaseLayout
+  title="机场深度评测中心（六大品牌2500字独立分析）| 查梯子 CHAtizi"
+  description="查梯子深度评测中心：独立撰写光年梯、极连云、快狸、速界、边缘节点、可信云六篇2500字左右深度评测，基于真实折前月付价格与标称流量拆解适用人群与购买前核实事项。"
+  jsonLd={schemas}
+>
+  <section class="lab-section lab-section--paper" style="border-top:none;padding-block:3rem 2.5rem;">
+    <div class="lab-container">
+      <nav class="lab-breadcrumb" aria-label="面包屑导航">
+        <a href="/">首页</a><span>/</span><span>深度评测</span>
+      </nav>
+      <span class="lab-tag lab-tag--red">ASSESSMENT // 03</span>
+      <h1 style="margin:0.8rem 0 0.8rem;font-size:var(--text-3xl);font-weight:900;">品牌深度评测出版物</h1>
+      <p class="text-muted" style="max-width:68ch;margin:0;">
+        六篇评测均独立成文，不套用同一模板替换品牌名，不虚构第一人称测速经历，聚焦真实套餐价值、流量取舍与下单前核实清单。
+      </p>
+    </div>
+  </section>
+
+  <section class="lab-section">
+    <div class="lab-container">
+      <div class="rev-list">
+        {ordered.map(({ provider, review }) => (
+          <article class="rev-row">
+            <div class="rev-row__num font-display">0{provider.rank}</div>
+            <div class="rev-row__body">
+              <div class="font-mono" style="font-size:0.78rem;margin-bottom:0.4rem;">
+                <span class="lab-tag lab-tag--paper">{provider.name}</span>
+                <span class="text-muted" style="margin-left:0.5rem;">
+                  ¥{provider.priceMonthly}/月 · {provider.dataGB}GB · 单价 ¥{getUnitCost(provider).toFixed(2)}/GB · 优惠码 {provider.coupon}
+                </span>
+              </div>
+              <h2><a href={`/assessment/${review!.slug}/`}>{review!.data.title}</a></h2>
+              <p class="text-muted">{review!.data.summaryVerdict}</p>
+              <div style="display:flex;flex-wrap:wrap;gap:0.6rem;margin-top:0.8rem;">
+                <a href={`/assessment/${review!.slug}/`} class="lab-btn lab-btn--red lab-btn--sm">阅读完整评测 →</a>
+                <AffiliateButton slug={provider.slug} label="官网直达" size="sm" variant="outline" />
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <div style="margin-top:2.5rem;">
+        <RankingDisclosure />
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .rev-list {
+    border-top: var(--stroke-dark);
+  }
+  .rev-row {
+    display: grid;
+    grid-template-columns: 64px 1fr;
+    gap: 1.25rem;
+    padding: 1.75rem 0;
+    border-bottom: var(--stroke-dark);
+    align-items: start;
+  }
+  .rev-row__num {
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: var(--accent-vermilion);
+    line-height: 1;
+  }
+  .rev-row__body h2 {
+    margin: 0 0 0.5rem;
+    font-size: 1.4rem;
+    font-weight: 800;
+  }
+  .rev-row__body p {
+    margin: 0;
+    max-width: 70ch;
+  }
+</style>

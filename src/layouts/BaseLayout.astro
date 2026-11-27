@@ -1,0 +1,210 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import NavHeader from '@components/NavHeader.astro';
+import LabFooter from '@components/LabFooter.astro';
+import SearchModal from '@components/SearchModal.astro';
+import {
+  SITE_NAME,
+  SITE_URL,
+  canonicalUrl,
+  buildOrgGraph,
+  buildWebsiteGraph,
+} from '@lib/seo';
+import '@styles/tokens.css';
+import '@styles/global.css';
+import '@styles/motion.css';
+
+interface Props {
+  title: string;
+  description: string;
+  canonical?: string;
+  ogImage?: string;
+  noindex?: boolean;
+  jsonLd?: Array<Record<string, unknown>>;
+}
+
+const {
+  title,
+  description,
+  canonical,
+  ogImage = '/og-default.svg',
+  noindex = false,
+  jsonLd = [],
+} = Astro.props;
+
+const pageCanonical = canonical || canonicalUrl(Astro.url.pathname);
+const fullOgImage = ogImage.startsWith('http') ? ogImage : `${SITE_URL}${ogImage}`;
+
+const graph = [buildOrgGraph(), buildWebsiteGraph(), ...jsonLd.filter(Boolean)];
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': graph,
+};
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={pageCanonical} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/favicon.svg" />
+    <link rel="alternate" type="application/rss+xml" title={`${SITE_NAME} RSS`} href="/rss.xml" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:site_name" content={SITE_NAME} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={pageCanonical} />
+    <meta property="og:image" content={fullOgImage} />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={fullOgImage} />
+
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+    <ClientRouter />
+  </head>
+  <body>
+    <div class="reading-progress" aria-hidden="true"></div>
+
+    <!-- Red Archive Curtain for Page Transitions -->
+    <div class="lab-curtain" id="lab-curtain" aria-hidden="true">
+      <div class="lab-curtain__panel"></div>
+      <div class="lab-curtain__panel"></div>
+      <div class="lab-curtain__panel"></div>
+      <div class="lab-curtain__panel"></div>
+    </div>
+
+    <NavHeader />
+
+    <main id="main-content" data-pagefind-body>
+      <slot />
+    </main>
+
+    <LabFooter />
+    <SearchModal />
+
+    <script>
+      import { initIndexLabMotion, cleanupIndexLabMotion } from '@motion/index-lab-motion';
+
+      function bindGlobalUI() {
+        // Sticky compact nav
+        const nav = document.getElementById('lab-nav');
+        const onScroll = () => {
+          if (!nav) return;
+          nav.classList.toggle('is-compact', window.scrollY > 40);
+        };
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+
+        // Fullscreen menu
+        const menuOverlay = document.getElementById('lab-menu-overlay');
+        const openMenuBtn = document.getElementById('open-menu-btn');
+        const closeMenuBtn = document.getElementById('close-menu-btn');
+
+        const toggleMenu = (open: boolean) => {
+          menuOverlay?.classList.toggle('is-open', open);
+          openMenuBtn?.setAttribute('aria-expanded', String(open));
+          if (open) closeMenuBtn?.focus();
+        };
+
+        openMenuBtn?.addEventListener('click', () => toggleMenu(true));
+        closeMenuBtn?.addEventListener('click', () => toggleMenu(false));
+        menuOverlay?.querySelectorAll('a').forEach((a) => {
+          a.addEventListener('click', () => toggleMenu(false));
+        });
+
+        // Search modal
+        const searchModal = document.getElementById('lab-search-modal');
+        const openSearchBtn = document.getElementById('open-search-btn');
+        const closeSearchBtn = document.getElementById('close-search-btn');
+
+        const closeSearch = () => searchModal?.classList.remove('is-open');
+        openSearchBtn?.addEventListener('click', () => {
+          window.dispatchEvent(new CustomEvent('lab:open-search'));
+        });
+        closeSearchBtn?.addEventListener('click', closeSearch);
+        searchModal?.addEventListener('click', (e) => {
+          if (e.target === searchModal) closeSearch();
+        });
+
+        // Reduced motion toggle
+        const motionBtn = document.getElementById('toggle-motion-btn');
+        const savedReduced = localStorage.getItem('chatizi_reduced_motion') === '1';
+        if (savedReduced) {
+          document.documentElement.classList.add('reduced-motion');
+          motionBtn?.setAttribute('aria-pressed', 'true');
+        }
+        motionBtn?.addEventListener('click', () => {
+          const next = !document.documentElement.classList.contains('reduced-motion');
+          document.documentElement.classList.toggle('reduced-motion', next);
+          localStorage.setItem('chatizi_reduced_motion', next ? '1' : '0');
+          motionBtn.setAttribute('aria-pressed', String(next));
+        });
+
+        // Coupon Copy buttons (real clipboard + fallback)
+        document.querySelectorAll<HTMLButtonElement>('[data-copy-coupon]').forEach((btn) => {
+          btn.onclick = async () => {
+            const code = btn.dataset.copyCoupon || '';
+            const wrap = btn.closest('[data-coupon-wrap]');
+            const status = wrap?.querySelector<HTMLElement>('[data-copy-status]');
+            try {
+              if (navigator.clipboard && window.isSecureContext) {
+                await navigator.clipboard.writeText(code);
+              } else {
+                const ta = document.createElement('textarea');
+                ta.value = code;
+                ta.style.position = 'fixed';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand('copy');
+                ta.remove();
+              }
+              if (status) status.textContent = '已复制';
+              setTimeout(() => {
+                if (status) status.textContent = '';
+              }, 2200);
+            } catch {
+              if (status) status.textContent = '复制失败，请手动选中';
+            }
+          };
+        });
+
+        // Keyboard shortcuts: Ctrl+K / Cmd+K & Escape
+        document.onkeydown = (e: KeyboardEvent) => {
+          if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+            e.preventDefault();
+            window.dispatchEvent(new CustomEvent('lab:open-search'));
+          } else if (e.key === 'Escape') {
+            toggleMenu(false);
+            closeSearch();
+          }
+        };
+      }
+
+      document.addEventListener('astro:before-preparation', () => {
+        const curtain = document.getElementById('lab-curtain');
+        curtain?.classList.add('is-leaving');
+        cleanupIndexLabMotion();
+      });
+
+      document.addEventListener('astro:page-load', () => {
+        const curtain = document.getElementById('lab-curtain');
+        curtain?.classList.remove('is-leaving');
+        bindGlobalUI();
+        initIndexLabMotion();
+      });
+    </script>
+  </body>
+</html>

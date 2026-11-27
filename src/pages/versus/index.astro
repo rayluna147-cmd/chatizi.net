@@ -1,0 +1,91 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import RankingDisclosure from '@components/RankingDisclosure.astro';
+import { getCollection } from 'astro:content';
+import { canonicalUrl, buildBreadcrumbSchema } from '@lib/seo';
+
+const comparisons = await getCollection('comparisons', ({ data }) => !data.draft);
+
+const schemas = [
+  buildBreadcrumbSchema([
+    { name: '首页', url: '/' },
+    { name: '品牌对比', url: '/versus/' },
+  ]),
+  {
+    '@type': 'CollectionPage',
+    '@id': `${canonicalUrl('/versus/')}#collection`,
+    name: '品牌横向对比中心 — 查梯子 CHAtizi',
+    url: canonicalUrl('/versus/'),
+  },
+];
+---
+
+<BaseLayout
+  title="机场品牌横向对比中心（真实套餐价格与流量差异）| 查梯子 CHAtizi"
+  description="查梯子品牌对比中心：对光年梯、极连云、快狸、速界、边缘节点、可信云进行两两真实套餐横向比较，基于折前月付价格、标称月流量与优惠码提供客观取舍建议。"
+  jsonLd={schemas}
+>
+  <section class="lab-section lab-section--paper" style="border-top:none;padding-block:3rem 2.5rem;">
+    <div class="lab-container">
+      <nav class="lab-breadcrumb" aria-label="面包屑导航">
+        <a href="/">首页</a><span>/</span><span>品牌对比</span>
+      </nav>
+      <span class="lab-tag lab-tag--red">VERSUS // 对比矩阵</span>
+      <h1 style="margin:0.8rem 0 0.8rem;font-size:var(--text-3xl);font-weight:900;">多品牌横向对比研究</h1>
+      <p class="text-muted" style="max-width:68ch;margin:0;">
+        不预设单一胜者，不替同价同流量品牌编造性能差距。每篇对比均围绕真实折前月付价格、标称月流量、单位流量成本与适用场景展开。
+      </p>
+    </div>
+  </section>
+
+  <section class="lab-section">
+    <div class="lab-container">
+      <div class="vs-list">
+        {comparisons.map((c, idx) => (
+          <a href={`/versus/${c.slug}/`} class="vs-row">
+            <span class="font-mono text-red">VS-{String(idx + 1).padStart(2, '0')}</span>
+            <div>
+              <h2>{c.data.title}</h2>
+              <p class="text-muted">{c.data.verdictSummary}</p>
+            </div>
+            <span class="font-mono">阅读对比 →</span>
+          </a>
+        ))}
+      </div>
+      <div style="margin-top:2.5rem;">
+        <RankingDisclosure />
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .vs-list {
+    border-top: var(--stroke-dark);
+  }
+  .vs-row {
+    display: grid;
+    grid-template-columns: 72px 1fr auto;
+    gap: 1.25rem;
+    align-items: center;
+    padding: 1.4rem 0.5rem;
+    border-bottom: var(--stroke-1);
+  }
+  .vs-row:hover {
+    background: var(--bg-white);
+  }
+  .vs-row h2 {
+    margin: 0 0 0.35rem;
+    font-size: 1.25rem;
+    font-weight: 800;
+  }
+  .vs-row p {
+    margin: 0;
+    font-size: 0.9rem;
+  }
+  @media (max-width: 700px) {
+    .vs-row {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

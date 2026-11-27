@@ -1,0 +1,449 @@
+/* ==========================================================================
+   CHAtizi INDEX LAB — Global Stylesheet
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  background-color: var(--bg-ceramic);
+  color: var(--ink-graphite);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: 1.75;
+  color: var(--ink-graphite);
+  background-color: var(--bg-ceramic);
+  overflow-x: hidden;
+  /* Precision Lab Subtle Grid */
+  background-image:
+    linear-gradient(to right, rgba(32, 32, 30, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(32, 32, 30, 0.035) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+img,
+svg,
+canvas {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-vermilion);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Container */
+.lab-container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* Structural Hairlines & Sections */
+.lab-section {
+  position: relative;
+  border-top: var(--stroke-1);
+  padding-block: clamp(3.5rem, 7vw, 6.5rem);
+}
+
+.lab-section--paper {
+  background-color: var(--bg-paper);
+}
+
+.lab-section--white {
+  background-color: var(--bg-white);
+}
+
+.lab-section--red {
+  background-color: var(--accent-vermilion);
+  color: var(--bg-white);
+  border-top: none;
+}
+
+/* Section Index Header */
+.section-index {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: clamp(2rem, 4vw, 3.5rem);
+  padding-bottom: 1rem;
+  border-bottom: var(--stroke-dark);
+}
+
+.section-index__num {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--accent-vermilion);
+  text-transform: uppercase;
+}
+
+.lab-section--red .section-index {
+  border-bottom-color: rgba(255, 255, 255, 0.35);
+}
+
+.lab-section--red .section-index__num {
+  color: var(--bg-white);
+}
+
+.section-index__title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: var(--text-3xl);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.section-index__meta {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.08em;
+  color: var(--ink-secondary);
+  text-transform: uppercase;
+}
+
+.lab-section--red .section-index__meta {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* Typography Helpers */
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.text-red {
+  color: var(--accent-vermilion);
+}
+
+.text-muted {
+  color: var(--ink-secondary);
+}
+
+/* Industrial Badges (Sharp, non-pill) */
+.lab-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0.55rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border: 1px solid var(--border-strong);
+  background: transparent;
+  line-height: 1.2;
+}
+
+.lab-tag--red {
+  background: var(--accent-vermilion);
+  border-color: var(--accent-vermilion);
+  color: var(--bg-white);
+}
+
+.lab-tag--dark {
+  background: var(--ink-graphite);
+  border-color: var(--ink-graphite);
+  color: var(--bg-ceramic);
+}
+
+.lab-tag--paper {
+  background: var(--bg-paper);
+  border-color: var(--border-hairline);
+  color: var(--ink-graphite);
+}
+
+/* Precision Buttons */
+.lab-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.85rem 1.5rem;
+  font-family: var(--font-heading);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  border: 1.5px solid var(--ink-graphite);
+  background: var(--ink-graphite);
+  color: var(--bg-ceramic);
+  cursor: pointer;
+  overflow: hidden;
+  transition: color var(--dur-fast) var(--ease-mechanical),
+              background-color var(--dur-fast) var(--ease-mechanical),
+              border-color var(--dur-fast) var(--ease-mechanical),
+              transform var(--dur-fast) var(--ease-mechanical);
+}
+
+.lab-btn:hover {
+  background: var(--accent-vermilion);
+  border-color: var(--accent-vermilion);
+  color: var(--bg-white);
+}
+
+.lab-btn--red {
+  background: var(--accent-vermilion);
+  border-color: var(--accent-vermilion);
+  color: var(--bg-white);
+}
+
+.lab-btn--red:hover {
+  background: var(--ink-graphite);
+  border-color: var(--ink-graphite);
+  color: var(--bg-ceramic);
+}
+
+.lab-btn--outline {
+  background: transparent;
+  color: var(--ink-graphite);
+  border-color: var(--ink-graphite);
+}
+
+.lab-btn--outline:hover {
+  background: var(--ink-graphite);
+  color: var(--bg-ceramic);
+}
+
+.lab-btn--sm {
+  padding: 0.5rem 1rem;
+  font-size: 0.85rem;
+}
+
+/* Data Tables */
+.lab-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: var(--stroke-dark);
+  background: var(--bg-white);
+}
+
+.lab-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.92rem;
+}
+
+.lab-table th {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.9rem 1rem;
+  background: var(--bg-paper);
+  border-bottom: var(--stroke-dark);
+  white-space: nowrap;
+}
+
+.lab-table td {
+  padding: 0.95rem 1rem;
+  border-bottom: var(--stroke-1);
+  vertical-align: middle;
+}
+
+.lab-table tr:last-child td {
+  border-bottom: none;
+}
+
+.lab-table tbody tr:hover {
+  background: rgba(228, 54, 35, 0.04);
+}
+
+/* Editorial Prose (Light Reading Environment) */
+.prose-lab {
+  font-size: 1.03rem;
+  line-height: 1.9;
+  color: var(--ink-graphite);
+  max-width: 74ch;
+}
+
+.prose-lab h2 {
+  margin-top: 3rem;
+  margin-bottom: 1.1rem;
+  padding-top: 1.2rem;
+  border-top: var(--stroke-dark);
+  font-family: var(--font-heading);
+  font-size: clamp(1.35rem, 2.2vw, 1.8rem);
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  scroll-margin-top: 100px;
+}
+
+.prose-lab h3 {
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+  font-family: var(--font-heading);
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--ink-graphite);
+  scroll-margin-top: 100px;
+}
+
+.prose-lab p {
+  margin: 0 0 1.35rem;
+}
+
+.prose-lab ul,
+.prose-lab ol {
+  margin: 0 0 1.5rem;
+  padding-left: 1.4rem;
+}
+
+.prose-lab li {
+  margin-bottom: 0.55rem;
+}
+
+.prose-lab strong {
+  font-weight: 700;
+  color: var(--ink-graphite);
+}
+
+.prose-lab blockquote {
+  margin: 1.75rem 0;
+  padding: 1.1rem 1.4rem;
+  background: var(--bg-paper);
+  border-left: 4px solid var(--accent-vermilion);
+  font-size: 0.98rem;
+}
+
+.prose-lab a {
+  color: var(--accent-vermilion-dark);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+
+.prose-lab a:hover {
+  color: var(--ink-graphite);
+  background: rgba(228, 54, 35, 0.1);
+}
+
+.prose-lab code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  background: var(--bg-paper);
+  padding: 0.15rem 0.4rem;
+  border: 1px solid var(--border-hairline);
+}
+
+.prose-lab table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.75rem 0;
+  font-size: 0.92rem;
+  background: var(--bg-white);
+  border: var(--stroke-dark);
+}
+
+.prose-lab th,
+.prose-lab td {
+  padding: 0.75rem 0.9rem;
+  border: var(--stroke-1);
+  text-align: left;
+}
+
+.prose-lab th {
+  background: var(--bg-paper);
+  font-weight: 700;
+}
+
+/* Breadcrumbs */
+.lab-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--ink-secondary);
+  margin-bottom: 1.5rem;
+}
+
+.lab-breadcrumb a:hover {
+  color: var(--accent-vermilion);
+}
+
+/* Disclosure Banner */
+.lab-disclosure {
+  padding: 1rem 1.25rem;
+  background: var(--bg-paper);
+  border-left: 3px solid var(--ink-graphite);
+  font-size: 0.86rem;
+  color: var(--ink-secondary);
+  line-height: 1.65;
+}
+
+.lab-disclosure strong {
+  color: var(--ink-graphite);
+}
+
+/* Reduced Motion Global Support */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+html.reduced-motion *,
+html.reduced-motion *::before,
+html.reduced-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}

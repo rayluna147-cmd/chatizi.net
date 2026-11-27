@@ -1,0 +1,124 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import AffiliateButton from '@components/AffiliateButton.astro';
+import CouponCopy from '@components/CouponCopy.astro';
+import RankingDisclosure from '@components/RankingDisclosure.astro';
+import { getProviders, getUnitCost } from '@lib/providers';
+import { canonicalUrl, buildBreadcrumbSchema } from '@lib/seo';
+
+const providers = getProviders();
+const schemas = [
+  buildBreadcrumbSchema([
+    { name: '首页', url: '/' },
+    { name: '品牌档案', url: '/directory/' },
+  ]),
+  {
+    '@type': 'CollectionPage',
+    '@id': `${canonicalUrl('/directory/')}#collection`,
+    name: '品牌档案索引 — 查梯子 CHAtizi',
+    url: canonicalUrl('/directory/'),
+  },
+];
+---
+
+<BaseLayout
+  title="品牌档案索引（六大合作品牌真实套餐与优惠码）| 查梯子 CHAtizi"
+  description="查梯子品牌档案库：按 01—06 固定推荐顺序收录光年梯、极连云、快狸、速界、边缘节点、可信云的真实折前月付价格、标称月流量、优惠码与资料核实状态。"
+  jsonLd={schemas}
+>
+  <section class="lab-section lab-section--paper" style="border-top:none;padding-block:3rem 2.5rem;">
+    <div class="lab-container">
+      <nav class="lab-breadcrumb" aria-label="面包屑导航">
+        <a href="/">首页</a><span>/</span><span>品牌档案</span>
+      </nav>
+      <span class="lab-tag lab-tag--red">ARCHIVE // 02</span>
+      <h1 style="margin:0.8rem 0 0.8rem;font-size:var(--text-3xl);font-weight:900;">品牌档案索引（IDX-01 — IDX-06）</h1>
+      <p class="text-muted" style="max-width:68ch;margin:0;">
+        每一份品牌档案均读取自查梯子统一结构化数据库，严格区分已核实的真实折前月付套餐参数与待核实的独立测速维度。
+      </p>
+    </div>
+  </section>
+
+  <section class="lab-section">
+    <div class="lab-container">
+      <div class="dir-grid">
+        {providers.map((p) => (
+          <article class="dir-card">
+            <div class="dir-card__top font-mono">
+              <span class="text-red" style="font-weight:800;">{p.code} // 第0{p.rank}名</span>
+              <span class={`lab-tag ${p.tier === 'PRIMARY' ? 'lab-tag--red' : 'lab-tag--paper'}`}>{p.tierLabel}</span>
+            </div>
+            <div class="dir-card__head">
+              <img src={p.logo} alt={`${p.name} 品牌档案标识`} width="72" height="72" />
+              <div>
+                <h2><a href={p.directoryPath}>{p.name}</a></h2>
+                <p class="font-mono text-muted" style="margin:0.2rem 0 0;font-size:0.82rem;">
+                  折前 ¥{p.priceMonthly}/月 · {p.dataGB}GB · ¥{getUnitCost(p).toFixed(2)}/GB
+                </p>
+              </div>
+            </div>
+            <p class="dir-card__desc">{p.tagline}</p>
+            <div style="margin-bottom:1rem;">
+              <CouponCopy code={p.coupon} brandName={p.name} compact />
+            </div>
+            <div class="dir-card__actions">
+              <AffiliateButton slug={p.slug} label="官网直达" size="sm" variant={p.rank === 1 ? 'red' : 'dark'} />
+              <a href={p.directoryPath} class="lab-btn lab-btn--outline lab-btn--sm">完整档案</a>
+              <a href={p.assessmentPath} class="lab-btn lab-btn--outline lab-btn--sm">深度评测</a>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <div style="margin-top:2.5rem;">
+        <RankingDisclosure />
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .dir-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 1.5rem;
+  }
+  .dir-card {
+    background: var(--bg-white);
+    border: var(--stroke-dark);
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+  }
+  .dir-card__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 0.75rem;
+    margin-bottom: 1rem;
+    border-bottom: var(--stroke-1);
+    font-size: 0.78rem;
+  }
+  .dir-card__head {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 0.9rem;
+  }
+  .dir-card__head h2 {
+    margin: 0;
+    font-size: 1.45rem;
+    font-weight: 900;
+  }
+  .dir-card__desc {
+    margin: 0 0 1rem;
+    font-size: 0.92rem;
+    color: var(--ink-secondary);
+    flex: 1;
+  }
+  .dir-card__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+</style>

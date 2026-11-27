@@ -1,0 +1,176 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import { getProviders } from '@lib/providers';
+import { buildBreadcrumbSchema } from '@lib/seo';
+
+const providers = getProviders();
+const schemas = [
+  buildBreadcrumbSchema([
+    { name: '首页', url: '/' },
+    { name: '全文搜索', url: '/search/' },
+  ]),
+];
+---
+
+<BaseLayout
+  title="全站全文搜索 | 查梯子 CHAtizi"
+  description="在查梯子（CHAtizi）全站检索机场品牌档案、真实月付套餐价格、优惠码、深度评测、品牌横向对比与网络技术百科。"
+  noindex={true}
+  jsonLd={schemas}
+>
+  <section class="lab-section lab-section--paper" style="border-top:none;padding-block:3rem 2rem;">
+    <div class="lab-container">
+      <nav class="lab-breadcrumb" aria-label="面包屑导航">
+        <a href="/">首页</a><span>/</span><span>全文搜索</span>
+      </nav>
+      <span class="lab-tag lab-tag--red">SEARCH // PAGEFIND</span>
+      <h1 style="margin:0.8rem 0;font-size:var(--text-3xl);font-weight:900;">全站中文全文检索</h1>
+      <div class="search-bar-full">
+        <input
+          type="search"
+          id="full-search-input"
+          placeholder="输入品牌名、价格（如15元、18元）、流量（如120GB）、Clash 或网络术语…"
+          autocomplete="off"
+        />
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:1rem;">
+        {providers.map((p) => (
+          <button type="button" class="lab-tag lab-tag--paper" data-quick-q={p.name}>{p.name}</button>
+        ))}
+        <button type="button" class="lab-tag lab-tag--paper" data-quick-q="15元">15元</button>
+        <button type="button" class="lab-tag lab-tag--paper" data-quick-q="120GB">120GB</button>
+        <button type="button" class="lab-tag lab-tag--paper" data-quick-q="Clash">Clash</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="lab-section">
+    <div class="lab-container">
+      <div id="full-search-results" class="full-results" aria-live="polite">
+        <p class="text-muted">输入关键词开始检索全站内容。</p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script define:vars={{ providersData: providers }}>
+  const input = document.getElementById('full-search-input');
+  const resultsEl = document.getElementById('full-search-results');
+  let pf = null;
+
+  async function loadPf() {
+    if (pf) return pf;
+    try {
+      const p = '/pagefind/pagefind.js';
+      pf = await import(/* @vite-ignore */ p);
+      if (pf.init) await pf.init();
+      return pf;
+    } catch {
+      return null;
+    }
+  }
+
+  async function doSearch(q) {
+    if (!resultsEl) return;
+    const term = q.trim();
+    if (!term) {
+      resultsEl.innerHTML = '<p class="text-muted">输入关键词开始检索全站内容。</p>';
+      return;
+    }
+
+    const qLower = term.toLowerCase();
+    const matched = providersData.filter(
+      (p) =>
+        p.name.toLowerCase().includes(qLower) ||
+        p.coupon.toLowerCase().includes(qLower) ||
+        `${p.priceMonthly}元`.includes(qLower) ||
+        `${p.dataGB}gb`.includes(qLower)
+    );
+
+    let html = '';
+    if (matched.length) {
+      html += '<h2 class="font-mono" style="font-size:0.85rem;color:var(--accent-vermilion);">匹配品牌档案</h2>';
+      html += matched
+        .map(
+          (p) => `
+          <a href="${p.directoryPath}" class="fr-item">
+            <strong>${p.code} ${p.name}（第${p.rank}名）</strong>
+            <span class="font-mono">¥${p.priceMonthly}/月 · ${p.dataGB}GB · 优惠码 ${p.coupon}</span>
+            <p class="text-muted">${p.tagline}</p>
+          </a>`
+        )
+        .join('');
+    }
+
+    const engine = await loadPf();
+    if (engine) {
+      const res = await engine.search(term);
+      const items = await Promise.all(res.results.slice(0, 20).map((r) => r.data()));
+      if (items.length) {
+        html += `<h2 class="font-mono" style="font-size:0.85rem;color:var(--accent-vermilion);margin-top:1.5rem;">全站索引命中（${res.results.length} 条）</h2>`;
+        html += items
+          .map(
+            (item) => `
+            <a href="${item.url}" class="fr-item">
+              <strong>${item.meta?.title || item.url}</strong>
+              <span class="font-mono text-muted" style="font-size:0.75rem;">${item.url}</span>
+              <p>${item.excerpt || ''}</p>
+            </a>`
+          )
+          .join('');
+      }
+    }
+
+    resultsEl.innerHTML = html || '<p class="text-muted">未检索到匹配文档，请尝试其他关键词。</p>';
+  }
+
+  const params = new URLSearchParams(window.location.search);
+  const initialQ = params.get('q') || '';
+  if (initialQ && input) {
+    input.value = initialQ;
+    doSearch(initialQ);
+  }
+
+  let timer;
+  input?.addEventListener('input', (e) => {
+    clearTimeout(timer);
+    timer = setTimeout(() => doSearch(e.target.value), 160);
+  });
+
+  document.querySelectorAll('[data-quick-q]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const q = btn.getAttribute('data-quick-q') || '';
+      if (input) input.value = q;
+      doSearch(q);
+    });
+  });
+</script>
+
+<style>
+  .search-bar-full input {
+    width: 100%;
+    max-width: 760px;
+    padding: 0.95rem 1.15rem;
+    border: 2px solid var(--ink-graphite);
+    background: var(--bg-white);
+    font-size: 1.05rem;
+  }
+  .full-results {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+  :global(.fr-item) {
+    display: block;
+    padding: 1.1rem;
+    background: var(--bg-white);
+    border: var(--stroke-1);
+  }
+  :global(.fr-item:hover) {
+    border-color: var(--accent-vermilion);
+  }
+  :global(.fr-item p) {
+    margin: 0.45rem 0 0;
+    font-size: 0.9rem;
+  }
+</style>

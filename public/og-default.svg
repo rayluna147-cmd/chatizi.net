@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#F4F2EC"/>
+  <path d="M0 120H1200M0 510H1200M120 0V630M1080 0V630" stroke="#D0CFC7" stroke-width="1"/>
+  <rect x="120" y="120" width="960" height="390" stroke="#20201E" stroke-width="2" fill="#FFFFFF"/>
+  <rect x="120" y="120" width="24" height="390" fill="#E43623"/>
+  <text x="184" y="210" font-family="JetBrains Mono, monospace" font-size="22" font-weight="700" fill="#E43623" letter-spacing="4">CHAtizi // INDEX LAB</text>
+  <text x="184" y="315" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="76" font-weight="800" fill="#20201E">查梯子 · 查清楚，再选择</text>
+  <text x="184" y="390" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="30" fill="#62625D">机场推荐 · 品牌档案 · 套餐价格研究 · 深度评测</text>
+  <text x="184" y="468" font-family="JetBrains Mono, monospace" font-size="20" fill="#20201E">HTTPS://CHATIZI.NET/FIND/</text>
+</svg>

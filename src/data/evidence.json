@@ -1,0 +1,42 @@
+{
+  "lastUpdated": "2026-11-27",
+  "disclosure": "当前六品牌的价格、月流量与优惠码均来源于运营方提供的真实初始资料。本站尚未采集第三方独立测速、晚高峰丢包率、流媒体解锁实测及运营年限审计数据，因此所有评测与对比均严格区分已核实套餐参数与待核实性能维度。",
+  "records": [
+    {
+      "providerSlug": "guangnianti",
+      "verifiedFields": ["priceMonthly", "dataGB", "coupon", "affiliateUrl"],
+      "pendingFields": ["speedTest", "latency", "nodeList", "streamingUnlock", "yearlyPlans", "noExpiryPlans"],
+      "notes": "18元/月120GB折前基准与优惠码GNT80已录入；未计算未核实折后价。"
+    },
+    {
+      "providerSlug": "jilianyun",
+      "verifiedFields": ["priceMonthly", "dataGB", "coupon", "affiliateUrl"],
+      "pendingFields": ["speedTest", "latency", "nodeList", "streamingUnlock", "yearlyPlans", "noExpiryPlans"],
+      "notes": "18元/月100GB折前基准与优惠码JLY888已录入。"
+    },
+    {
+      "providerSlug": "kuaili",
+      "verifiedFields": ["priceMonthly", "dataGB", "coupon", "affiliateUrl"],
+      "pendingFields": ["speedTest", "latency", "nodeList", "streamingUnlock", "yearlyPlans", "noExpiryPlans"],
+      "notes": "15元/月50GB折前基准与优惠码kl888已录入。"
+    },
+    {
+      "providerSlug": "sujie",
+      "verifiedFields": ["priceMonthly", "dataGB", "coupon", "affiliateUrl"],
+      "pendingFields": ["speedTest", "latency", "nodeList", "streamingUnlock", "yearlyPlans", "noExpiryPlans"],
+      "notes": "15元/月50GB折前基准与优惠码sujie888已录入。"
+    },
+    {
+      "providerSlug": "edgenova",
+      "verifiedFields": ["priceMonthly", "dataGB", "coupon", "affiliateUrl"],
+      "pendingFields": ["speedTest", "latency", "nodeList", "streamingUnlock", "yearlyPlans", "noExpiryPlans"],
+      "notes": "25元/月100GB折前基准与优惠码xk808已录入。"
+    },
+    {
+      "providerSlug": "kexinyun",
+      "verifiedFields": ["priceMonthly", "dataGB", "coupon", "affiliateUrl"],
+      "pendingFields": ["speedTest", "latency", "nodeList", "streamingUnlock", "yearlyPlans", "noExpiryPlans"],
+      "notes": "15元/月60GB折前基准与优惠码kxy80已录入；推广链接保留原始双斜杠。"
+    }
+  ]
+}
