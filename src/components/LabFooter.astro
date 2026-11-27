@@ -4,13 +4,18 @@ const providers = getProviders();
 const year = new Date().getFullYear();
 ---
 
-<footer class="lab-footer">
+<footer class="lc-footer">
   <div class="lab-container">
-    <div class="lab-footer__grid">
-      <div class="lab-footer__col">
-        <p class="lab-footer__head">01 // 核心查询入口</p>
+    <div class="lc-footer__wordmark" aria-hidden="true">
+      <span>cha.tizi</span>
+      <span class="lc-footer__tag">FIND YOUR WAY.</span>
+    </div>
+
+    <div class="lc-footer__grid">
+      <div>
+        <p class="lc-footer__head font-mono">核心入口</p>
         <ul>
-          <li><a href="/find/">机场推荐与综合查询</a></li>
+          <li><a href="/find/">机场推荐中心</a></li>
           <li><a href="/find/stable/">稳定机场专题</a></li>
           <li><a href="/find/value/">性价比机场专题</a></li>
           <li><a href="/find/cheap/">便宜机场专题</a></li>
@@ -19,34 +24,34 @@ const year = new Date().getFullYear();
         </ul>
       </div>
 
-      <div class="lab-footer__col">
-        <p class="lab-footer__head">02 // 六大品牌档案</p>
+      <div>
+        <p class="lc-footer__head font-mono">六大品牌档案</p>
         <ul>
           {providers.map((p) => (
             <li>
               <a href={p.directoryPath}>
-                <span class="font-mono text-red">{p.code}</span> {p.name}（{p.priceMonthly}元/{p.dataGB}GB）
+                <span class="font-mono" style="color:var(--chrome-violet);">0{p.rank}</span> {p.name}（¥{p.priceMonthly}/{p.dataGB}GB）
               </a>
             </li>
           ))}
         </ul>
       </div>
 
-      <div class="lab-footer__col">
-        <p class="lab-footer__head">03 // 套餐与知识体系</p>
+      <div>
+        <p class="lc-footer__head font-mono">套餐与知识库</p>
         <ul>
-          <li><a href="/pricing/">套餐价格查询中心</a></li>
+          <li><a href="/pricing/">套餐价格查询</a></li>
           <li><a href="/pricing/monthly/">月付套餐研究</a></li>
-          <li><a href="/pricing/data-cost/">流量成本计算研究</a></li>
-          <li><a href="/versus/">多品牌横向对比</a></li>
+          <li><a href="/pricing/data-cost/">流量成本计算</a></li>
+          <li><a href="/versus/">品牌横向对比</a></li>
           <li><a href="/clients/">客户端知识中心</a></li>
-          <li><a href="/wiki/">网络百科词条</a></li>
-          <li><a href="/notes/">编辑专题与长尾笔记</a></li>
+          <li><a href="/wiki/">网络技术百科</a></li>
+          <li><a href="/notes/">编辑研究笔记</a></li>
         </ul>
       </div>
 
-      <div class="lab-footer__col">
-        <p class="lab-footer__head">04 // 规范与披露</p>
+      <div>
+        <p class="lc-footer__head font-mono">编辑规范与披露</p>
         <ul>
           <li><a href="/methodology/">推荐与评测方法</a></li>
           <li><a href="/disclosure/">商业合作披露</a></li>
@@ -54,53 +59,73 @@ const year = new Date().getFullYear();
           <li><a href="/privacy/">隐私政策</a></li>
           <li><a href="/terms/">使用条款</a></li>
           <li><a href="/contact/">联系与内容更正</a></li>
-          <li><a href="/rss.xml">RSS 订阅</a> · <a href="/sitemap.xml">Sitemap</a></li>
+          <li><a href="/rss.xml">RSS</a> · <a href="/sitemap.xml">Sitemap</a></li>
         </ul>
       </div>
     </div>
 
-    <div class="lab-footer__wordmark" aria-hidden="true">
-      <span>CHAtizi</span>
-      <span class="lab-footer__sub">FIND. CHECK. COMPARE.</span>
-    </div>
-
-    <div class="lab-footer__bottom">
+    <div class="lc-footer__bottom">
       <p>
-        © {year} 查梯子 CHAtizi (chatizi.net) · INDEX LAB 动态索引实验室。本站为独立网络服务资料、评测与商业推广信息平台，不代表任何被收录品牌官方主体。
+        © {year} 查梯子 CHAtizi (chatizi.net) · LIQUID CHROME。本站为独立网络服务资料、评测与商业推广平台，不代表任何被收录品牌官方主体。
       </p>
-      <p class="font-mono">
-        BUILD: STATIC // BING SEO & GEO READY
-      </p>
+      <p class="font-mono">CHATIZI.NET // STATIC &amp; BING SEO</p>
     </div>
   </div>
 </footer>
 
 <style>
-  .lab-footer {
-    background: var(--ink-graphite);
-    color: var(--bg-ceramic);
-    padding-top: 4rem;
-    padding-bottom: 2.5rem;
-    border-top: 4px solid var(--accent-vermilion);
+  .lc-footer {
+    background: var(--chrome-obsidian);
+    color: var(--chrome-silver);
+    padding-block: clamp(4rem, 7vw, 6rem) 2.5rem;
+    border-top: 2px solid var(--chrome-violet);
   }
 
-  .lab-footer__grid {
+  .lc-footer__wordmark {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    padding-bottom: 2.5rem;
+    margin-bottom: 3rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    line-height: 0.88;
+  }
+
+  .lc-footer__wordmark > span:first-child {
+    font-family: var(--font-display);
+    font-size: clamp(3.8rem, 13vw, 11rem);
+    font-weight: 900;
+    letter-spacing: -0.05em;
+    background: linear-gradient(135deg, #FFFFFF 0%, #E9E9E7 45%, #898C98 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .lc-footer__tag {
+    font-family: var(--font-mono);
+    font-size: clamp(0.85rem, 1.4vw, 1.15rem);
+    color: var(--chrome-violet);
+    letter-spacing: 0.16em;
+    font-weight: 700;
+  }
+
+  .lc-footer__grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
     gap: 2.5rem;
     padding-bottom: 3rem;
-    border-bottom: 1px solid rgba(244, 242, 236, 0.16);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
   }
 
-  .lab-footer__head {
+  .lc-footer__head {
     margin: 0 0 1rem;
-    font-family: var(--font-mono);
-    font-size: 0.78rem;
-    letter-spacing: 0.1em;
-    color: var(--metal-titanium);
+    font-size: 0.74rem;
+    letter-spacing: 0.12em;
+    color: var(--chrome-gray);
   }
 
-  .lab-footer__col ul {
+  .lc-footer__grid ul {
     list-style: none;
     margin: 0;
     padding: 0;
@@ -110,47 +135,19 @@ const year = new Date().getFullYear();
     font-size: 0.9rem;
   }
 
-  .lab-footer__col a:hover {
-    color: var(--accent-vermilion);
+  .lc-footer__grid a:hover {
+    color: var(--chrome-white);
   }
 
-  .lab-footer__wordmark {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: space-between;
-    padding-block: 2rem 1.5rem;
-    border-bottom: 1px solid rgba(244, 242, 236, 0.16);
-    line-height: 0.9;
-  }
-
-  .lab-footer__wordmark > span:first-child {
-    font-family: var(--font-display);
-    font-size: clamp(3.5rem, 11vw, 9rem);
-    font-weight: 900;
-    letter-spacing: -0.04em;
-    color: var(--bg-ceramic);
-  }
-
-  .lab-footer__sub {
-    font-family: var(--font-mono);
-    font-size: clamp(0.85rem, 1.4vw, 1.1rem);
-    color: var(--accent-vermilion);
-    letter-spacing: 0.16em;
-    font-weight: 700;
-  }
-
-  .lab-footer__bottom {
+  .lc-footer__bottom {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
     gap: 1rem;
     padding-top: 1.5rem;
     font-size: 0.8rem;
-    color: var(--metal-titanium);
+    color: var(--chrome-gray);
   }
 
-  .lab-footer__bottom p {
-    margin: 0;
-  }
+  .lc-footer__bottom p { margin: 0; }
 </style>

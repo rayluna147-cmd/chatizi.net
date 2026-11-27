@@ -1,8 +1,8 @@
 /* ==========================================================================
-   CHAtizi INDEX LAB v2 — Avant-Garde Motion & Interactive CSS
+   CHAtizi LIQUID CHROME — Motion, Liquid Curtain & Tactile Micro-Interactions
    ========================================================================== */
 
-/* Custom Precision Reticle Cursor (Desktop fine pointer only) */
+/* Custom Liquid Reticle Cursor */
 .lab-cursor {
   position: fixed;
   top: 0;
@@ -23,15 +23,14 @@
 }
 
 .lab-cursor__ring {
-  width: 22px;
-  height: 22px;
-  border: 1.5px solid var(--accent-vermilion);
+  width: 24px;
+  height: 24px;
+  border: 1.5px solid var(--chrome-violet);
   border-radius: 50%;
   transform: translate(-50%, -50%);
-  transition: width 220ms var(--ease-expo),
-              height 220ms var(--ease-expo),
-              background-color 220ms ease,
-              border-color 220ms ease;
+  transition: width 240ms var(--ease-liquid),
+              height 240ms var(--ease-liquid),
+              background-color 240ms ease;
   display: grid;
   place-items: center;
 }
@@ -40,28 +39,28 @@
   width: 4px;
   height: 4px;
   border-radius: 50%;
-  background: var(--accent-vermilion);
+  background: var(--chrome-violet);
 }
 
 .lab-cursor__label {
-  padding: 0.18rem 0.5rem;
-  background: var(--ink-graphite);
-  color: var(--bg-ceramic);
+  padding: 0.2rem 0.55rem;
+  background: var(--chrome-obsidian);
+  color: var(--chrome-white);
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.66rem;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   opacity: 0;
-  transform: translateY(-50%) scale(0.85);
-  transition: opacity 180ms ease, transform 220ms var(--ease-expo);
+  transform: translateY(-50%) scale(0.86);
+  transition: opacity 180ms ease, transform 220ms var(--ease-liquid);
   white-space: nowrap;
 }
 
 .lab-cursor.is-hover .lab-cursor__ring {
-  width: 44px;
-  height: 44px;
-  background: rgba(228, 54, 35, 0.12);
+  width: 48px;
+  height: 48px;
+  background: rgba(77, 49, 255, 0.14);
 }
 
 .lab-cursor.has-label .lab-cursor__label {
@@ -69,7 +68,7 @@
   transform: translateY(-50%) scale(1);
 }
 
-/* Red Archive Curtain Transition */
+/* Liquid Chrome Page Transition Curtain */
 .lab-curtain {
   position: fixed;
   inset: 0;
@@ -80,7 +79,7 @@
 }
 
 .lab-curtain__panel {
-  background: var(--accent-vermilion);
+  background: linear-gradient(180deg, #15151A 0%, #4D31FF 100%);
   transform: scaleY(0);
   transform-origin: top;
   will-change: transform;
@@ -90,45 +89,45 @@
   transform: scaleY(1);
   transition: transform 340ms var(--ease-snap);
 }
-.lab-curtain.is-leaving .lab-curtain__panel:nth-child(2) { transition-delay: 30ms; }
-.lab-curtain.is-leaving .lab-curtain__panel:nth-child(3) { transition-delay: 60ms; }
-.lab-curtain.is-leaving .lab-curtain__panel:nth-child(4) { transition-delay: 90ms; }
-.lab-curtain.is-leaving .lab-curtain__panel:nth-child(5) { transition-delay: 120ms; }
+.lab-curtain.is-leaving .lab-curtain__panel:nth-child(2) { transition-delay: 28ms; }
+.lab-curtain.is-leaving .lab-curtain__panel:nth-child(3) { transition-delay: 56ms; }
+.lab-curtain.is-leaving .lab-curtain__panel:nth-child(4) { transition-delay: 84ms; }
+.lab-curtain.is-leaving .lab-curtain__panel:nth-child(5) { transition-delay: 112ms; }
 
-/* Curtain-Wipe Tactile Buttons */
+/* Liquid Wipe Buttons */
 .lab-btn {
   position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.65rem;
-  padding: 0.9rem 1.65rem;
+  gap: 0.6rem;
+  padding: 0.92rem 1.7rem;
   font-family: var(--font-heading);
   font-size: 0.94rem;
   font-weight: 700;
   letter-spacing: 0.02em;
-  border: 1.5px solid var(--ink-graphite);
-  background: var(--ink-graphite);
-  color: var(--bg-ceramic);
+  border: 1.5px solid var(--chrome-obsidian);
+  background: var(--chrome-obsidian);
+  color: var(--chrome-white);
   cursor: pointer;
   overflow: hidden;
   isolation: isolate;
-  transition: color 280ms var(--ease-expo), border-color 280ms var(--ease-expo);
+  transition: color 260ms var(--ease-liquid), border-color 260ms var(--ease-liquid);
 }
 
 .lab-btn::before {
   content: '';
   position: absolute;
   inset: 0;
-  background: var(--accent-vermilion);
-  transform: translateY(102%);
-  transition: transform 340ms var(--ease-expo);
+  background: var(--chrome-violet);
+  transform: translateY(104%);
+  transition: transform 340ms var(--ease-liquid);
   z-index: -1;
 }
 
 .lab-btn:hover {
-  border-color: var(--accent-vermilion);
-  color: var(--bg-white);
+  border-color: var(--chrome-violet);
+  color: var(--chrome-white);
 }
 
 .lab-btn:hover::before {
@@ -136,33 +135,33 @@
 }
 
 .lab-btn--red {
-  background: var(--accent-vermilion);
-  border-color: var(--accent-vermilion);
-  color: var(--bg-white);
+  background: var(--chrome-violet);
+  border-color: var(--chrome-violet);
+  color: var(--chrome-white);
 }
 
 .lab-btn--red::before {
-  background: var(--ink-graphite);
+  background: var(--chrome-obsidian);
 }
 
 .lab-btn--red:hover {
-  border-color: var(--ink-graphite);
-  color: var(--bg-ceramic);
+  border-color: var(--chrome-obsidian);
+  color: var(--chrome-white);
 }
 
 .lab-btn--outline {
   background: transparent;
-  color: var(--ink-graphite);
-  border-color: var(--ink-graphite);
+  color: var(--chrome-obsidian);
+  border-color: var(--chrome-obsidian);
 }
 
 .lab-btn--outline::before {
-  background: var(--ink-graphite);
+  background: var(--chrome-obsidian);
 }
 
 .lab-btn--outline:hover {
-  border-color: var(--ink-graphite);
-  color: var(--bg-ceramic);
+  border-color: var(--chrome-obsidian);
+  color: var(--chrome-white);
 }
 
 .lab-btn--sm {
@@ -172,21 +171,14 @@
 
 .lab-btn__arrow {
   display: inline-block;
-  transition: transform 280ms var(--ease-expo);
+  transition: transform 280ms var(--ease-liquid);
 }
 
 .lab-btn:hover .lab-btn__arrow {
   transform: translate(4px, -3px);
 }
 
-/* 3D Perspective Tilt Card */
-[data-tilt-card] {
-  transform-style: preserve-3d;
-  will-change: transform;
-  transition: box-shadow 300ms var(--ease-expo);
-}
-
-/* Kinetic Clip Reveal */
+/* Kinetic Line Reveal */
 .kinetic-line {
   display: block;
   overflow: hidden;
@@ -197,42 +189,58 @@
   will-change: transform;
 }
 
-/* Continuous Infinite Marquee */
-.lab-marquee {
-  overflow: hidden;
+/* Reading Progress Hairline */
+.reading-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0%;
+  background: var(--chrome-violet);
+  z-index: calc(var(--z-nav) + 10);
+  pointer-events: none;
+}
+
+/* Fullscreen Liquid Space Menu */
+.lab-menu-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-drawer);
+  background: var(--chrome-obsidian);
+  color: var(--chrome-white);
+  clip-path: circle(0% at 96% 4%);
+  transition: clip-path 620ms var(--ease-liquid);
+  overflow-y: auto;
+  visibility: hidden;
+}
+
+.lab-menu-overlay.is-open {
+  clip-path: circle(150% at 96% 4%);
+  visibility: visible;
+}
+
+/* Search Modal */
+.lab-search-modal {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-search);
+  background: rgba(21, 21, 26, 0.78);
+  backdrop-filter: blur(10px);
+  display: none;
+  align-items: flex-start;
+  justify-content: center;
+  padding: clamp(1rem, 5vh, 4rem) 1rem;
+}
+
+.lab-search-modal.is-open {
   display: flex;
-  user-select: none;
-  border-top: var(--stroke-dark);
-  border-bottom: var(--stroke-dark);
-  background: var(--ink-graphite);
-  color: var(--bg-ceramic);
 }
 
-.lab-marquee__track {
-  display: flex;
-  flex-shrink: 0;
-  align-items: center;
-  gap: 2.5rem;
-  padding-block: 0.85rem;
-  padding-right: 2.5rem;
-  animation: labMarquee 26s linear infinite;
-  white-space: nowrap;
-}
-
-.lab-marquee:hover .lab-marquee__track {
-  animation-play-state: paused;
-}
-
-@keyframes labMarquee {
-  from { transform: translateX(0); }
-  to { transform: translateX(-100%); }
-}
-
-/* Mechanical Fold Drawer */
+/* Fold Drawer */
 .fold-drawer {
   display: grid;
   grid-template-rows: 0fr;
-  transition: grid-template-rows 420ms var(--ease-expo);
+  transition: grid-template-rows 420ms var(--ease-liquid);
 }
 
 .fold-drawer.is-open {
@@ -246,61 +254,14 @@
 /* Dynamic Scale Ruler */
 .ruler-track {
   position: relative;
-  height: 8px;
-  background: rgba(32, 32, 30, 0.1);
+  height: 7px;
+  background: rgba(21, 21, 26, 0.1);
   overflow: hidden;
 }
 
 .ruler-fill {
   height: 100%;
-  background: var(--accent-vermilion);
+  background: var(--chrome-violet);
   transform-origin: left;
-  transition: width 520ms var(--ease-expo);
-}
-
-/* Reading Progress Hairline */
-.reading-progress {
-  position: fixed;
-  top: 0;
-  left: 0;
-  height: 3px;
-  width: 0%;
-  background: var(--accent-vermilion);
-  z-index: calc(var(--z-nav) + 10);
-  pointer-events: none;
-}
-
-/* Fullscreen Red Fold Menu */
-.lab-menu-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: var(--z-drawer);
-  background: var(--accent-vermilion);
-  color: var(--bg-white);
-  clip-path: inset(0 0 100% 0);
-  transition: clip-path 520ms var(--ease-snap);
-  overflow-y: auto;
-  visibility: hidden;
-}
-
-.lab-menu-overlay.is-open {
-  clip-path: inset(0 0 0 0);
-  visibility: visible;
-}
-
-/* Search Modal */
-.lab-search-modal {
-  position: fixed;
-  inset: 0;
-  z-index: var(--z-search);
-  background: rgba(32, 32, 30, 0.78);
-  backdrop-filter: blur(6px);
-  display: none;
-  align-items: flex-start;
-  justify-content: center;
-  padding: clamp(1rem, 5vh, 4rem) 1rem;
-}
-
-.lab-search-modal.is-open {
-  display: flex;
+  transition: width 520ms var(--ease-liquid);
 }

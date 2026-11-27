@@ -1,8 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 48" fill="none">
-  <rect x="2" y="6" width="36" height="36" stroke="#20201E" stroke-width="2"/>
-  <path d="M9 12H18V16H13V32H18V36H9V12Z" fill="#20201E"/>
-  <path d="M31 12H22V16H27V32H22V36H31V12Z" fill="#E43623"/>
-  <rect x="17" y="21" width="6" height="6" fill="#E43623"/>
-  <text x="48" y="25" font-family="Space Grotesk, Helvetica Neue, Arial, sans-serif" font-size="20" font-weight="800" fill="#20201E" letter-spacing="1.5">CHAtizi</text>
-  <text x="48" y="40" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#E43623" letter-spacing="2.2">INDEX LAB // 查梯子</text>
+  <defs>
+    <linearGradient id="lc-logo" x1="4" y1="6" x2="40" y2="42" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="50%" stop-color="#898C98"/>
+      <stop offset="100%" stop-color="#4D31FF"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="6" width="36" height="36" rx="18" fill="#15151A"/>
+  <path d="M20 12C27 12 32 17 31 24C30 31 25 36 18 36C12 36 8 30 9 23C10 16 14 12 20 12Z" fill="url(#lc-logo)"/>
+  <circle cx="20" cy="24" r="4.5" fill="#15151A"/>
+  <text x="48" y="25" font-family="Space Grotesk, Helvetica Neue, sans-serif" font-size="21" font-weight="800" fill="#15151A" letter-spacing="-0.5">cha.tizi</text>
+  <text x="48" y="40" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#4D31FF" letter-spacing="2">LIQUID CHROME // 查梯子</text>
 </svg>

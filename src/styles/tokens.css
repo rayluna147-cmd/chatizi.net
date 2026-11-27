@@ -1,45 +1,59 @@
 /* ==========================================================================
-   CHAtizi INDEX LAB v2 — Avant-Garde Industrial Editorial Tokens
+   CHAtizi LIQUID CHROME — Design System Tokens
+   Theme: Futuristic Digital Showroom / Liquid Metal / High-Fashion Editorial
    ========================================================================== */
 
 :root {
-  --bg-ceramic: #F4F2EC;
-  --bg-paper: #E4DDD1;
-  --bg-white: #FFFFFF;
-  --ink-graphite: #20201E;
-  --ink-secondary: #62625D;
-  --accent-vermilion: #E43623;
-  --accent-vermilion-dark: #B92616;
-  --metal-titanium: #B4B8B7;
-  --border-hairline: rgba(32, 32, 30, 0.14);
-  --border-strong: #20201E;
+  /* Core LIQUID CHROME Palette */
+  --chrome-silver: #E9E9E7;
+  --chrome-obsidian: #15151A;
+  --chrome-white: #FFFFFF;
+  --chrome-violet: #4D31FF;
+  --chrome-violet-deep: #371EE0;
+  --chrome-gray: #898C98;
+  --chrome-hairline: rgba(21, 21, 26, 0.14);
+  --chrome-hairline-dark: rgba(255, 255, 255, 0.16);
 
-  --font-display: 'Space Grotesk', 'Barlow Condensed', 'DIN Alternate', 'Helvetica Neue', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  /* Semantic Aliases (maintains compatibility across all 109 pages) */
+  --bg-ceramic: var(--chrome-silver);
+  --bg-paper: #DFDFDC;
+  --bg-white: var(--chrome-white);
+  --ink-graphite: var(--chrome-obsidian);
+  --ink-secondary: #5C5F6B;
+  --accent-vermilion: var(--chrome-violet);
+  --accent-vermilion-dark: var(--chrome-violet-deep);
+  --metal-titanium: var(--chrome-gray);
+  --border-hairline: var(--chrome-hairline);
+  --border-strong: var(--chrome-obsidian);
+
+  /* Typography */
+  --font-display: 'Space Grotesk', 'Syne', 'Helvetica Neue', 'PingFang SC', 'Microsoft YaHei', sans-serif;
   --font-heading: 'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
   --font-body: 'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, monospace;
+  --font-mono: 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace;
 
+  /* Spatial Type Scale */
   --text-xs: 0.75rem;
   --text-sm: 0.875rem;
   --text-base: 1rem;
   --text-lg: 1.125rem;
-  --text-xl: 1.375rem;
-  --text-2xl: clamp(1.5rem, 2.4vw, 2.25rem);
-  --text-3xl: clamp(2.1rem, 4.2vw, 3.75rem);
-  --text-4xl: clamp(3rem, 7vw, 6.2rem);
-  --text-giant: clamp(4.2rem, 12vw, 10.5rem);
+  --text-xl: 1.4rem;
+  --text-2xl: clamp(1.6rem, 2.5vw, 2.4rem);
+  --text-3xl: clamp(2.2rem, 4.4vw, 4rem);
+  --text-4xl: clamp(3.2rem, 8vw, 7.2rem);
+  --text-giant: clamp(4.5rem, 13.5vw, 13.5rem);
 
-  --container-max: 1480px;
-  --gutter: clamp(1.1rem, 3.2vw, 3rem);
-  --nav-height: 76px;
+  --container-max: 1520px;
+  --gutter: clamp(1.1rem, 3.5vw, 3.2rem);
+  --nav-height: 74px;
 
-  --stroke-1: 1px solid var(--border-hairline);
-  --stroke-dark: 1px solid var(--ink-graphite);
+  --stroke-1: 1px solid var(--chrome-hairline);
+  --stroke-dark: 1px solid var(--chrome-obsidian);
 
-  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-liquid: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-snap: cubic-bezier(0.77, 0, 0.175, 1);
-  --dur-fast: 200ms;
-  --dur-med: 480ms;
+  --dur-fast: 220ms;
+  --dur-med: 520ms;
 
   --z-base: 1;
   --z-sticky: 40;

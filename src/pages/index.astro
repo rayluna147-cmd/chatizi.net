@@ -9,7 +9,7 @@ import { getCollection } from 'astro:content';
 import { SITE_URL, buildBreadcrumbSchema } from '@lib/seo';
 
 const providers = getProviders();
-const notes = (await getCollection('notes', ({ data }) => !data.draft)).slice(0, 8);
+const notes = (await getCollection('notes', ({ data }) => !data.draft)).slice(0, 6);
 const comparisons = (await getCollection('comparisons', ({ data }) => !data.draft)).slice(0, 6);
 
 const homeSchema = [
@@ -30,294 +30,258 @@ const homeSchema = [
 ---
 
 <BaseLayout
-  title="查梯子 CHAtizi — 机场推荐、品牌档案查询与套餐价格比较实验室"
-  description="查梯子（CHAtizi）动态索引实验室：提供真实机场推荐、六大合作品牌档案查询、折前月付价格与流量成本计算、独立深度评测、客户端与网络百科。"
+  title="查梯子 CHAtizi — 机场推荐、品牌档案查询与套餐价格比较空间"
+  description="查梯子（CHAtizi）LIQUID CHROME 液态铬银数字探索空间：提供真实机场推荐、六大合作品牌档案查询、折前月付价格与流量成本比较、独立深度评测与客户端网络百科。"
   jsonLd={homeSchema}
 >
-  <!-- 01. SWISS POSTER & INTERACTIVE HARDWARE CONSOLE -->
-  <section class="folio-hero">
-    <div id="signal-field" class="folio-hero__canvas" aria-hidden="true"></div>
+  <!-- SCENE 01: FULL-SCREEN LIQUID CHROME DIGITAL SCULPTURE -->
+  <section class="lc-hero" id="lc-hero">
+    <!-- Giant Layered Background Typography -->
+    <div class="lc-hero__bg-type font-display" aria-hidden="true">
+      <span class="kinetic-line"><span class="kinetic-line__inner">FIND YOUR</span></span>
+      <span class="kinetic-line"><span class="kinetic-line__inner lc-outline-text">WAY.</span></span>
+    </div>
 
-    <div class="lab-container folio-hero__inner">
-      <div class="folio-hero__masthead">
-        <div class="folio-hero__title-col">
-          <h1 class="folio-giant">查梯子</h1>
-          <p class="folio-sub">
-            机场推荐 · 真实月付套餐查询 · 六大品牌独立档案
+    <!-- Real-Time GLSL Liquid Chrome 3D Sculpture -->
+    <div id="liquid-chrome-stage" class="lc-hero__webgl" aria-label="实时三维液态金属雕塑">
+      <!-- Crafted Static Liquid-Chrome Fallback when WebGL unavailable -->
+      <div class="lc-fallback-orb" aria-hidden="true"></div>
+    </div>
+
+    <!-- Foreground Spatial UI -->
+    <div class="lab-container lc-hero__fg">
+      <div class="lc-hero__top-meta font-mono">
+        <span>CHA.TIZI // LIQUID CHROME</span>
+        <span>移动鼠标变形雕塑 · 点击触发液态脉冲</span>
+      </div>
+
+      <div class="lc-hero__bottom">
+        <div class="lc-hero__headline">
+          <h1 class="lc-hero__h1">找到你的连接方式：机场推荐、真实品牌档案与月付套餐比较</h1>
+          <p class="lc-hero__sub">
+            收录六大合作品牌真实折前月付价格、标称月流量与原始优惠码。拒绝虚构测速，用清晰数据完成选择。
           </p>
         </div>
 
-        <div class="folio-hero__actions">
-          <a href="/find/" class="lab-btn lab-btn--red" data-magnetic data-cursor="查询">
+        <div class="lc-hero__cta">
+          <a href="/find/" class="lab-btn lab-btn--red" data-magnetic data-cursor="EXPLORE">
             <span>进入机场推荐</span>
             <span class="lab-btn__arrow">→</span>
           </a>
-          <a href="/pricing/" class="lab-btn lab-btn--outline" data-magnetic data-cursor="算账">
-            <span>套餐价格计算</span>
+          <a href="#exhibition" class="lc-hero__ghost" data-magnetic data-cursor="SCROLL">
+            <span>探索六大品牌 ↓</span>
           </a>
         </div>
       </div>
+    </div>
+  </section>
 
-      <!-- Tactile Hardware Selector Console (Dieter Rams inspired) -->
-      <div class="console-deck">
-        <div class="console-keys" role="tablist" aria-label="六大品牌实体切换键">
-          {providers.map((p, idx) => (
+  <!-- SCENE 02: INTERACTIVE 6-BRAND DIGITAL EXHIBITION SPACE -->
+  <section class="lc-exhibit" id="exhibition">
+    <div class="lab-container">
+      <div class="lc-exhibit__head">
+        <div>
+          <span class="font-mono text-violet" style="font-size:0.76rem;font-weight:700;letter-spacing:0.14em;">
+            DIGITAL SHOWROOM · 01—06
+          </span>
+          <h2>交互式六大品牌数字展厅</h2>
+        </div>
+        <div class="lc-exhibit__tabs" role="tablist" aria-label="切换品牌展品">
+          {providers.map((p, i) => (
             <button
               type="button"
-              class={`console-key ${idx === 0 ? 'is-active' : ''}`}
-              data-console-key={idx}
+              class={`lc-tab ${i === 0 ? 'is-active' : ''}`}
+              data-exhibit-tab={i}
               data-cursor={`0${p.rank}`}
             >
-              <span class="console-key__led" aria-hidden="true"></span>
-              <span class="console-key__num font-mono">0{p.rank}</span>
-              <span class="console-key__name">{p.name}</span>
-              <span class="console-key__price font-mono">¥{p.priceMonthly}</span>
+              <span class="font-mono">0{p.rank}</span>
+              <span>{p.name}</span>
             </button>
           ))}
         </div>
+      </div>
 
-        <div class="console-readout" id="console-readout" aria-live="polite">
-          <div class="cr-metric">
-            <span class="cr-label">当前检视品牌</span>
-            <strong id="cr-name" class="cr-big">{providers[0].name}</strong>
+      <div class="lc-exhibit__stage" id="lc-exhibit-stage">
+        <div class="lc-exhibit__left">
+          <div class="lc-exhibit__badge font-mono">
+            <span id="ex-code" class="lab-tag lab-tag--red">IDX-01 · 核心主推</span>
+            <span id="ex-rank">综合推荐第 01 名</span>
           </div>
-          <div class="cr-metric">
-            <span class="cr-label">折前月付</span>
-            <strong id="cr-price" class="cr-big font-display text-red">¥{providers[0].priceMonthly}</strong>
-          </div>
-          <div class="cr-metric">
-            <span class="cr-label">标称月流量</span>
-            <strong id="cr-gb" class="cr-big font-display">{providers[0].dataGB}<small>GB</small></strong>
-          </div>
-          <div class="cr-metric">
-            <span class="cr-label">纸面单价 / 优惠码</span>
-            <div class="cr-code-line font-mono">
-              <span id="cr-unit">¥{getUnitCost(providers[0]).toFixed(2)}/GB</span>
-              <span>·</span>
-              <strong id="cr-coupon" class="text-red">{providers[0].coupon}</strong>
-            </div>
-          </div>
-          <div class="cr-go">
-            <a id="cr-review" href={providers[0].assessmentPath} class="lab-btn lab-btn--sm">读评测 →</a>
+          <h3 id="ex-name" class="lc-exhibit__name">{providers[0].name}</h3>
+          <p id="ex-reason" class="lc-exhibit__reason">{providers[0].rankingReason}</p>
+          <div class="lc-exhibit__actions">
             <a
-              id="cr-aff"
+              id="ex-aff"
               href={providers[0].affiliateUrl}
               target="_blank"
               rel="nofollow sponsored noopener noreferrer"
-              class="lab-btn lab-btn--red lab-btn--sm"
+              class="lab-btn lab-btn--red"
+              data-magnetic
+              data-cursor="OPEN ↗"
             >
-              官网 ↗
+              <span id="ex-aff-label">前往 {providers[0].name} 官网</span>
+              <span class="lab-btn__arrow">↗</span>
             </a>
+            <a id="ex-review" href={providers[0].assessmentPath} class="lab-btn lab-btn--outline" data-cursor="READ">
+              阅读深度评测
+            </a>
+            <a id="ex-dir" href={providers[0].directoryPath} class="lab-btn lab-btn--outline" data-cursor="DOSSIER">
+              品牌档案
+            </a>
+          </div>
+        </div>
+
+        <div class="lc-exhibit__right">
+          <div class="lc-spec-giant">
+            <span class="font-mono text-muted">折前月付价格</span>
+            <strong id="ex-price" class="font-display">¥{providers[0].priceMonthly}<small>/月</small></strong>
+          </div>
+          <div class="lc-spec-row">
+            <div>
+              <span class="font-mono text-muted">标称月流量</span>
+              <strong id="ex-gb" class="font-display">{providers[0].dataGB} GB</strong>
+            </div>
+            <div>
+              <span class="font-mono text-muted">标称单位成本</span>
+              <strong id="ex-unit" class="font-display">¥{getUnitCost(providers[0]).toFixed(2)}/GB</strong>
+            </div>
+          </div>
+          <div class="lc-spec-coupon">
+            <span class="font-mono text-muted">真实原始优惠码（以官网结算页为准）</span>
+            <div class="lc-coupon-inline">
+              <code id="ex-coupon" class="font-mono">{providers[0].coupon}</code>
+              <button type="button" class="lab-btn lab-btn--sm" id="ex-copy-btn" data-copy-coupon={providers[0].coupon}>
+                复制优惠码
+              </button>
+              <span id="ex-copy-msg" class="font-mono text-violet" style="font-size:0.78rem;font-weight:700;"></span>
+            </div>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 02. HORIZONTAL FILING CABINET (6 EXPANDABLE VERTICAL BLADES) -->
-  <section class="cabinet-section" id="ranking-index">
+  <!-- SCENE 03: OPEN-SPACE KINETIC RANKING SEQUENCE -->
+  <section class="lab-section lab-section--white" data-lab-reveal>
     <div class="lab-container">
-      <div class="folio-bar">
-        <h2>六大合作品牌横向档案柜（01—06）</h2>
-        <span class="font-mono text-muted">点击或悬停任意档案页展开详情</span>
+      <div class="section-index">
+        <div>
+          <span class="section-index__num">CURATED SEQUENCE</span>
+          <h2 class="section-index__title">综合推荐序列（01—06）</h2>
+        </div>
+        <span class="section-index__meta">指定编辑与商业优先级顺位 · 非测速榜单</span>
       </div>
 
-      <div class="cabinet" id="filing-cabinet">
-        {providers.map((p, idx) => (
-          <article
-            class={`blade ${idx === 0 ? 'is-open' : ''}`}
-            data-blade={idx}
-            data-cursor={`0${p.rank}`}
-          >
-            <button type="button" class="blade__spine" aria-expanded={idx === 0 ? 'true' : 'false'}>
-              <span class="blade__num font-display">0{p.rank}</span>
-              <span class="blade__vname">{p.name}</span>
-              <span class="blade__vprice font-mono">¥{p.priceMonthly}</span>
-            </button>
-
-            <div class="blade__panel">
-              <div class="blade__top font-mono">
-                <span>{p.code}</span>
-                <span class="text-red">{p.tierLabel}</span>
-              </div>
-
-              <h3 class="blade__title">{p.name}</h3>
-              <p class="blade__reason">{p.rankingReason}</p>
-
-              <div class="blade__nums font-mono">
-                <div>
-                  <small>折前月付</small>
-                  <strong class="text-red">¥{p.priceMonthly}/月</strong>
-                </div>
-                <div>
-                  <small>标称月流量</small>
-                  <strong>{p.dataGB} GB</strong>
-                </div>
-                <div>
-                  <small>标称单价</small>
-                  <strong>¥{getUnitCost(p).toFixed(2)}/GB</strong>
-                </div>
-              </div>
-
-              <div style="margin: 1rem 0;">
-                <CouponCopy code={p.coupon} brandName={p.name} compact />
-              </div>
-
-              <div class="blade__cta">
-                <AffiliateButton slug={p.slug} label={`前往 ${p.name} 官网`} size="sm" variant={p.rank === 1 ? 'red' : 'dark'} />
-                <a href={p.assessmentPath} class="lab-btn lab-btn--outline lab-btn--sm">深度评测</a>
-                <a href={p.directoryPath} class="lab-btn lab-btn--outline lab-btn--sm">档案</a>
-              </div>
+      <div class="lc-seq">
+        {providers.map((p) => (
+          <div class="lc-seq__row">
+            <span class="lc-seq__num font-display">0{p.rank}</span>
+            <div class="lc-seq__info">
+              <h3><a href={p.directoryPath}>{p.name}</a></h3>
+              <p class="text-muted">{p.tagline}</p>
             </div>
-          </article>
+            <div class="lc-seq__metrics font-mono">
+              <strong>¥{p.priceMonthly}/月</strong>
+              <span>{p.dataGB}GB · ¥{getUnitCost(p).toFixed(2)}/GB</span>
+            </div>
+            <div class="lc-seq__coupon">
+              <CouponCopy code={p.coupon} brandName={p.name} compact />
+            </div>
+            <div class="lc-seq__cta">
+              <AffiliateButton slug={p.slug} label="官网直达" size="sm" variant={p.rank === 1 ? 'red' : 'dark'} />
+              <a href={p.assessmentPath} class="lc-text-link font-mono">评测 →</a>
+            </div>
+          </div>
         ))}
       </div>
     </div>
   </section>
 
-  <!-- 03. INTERACTIVE 2D COORDINATE PLANE (PRICE x TRAFFIC MATRIX) -->
-  <section class="matrix-section">
+  <!-- SCENE 04: FULL-BLEED SURREAL BLUE-VIOLET INTERACTIVE PRICING APPARATUS -->
+  <section class="lab-section lab-section--violet" data-lab-reveal>
     <div class="lab-container">
-      <div class="folio-bar">
-        <h2>价格 × 流量二维坐标分布图</h2>
-        <span class="font-mono text-muted">横轴：折前月付（¥15—¥25） · 纵轴：标称月流量（50GB—120GB）</span>
+      <div class="section-index">
+        <div>
+          <span class="section-index__num">INTERACTIVE APPARATUS</span>
+          <h2 class="section-index__title">实时预算与流量比较装置</h2>
+        </div>
+        <span class="section-index__meta">自由重排 · 2—3 品牌同屏对比</span>
+      </div>
+      <div class="lc-violet-wb">
+        <QueryWorkbench />
+      </div>
+    </div>
+  </section>
+
+  <!-- SCENE 05: DIGITAL FASHION MAGAZINE DEEP REVIEWS EXHIBITION -->
+  <section class="lab-section" data-lab-reveal>
+    <div class="lab-container">
+      <div class="section-index">
+        <div>
+          <span class="section-index__num">EDITORIAL MONOGRAPHS</span>
+          <h2 class="section-index__title">六大品牌独立深度评测</h2>
+        </div>
+        <a href="/assessment/" class="font-mono text-violet" style="font-weight:700;">进入评测中心 →</a>
       </div>
 
-      <div class="coord-grid">
-        <div class="coord-plane" id="coord-plane">
-          <div class="coord-axis-y font-mono">
-            <span>120GB</span>
-            <span>100GB</span>
-            <span>60GB</span>
-            <span>50GB</span>
-          </div>
-          <div class="coord-canvas">
-            <div class="coord-hlines" aria-hidden="true">
-              <span></span><span></span><span></span><span></span>
-            </div>
-            {providers.map((p) => {
-              // Map price 15..25 -> left 14%..86%; dataGB 50..120 -> bottom 14%..86%
-              const leftPct = 14 + ((p.priceMonthly - 15) / 10) * 72 + (p.slug === 'sujie' ? 5 : 0);
-              const bottomPct = 14 + ((p.dataGB - 50) / 70) * 72 + (p.slug === 'sujie' ? 6 : 0);
-              return (
-                <a
-                  href={p.assessmentPath}
-                  class={`coord-pin ${p.rank === 1 ? 'is-primary' : ''}`}
-                  style={`left:${leftPct}%; bottom:${bottomPct}%;`}
-                  data-cursor={`${p.name} ¥${getUnitCost(p).toFixed(2)}/GB`}
-                >
-                  <span class="coord-pin__dot"></span>
-                  <span class="coord-pin__tag font-mono">
-                    0{p.rank} {p.name} · ¥{p.priceMonthly}/{p.dataGB}G
-                  </span>
-                </a>
-              );
-            })}
-          </div>
-          <div class="coord-axis-x font-mono">
-            <span>¥15/月</span>
-            <span>¥18/月</span>
-            <span>¥25/月</span>
-          </div>
-        </div>
-
-        <div class="coord-legend">
-          <h3>怎么看这张坐标图？</h3>
+      <div class="lc-mag">
+        <article class="lc-mag__lead" data-cursor="READ">
+          <span class="lab-tag lab-tag--red">旗舰评测 · 01</span>
+          <h3><a href="/assessment/guangnianti/">光年梯机场评测：18元120GB套餐到底适合哪些用户？</a></h3>
           <p class="text-muted">
-            越靠近<strong>左上角</strong>，代表月付价格越低、标称月流量越高（纸面流量性价比越高）。
+            六大品牌中标称月流量最高、单位成本最低（0.15元/GB）。不虚构测速，用真实消耗模型与同价位横向对照拆解适用边界。
           </p>
-          <ul>
-            <li><strong>光年梯（¥18 / 120GB）</strong>位于最顶部高流量带，单价 0.15 元/GB。</li>
-            <li><strong>可信云（¥15 / 60GB）</strong>在 15 元垂直线上高于同价位 50GB 方案。</li>
-            <li><strong>边缘节点（¥25 / 100GB）</strong>位于右侧高标价位，下单前请重点核实官网线路与折后价。</li>
-          </ul>
-          <a href="/find/" class="lab-btn lab-btn--red lab-btn--sm" style="margin-top:0.75rem;">
-            进入完整筛选工作台 →
-          </a>
+          <a href="/assessment/guangnianti/" class="lab-btn lab-btn--red" data-magnetic>阅读完整评测 →</a>
+        </article>
+
+        <div class="lc-mag__grid">
+          {providers.slice(1).map((p) => (
+            <a href={p.assessmentPath} class="lc-mag__item" data-cursor="READ">
+              <span class="font-mono text-violet">0{p.rank} · ¥{p.priceMonthly}/{p.dataGB}GB</span>
+              <h4>{p.name}机场深度评测</h4>
+              <p class="text-muted">{p.tagline}</p>
+            </a>
+          ))}
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 04. SWISS BROADSHEET: REVIEWS, VERSUS & KNOWLEDGE -->
-  <section class="broadsheet-section">
+  <!-- SCENE 06: OPEN-SPACE KNOWLEDGE & VERSUS EXPLORATION -->
+  <section class="lab-section lab-section--white" data-lab-reveal>
     <div class="lab-container">
-      <div class="broadsheet">
-        <!-- Column 1: Deep Reviews -->
-        <div class="bs-col">
-          <div class="bs-head">
-            <h2>独立深度评测</h2>
-            <a href="/assessment/" class="font-mono text-red">全部 6 篇 →</a>
-          </div>
-          <ol class="bs-list">
-            {providers.map((p) => (
-              <li>
-                <a href={p.assessmentPath}>
-                  <span class="font-mono text-red">0{p.rank}</span>
-                  <div>
-                    <strong>{p.name}机场评测（¥{p.priceMonthly}/{p.dataGB}GB）</strong>
-                    <small class="text-muted">{p.tagline}</small>
-                  </div>
-                </a>
-              </li>
-            ))}
-          </ol>
+      <div class="section-index">
+        <div>
+          <span class="section-index__num">KNOWLEDGE &amp; VERSUS</span>
+          <h2 class="section-index__title">品牌横向对比与知识探索</h2>
         </div>
+      </div>
 
-        <!-- Column 2: Brand Comparisons -->
-        <div class="bs-col">
-          <div class="bs-head">
-            <h2>品牌横向对比</h2>
-            <a href="/versus/" class="font-mono text-red">全部 8 篇 →</a>
-          </div>
-          <ol class="bs-list">
-            {comparisons.map((c, i) => (
-              <li>
-                <a href={`/versus/${c.slug}/`}>
-                  <span class="font-mono text-red">V{i + 1}</span>
-                  <div>
-                    <strong>{c.data.title}</strong>
-                    <small class="text-muted">{c.data.verdictSummary}</small>
-                  </div>
-                </a>
-              </li>
+      <div class="lc-explore-grid">
+        <div>
+          <p class="font-mono text-violet" style="font-size:0.76rem;font-weight:700;margin:0 0 1rem;">品牌对比研究（8篇）</p>
+          <ul class="lc-open-list">
+            {comparisons.map((c) => (
+              <li><a href={`/versus/${c.slug}/`}>{c.data.title} <span>→</span></a></li>
             ))}
-          </ol>
+          </ul>
         </div>
-
-        <!-- Column 3: Clients, Wiki & Notes -->
-        <div class="bs-col">
-          <div class="bs-head">
-            <h2>客户端 · 百科 · 笔记</h2>
-            <a href="/notes/" class="font-mono text-red">全部文章 →</a>
+        <div>
+          <p class="font-mono text-violet" style="font-size:0.76rem;font-weight:700;margin:0 0 1rem;">客户端 · 网络百科 · 长尾笔记</p>
+          <div class="lc-big-links">
+            <a href="/clients/">客户端知识中心 <span>08</span></a>
+            <a href="/wiki/">网络技术百科 <span>12</span></a>
+            <a href="/notes/">长尾选购研究 <span>42</span></a>
           </div>
-          <div class="bs-shortcuts font-mono">
-            <a href="/clients/">客户端知识中心（8篇）→</a>
-            <a href="/wiki/">网络技术百科（12篇）→</a>
-            <a href="/find/cheap/">15元便宜机场专题 →</a>
-            <a href="/find/value/">性价比机场专题 →</a>
-          </div>
-          <ul class="bs-mini-list">
-            {notes.map((n) => (
-              <li>
-                <a href={`/notes/${n.slug}/`}>{n.data.title}</a>
-              </li>
+          <ul class="lc-open-list" style="margin-top:1.25rem;">
+            {notes.slice(0, 4).map((n) => (
+              <li><a href={`/notes/${n.slug}/`}>{n.data.title} <span>→</span></a></li>
             ))}
           </ul>
         </div>
       </div>
-    </div>
-  </section>
 
-  <!-- 05. INTERACTIVE WORKBENCH & DISCLOSURE -->
-  <section class="lab-section lab-section--paper">
-    <div class="lab-container">
-      <div class="folio-bar">
-        <h2>交互式筛选与多品牌对比台</h2>
-        <span class="font-mono text-muted">实时计算 · 支持 2—3 品牌同屏对比</span>
-      </div>
-      <QueryWorkbench />
-      <div style="margin-top:2rem;">
+      <div style="margin-top:3rem;">
         <RankingDisclosure />
       </div>
     </div>
@@ -325,118 +289,168 @@ const homeSchema = [
 </BaseLayout>
 
 <script>
-  import { mountSignalField, type SignalFieldHandle } from '@webgl/SignalFieldCanvas';
+  import { mountLiquidChromeScene, type LiquidChromeHandle } from '@webgl/LiquidChromeScene';
 
-  let fieldHandle: SignalFieldHandle | null = null;
+  let chromeHandle: LiquidChromeHandle | null = null;
 
-  function bootField() {
-    const host = document.getElementById('signal-field');
+  function bootLiquidChrome() {
+    const host = document.getElementById('liquid-chrome-stage');
     if (!host) return;
-    fieldHandle?.destroy();
-    fieldHandle = mountSignalField(host);
+    chromeHandle?.destroy();
+    chromeHandle = mountLiquidChromeScene(host);
   }
 
-  window.addEventListener('lab:console-select', (e: Event) => {
+  window.addEventListener('lc:brand-change', (e: Event) => {
     const idx = (e as CustomEvent<number>).detail;
-    fieldHandle?.setBrandIndex(idx);
+    chromeHandle?.setBrandState(idx);
   });
 
   document.addEventListener('astro:before-preparation', () => {
-    fieldHandle?.destroy();
-    fieldHandle = null;
+    chromeHandle?.destroy();
+    chromeHandle = null;
   });
 
-  document.addEventListener('astro:page-load', bootField);
+  document.addEventListener('astro:page-load', bootLiquidChrome);
 </script>
 
-<script define:vars={{ consoleProviders: providers.map((p) => ({ ...p, unitCost: getUnitCost(p) })) }}>
-  function bindV3Interactions() {
-    // 1. Hardware Console Keys
-    const keys = document.querySelectorAll('[data-console-key]');
-    const crName = document.getElementById('cr-name');
-    const crPrice = document.getElementById('cr-price');
-    const crGb = document.getElementById('cr-gb');
-    const crUnit = document.getElementById('cr-unit');
-    const crCoupon = document.getElementById('cr-coupon');
-    const crReview = document.getElementById('cr-review');
-    const crAff = document.getElementById('cr-aff');
+<script define:vars={{ exhibitProviders: providers.map((p) => ({ ...p, unitCost: getUnitCost(p) })) }}>
+  function bindExhibition() {
+    const tabs = document.querySelectorAll('[data-exhibit-tab]');
+    const exCode = document.getElementById('ex-code');
+    const exRank = document.getElementById('ex-rank');
+    const exName = document.getElementById('ex-name');
+    const exReason = document.getElementById('ex-reason');
+    const exAff = document.getElementById('ex-aff');
+    const exAffLabel = document.getElementById('ex-aff-label');
+    const exReview = document.getElementById('ex-review');
+    const exDir = document.getElementById('ex-dir');
+    const exPrice = document.getElementById('ex-price');
+    const exGb = document.getElementById('ex-gb');
+    const exUnit = document.getElementById('ex-unit');
+    const exCoupon = document.getElementById('ex-coupon');
+    const exCopyBtn = document.getElementById('ex-copy-btn');
+    const exCopyMsg = document.getElementById('ex-copy-msg');
 
-    function selectKey(idx) {
-      const p = consoleProviders[idx];
+    function selectBrand(idx) {
+      const p = exhibitProviders[idx];
       if (!p) return;
-      keys.forEach((k, i) => k.classList.toggle('is-active', i === idx));
-      if (crName) crName.textContent = p.name;
-      if (crPrice) crPrice.textContent = `¥${p.priceMonthly}`;
-      if (crGb) crGb.innerHTML = `${p.dataGB}<small>GB</small>`;
-      if (crUnit) crUnit.textContent = `¥${p.unitCost.toFixed(2)}/GB`;
-      if (crCoupon) crCoupon.textContent = p.coupon;
-      if (crReview) crReview.setAttribute('href', p.assessmentPath);
-      if (crAff) crAff.setAttribute('href', p.affiliateUrl);
-      window.dispatchEvent(new CustomEvent('lab:console-select', { detail: idx }));
+      tabs.forEach((t, i) => t.classList.toggle('is-active', i === idx));
+      if (exCode) exCode.textContent = `${p.code} · ${p.tierLabel}`;
+      if (exRank) exRank.textContent = `综合推荐第 0${p.rank} 名`;
+      if (exName) exName.textContent = p.name;
+      if (exReason) exReason.textContent = p.rankingReason;
+      if (exAff) exAff.setAttribute('href', p.affiliateUrl);
+      if (exAffLabel) exAffLabel.textContent = `前往 ${p.name} 官网`;
+      if (exReview) exReview.setAttribute('href', p.assessmentPath);
+      if (exDir) exDir.setAttribute('href', p.directoryPath);
+      if (exPrice) exPrice.innerHTML = `¥${p.priceMonthly}<small>/月</small>`;
+      if (exGb) exGb.textContent = `${p.dataGB} GB`;
+      if (exUnit) exUnit.textContent = `¥${p.unitCost.toFixed(2)}/GB`;
+      if (exCoupon) exCoupon.textContent = p.coupon;
+      if (exCopyBtn) exCopyBtn.setAttribute('data-copy-coupon', p.coupon);
+      if (exCopyMsg) exCopyMsg.textContent = '';
+
+      window.dispatchEvent(new CustomEvent('lc:brand-change', { detail: idx }));
     }
 
-    keys.forEach((k, i) => {
-      k.addEventListener('click', () => selectKey(i));
-      if (window.matchMedia('(pointer: fine)').matches) {
-        k.addEventListener('mouseenter', () => selectKey(i));
-      }
+    tabs.forEach((tab, idx) => {
+      tab.addEventListener('click', () => selectBrand(idx));
     });
 
-    // 2. Horizontal Filing Cabinet Blades
-    const blades = document.querySelectorAll('[data-blade]');
-    function openBlade(idx) {
-      blades.forEach((b, i) => {
-        const open = i === idx;
-        b.classList.toggle('is-open', open);
-        b.querySelector('.blade__spine')?.setAttribute('aria-expanded', String(open));
-      });
-    }
-    blades.forEach((b, i) => {
-      b.querySelector('.blade__spine')?.addEventListener('click', () => openBlade(i));
-      if (window.matchMedia('(pointer: fine)').matches) {
-        b.addEventListener('mouseenter', () => openBlade(i));
+    exCopyBtn?.addEventListener('click', async () => {
+      const code = exCopyBtn.getAttribute('data-copy-coupon') || '';
+      try {
+        await navigator.clipboard.writeText(code);
+        if (exCopyMsg) exCopyMsg.textContent = '已复制';
+        setTimeout(() => { if (exCopyMsg) exCopyMsg.textContent = ''; }, 2000);
+      } catch {
+        if (exCopyMsg) exCopyMsg.textContent = '请手动复制';
       }
     });
   }
 
-  document.addEventListener('astro:page-load', bindV3Interactions);
+  document.addEventListener('astro:page-load', bindExhibition);
 </script>
 
 <style>
-  /* 01. Swiss Poster Hero + Hardware Console */
-  .folio-hero {
+  /* SCENE 01: OBSIDIAN LIQUID CHROME HERO */
+  .lc-hero {
     position: relative;
     min-height: calc(100vh - var(--nav-height));
+    background: var(--chrome-obsidian);
+    color: var(--chrome-white);
     display: flex;
     align-items: stretch;
-    border-bottom: var(--stroke-dark);
     overflow: hidden;
   }
 
-  .folio-hero__canvas {
+  .lc-hero__bg-type {
     position: absolute;
     inset: 0;
     z-index: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-inline: var(--gutter);
+    font-size: clamp(4.2rem, 15vw, 14.5rem);
+    font-weight: 900;
+    line-height: 0.86;
+    letter-spacing: -0.05em;
+    color: rgba(233, 233, 231, 0.92);
+    pointer-events: none;
+    user-select: none;
   }
 
-  .folio-hero__inner {
-    position: relative;
+  .lc-outline-text {
+    color: transparent;
+    -webkit-text-stroke: 2px rgba(233, 233, 231, 0.55);
+  }
+
+  .lc-hero__webgl {
+    position: absolute;
+    inset: 0;
     z-index: 2;
+    cursor: pointer;
+  }
+
+  .lc-fallback-orb {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: min(56vw, 420px);
+    height: min(56vw, 420px);
+    transform: translate(-50%, -50%);
+    border-radius: 44% 56% 52% 48% / 48% 42% 58% 52%;
+    background: radial-gradient(circle at 30% 28%, #FFFFFF 0%, #E9E9E7 32%, #898C98 62%, #4D31FF 96%);
+    opacity: 0.9;
+  }
+
+  .lc-hero__fg {
+    position: relative;
+    z-index: 3;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    padding-block: clamp(2rem, 6vh, 4.5rem) clamp(1.5rem, 4vh, 2.5rem);
-    gap: 2.5rem;
+    padding-block: 1.75rem clamp(2rem, 5vh, 3.5rem);
     pointer-events: none;
   }
 
-  .folio-hero__inner a,
-  .folio-hero__inner button,
-  .console-deck {
+  .lc-hero__fg a,
+  .lc-hero__fg button {
     pointer-events: auto;
   }
 
-  .folio-hero__masthead {
+  .lc-hero__top-meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.75rem;
+    font-size: 0.74rem;
+    letter-spacing: 0.12em;
+    color: var(--chrome-gray);
+  }
+
+  .lc-hero__bottom {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
@@ -444,548 +458,373 @@ const homeSchema = [
     gap: 2rem;
   }
 
-  .folio-giant {
-    margin: 0;
-    font-family: var(--font-heading);
-    font-size: clamp(4.5rem, 15vw, 12.5rem);
-    font-weight: 900;
-    line-height: 0.9;
-    letter-spacing: -0.05em;
-    color: var(--ink-graphite);
-  }
-
-  .folio-sub {
-    margin: 1rem 0 0;
-    font-size: clamp(1rem, 1.6vw, 1.25rem);
-    font-weight: 700;
-    color: var(--ink-secondary);
-  }
-
-  .folio-hero__actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.65rem;
-  }
-
-  /* Hardware Console Deck */
-  .console-deck {
-    background: rgba(244, 242, 236, 0.92);
-    backdrop-filter: blur(8px);
-    border: 1.5px solid var(--ink-graphite);
-  }
-
-  .console-keys {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    border-bottom: 1.5px solid var(--ink-graphite);
-  }
-
-  @media (min-width: 768px) {
-    .console-keys {
-      grid-template-columns: repeat(6, 1fr);
-    }
-  }
-
-  .console-key {
-    display: flex;
-    align-items: center;
-    gap: 0.45rem;
-    padding: 0.85rem 0.9rem;
-    background: transparent;
-    border: none;
-    border-right: var(--stroke-1);
-    border-bottom: var(--stroke-1);
-    cursor: pointer;
-    text-align: left;
-    transition: background-color 180ms ease, color 180ms ease;
-  }
-
-  @media (min-width: 768px) {
-    .console-key {
-      border-bottom: none;
-    }
-    .console-key:last-child {
-      border-right: none;
-    }
-  }
-
-  .console-key__led {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: var(--border-hairline);
-    flex-shrink: 0;
-  }
-
-  .console-key.is-active {
-    background: var(--ink-graphite);
-    color: var(--bg-ceramic);
-  }
-
-  .console-key.is-active .console-key__led {
-    background: var(--accent-vermilion);
-    box-shadow: 0 0 8px var(--accent-vermilion);
-  }
-
-  .console-key__num {
-    font-size: 0.72rem;
-    opacity: 0.7;
-  }
-
-  .console-key__name {
+  .lc-hero__h1 {
+    margin: 0 0 0.65rem;
+    font-size: clamp(1.25rem, 2.2vw, 1.85rem);
     font-weight: 800;
-    font-size: 0.92rem;
+    max-width: 30ch;
+    color: var(--chrome-white);
   }
 
-  .console-key__price {
-    margin-left: auto;
-    font-size: 0.78rem;
-    opacity: 0.8;
-  }
-
-  .console-readout {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-    gap: 1rem;
-    padding: 1.15rem 1.25rem;
-    align-items: center;
-  }
-
-  .cr-label {
-    display: block;
-    font-size: 0.72rem;
-    color: var(--ink-secondary);
-    margin-bottom: 0.2rem;
-  }
-
-  .cr-big {
-    font-size: clamp(1.5rem, 2.5vw, 2.2rem);
-    font-weight: 900;
-    line-height: 1;
-  }
-
-  .cr-big small {
-    font-size: 0.9rem;
-    margin-left: 2px;
-  }
-
-  .cr-code-line {
-    display: flex;
-    align-items: center;
-    gap: 0.4rem;
-    font-size: 0.9rem;
-  }
-
-  .cr-go {
-    display: flex;
-    gap: 0.5rem;
-    justify-content: flex-end;
-    flex-wrap: wrap;
-  }
-
-  /* Shared Folio Bar */
-  .folio-bar {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 1rem;
-    padding-bottom: 1rem;
-    margin-bottom: 2rem;
-    border-bottom: 1.5px solid var(--ink-graphite);
-  }
-
-  .folio-bar h2 {
+  .lc-hero__sub {
     margin: 0;
-    font-size: clamp(1.4rem, 2.6vw, 2.1rem);
-    font-weight: 900;
-  }
-
-  /* 02. Horizontal Filing Cabinet */
-  .cabinet-section {
-    padding-block: clamp(3.5rem, 6vw, 5.5rem);
-    border-bottom: var(--stroke-dark);
-    background: var(--bg-paper);
-  }
-
-  .cabinet {
-    display: flex;
-    flex-direction: column;
-    border: 1.5px solid var(--ink-graphite);
-    background: var(--bg-white);
-  }
-
-  @media (min-width: 1024px) {
-    .cabinet {
-      flex-direction: row;
-      min-height: 460px;
-    }
-  }
-
-  .blade {
-    display: flex;
-    flex-direction: column;
-    border-bottom: 1px solid var(--ink-graphite);
-    overflow: hidden;
-    transition: flex 460ms var(--ease-expo);
-  }
-
-  .blade:last-child {
-    border-bottom: none;
-  }
-
-  @media (min-width: 1024px) {
-    .blade {
-      flex-direction: row;
-      flex: 0 0 74px;
-      border-bottom: none;
-      border-right: 1px solid var(--ink-graphite);
-    }
-    .blade:last-child {
-      border-right: none;
-    }
-    .blade.is-open {
-      flex: 1 1 auto;
-    }
-  }
-
-  .blade__spine {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.75rem;
-    padding: 1rem 1.1rem;
-    background: var(--bg-ceramic);
-    border: none;
-    cursor: pointer;
-    text-align: left;
-    flex-shrink: 0;
-  }
-
-  .blade.is-open .blade__spine {
-    background: var(--ink-graphite);
-    color: var(--bg-ceramic);
-  }
-
-  @media (min-width: 1024px) {
-    .blade__spine {
-      width: 74px;
-      flex-direction: column;
-      padding: 1.4rem 0.5rem;
-    }
-    .blade__vname {
-      writing-mode: vertical-rl;
-      letter-spacing: 0.25em;
-      font-weight: 800;
-      font-size: 1.05rem;
-    }
-  }
-
-  .blade__num {
-    font-size: 1.5rem;
-    font-weight: 900;
-    color: var(--accent-vermilion);
-    line-height: 1;
-  }
-
-  .blade__vprice {
-    font-size: 0.78rem;
-  }
-
-  .blade__panel {
-    display: none;
-    padding: 1.75rem;
-    flex-direction: column;
-    justify-content: space-between;
-    min-width: 0;
-    flex: 1;
-  }
-
-  .blade.is-open .blade__panel {
-    display: flex;
-  }
-
-  .blade__top {
-    display: flex;
-    justify-content: space-between;
-    font-size: 0.76rem;
-    font-weight: 700;
-    padding-bottom: 0.65rem;
-    border-bottom: var(--stroke-1);
-  }
-
-  .blade__title {
-    margin: 1rem 0 0.5rem;
-    font-size: clamp(1.8rem, 3vw, 2.5rem);
-    font-weight: 900;
-  }
-
-  .blade__reason {
-    margin: 0 0 1.25rem;
-    color: var(--ink-secondary);
     font-size: 0.94rem;
-    max-width: 54ch;
+    color: var(--chrome-gray);
+    max-width: 52ch;
   }
 
-  .blade__nums {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1rem;
-    padding-block: 0.9rem;
-    border-top: var(--stroke-1);
-    border-bottom: var(--stroke-1);
-  }
-
-  .blade__nums small {
-    display: block;
-    font-size: 0.7rem;
-    color: var(--ink-secondary);
-  }
-
-  .blade__nums strong {
-    font-size: 1.15rem;
-  }
-
-  .blade__cta {
+  .lc-hero__cta {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.55rem;
+    align-items: center;
+    gap: 1rem;
   }
 
-  /* 03. 2D Coordinate Plane */
-  .matrix-section {
-    padding-block: clamp(3.5rem, 6vw, 5.5rem);
-    border-bottom: var(--stroke-dark);
-    background: var(--bg-white);
+  .lc-hero__ghost {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.9rem 1.4rem;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    color: var(--chrome-white);
+    font-weight: 700;
+    font-size: 0.92rem;
+    transition: background-color 200ms ease, color 200ms ease;
   }
 
-  .coord-grid {
+  .lc-hero__ghost:hover {
+    background: var(--chrome-white);
+    color: var(--chrome-obsidian);
+  }
+
+  /* SCENE 02: DIGITAL EXHIBITION */
+  .lc-exhibit {
+    padding-block: clamp(4rem, 7vw, 6.5rem);
+    background: var(--chrome-silver);
+  }
+
+  .lc-exhibit__head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1.5rem;
+    padding-bottom: 1.5rem;
+    margin-bottom: 2.5rem;
+    border-bottom: 1.5px solid var(--chrome-obsidian);
+  }
+
+  .lc-exhibit__head h2 {
+    margin: 0.25rem 0 0;
+    font-size: var(--text-3xl);
+    font-weight: 900;
+  }
+
+  .lc-exhibit__tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .lc-tab {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.4rem;
+    padding: 0.55rem 0.95rem;
+    border: 1px solid var(--chrome-obsidian);
+    background: transparent;
+    font-size: 0.86rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 200ms ease, color 200ms ease;
+  }
+
+  .lc-tab.is-active,
+  .lc-tab:hover {
+    background: var(--chrome-obsidian);
+    color: var(--chrome-white);
+  }
+
+  .lc-exhibit__stage {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 2.5rem;
+    gap: 3rem;
     align-items: center;
   }
 
   @media (min-width: 960px) {
-    .coord-grid {
-      grid-template-columns: 1.45fr 0.75fr;
+    .lc-exhibit__stage {
+      grid-template-columns: 1.15fr 0.85fr;
     }
   }
 
-  .coord-plane {
-    display: grid;
-    grid-template-columns: 56px 1fr;
-    grid-template-rows: 340px 32px;
-    gap: 0.5rem;
-  }
-
-  .coord-axis-y {
+  .lc-exhibit__badge {
     display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    font-size: 0.72rem;
-    color: var(--ink-secondary);
-    text-align: right;
-    padding-right: 0.4rem;
-  }
-
-  .coord-axis-x {
-    grid-column: 2;
-    display: flex;
-    justify-content: space-between;
-    font-size: 0.74rem;
-    color: var(--ink-secondary);
-    padding-inline: 10%;
-  }
-
-  .coord-canvas {
-    position: relative;
-    background: var(--bg-ceramic);
-    border-left: 1.5px solid var(--ink-graphite);
-    border-bottom: 1.5px solid var(--ink-graphite);
-  }
-
-  .coord-hlines {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    pointer-events: none;
-  }
-
-  .coord-hlines span {
-    border-top: 1px dashed rgba(32, 32, 30, 0.14);
-  }
-
-  .coord-pin {
-    position: absolute;
-    transform: translate(-50%, 50%);
-    display: inline-flex;
     align-items: center;
-    gap: 0.4rem;
-    z-index: 2;
-    transition: transform 200ms var(--ease-expo);
+    gap: 0.85rem;
+    font-size: 0.78rem;
+    margin-bottom: 1rem;
   }
 
-  .coord-pin:hover {
-    z-index: 10;
-    transform: translate(-50%, 50%) scale(1.08);
+  .lc-exhibit__name {
+    margin: 0 0 1rem;
+    font-size: clamp(2.8rem, 6.5vw, 5.2rem);
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -0.04em;
   }
 
-  .coord-pin__dot {
-    width: 12px;
-    height: 12px;
-    border-radius: 50%;
-    background: var(--ink-graphite);
-    border: 2px solid var(--bg-white);
-    flex-shrink: 0;
+  .lc-exhibit__reason {
+    margin: 0 0 1.75rem;
+    font-size: 1.02rem;
+    color: var(--ink-secondary);
+    max-width: 54ch;
   }
 
-  .coord-pin.is-primary .coord-pin__dot {
-    width: 15px;
-    height: 15px;
-    background: var(--accent-vermilion);
-    box-shadow: 0 0 0 5px rgba(228, 54, 35, 0.22);
+  .lc-exhibit__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
   }
 
-  .coord-pin__tag {
-    background: var(--bg-white);
-    border: 1px solid var(--ink-graphite);
-    padding: 0.18rem 0.45rem;
-    font-size: 0.7rem;
-    font-weight: 700;
-    white-space: nowrap;
+  .lc-exhibit__right {
+    background: var(--chrome-white);
+    border-top: 3px solid var(--chrome-violet);
+    padding: 2rem;
   }
 
-  .coord-pin.is-primary .coord-pin__tag {
-    background: var(--accent-vermilion);
-    border-color: var(--accent-vermilion);
-    color: var(--bg-white);
+  .lc-spec-giant {
+    padding-bottom: 1.25rem;
+    margin-bottom: 1.25rem;
+    border-bottom: var(--stroke-1);
   }
 
-  .coord-legend h3 {
-    margin: 0 0 0.6rem;
+  .lc-spec-giant span,
+  .lc-spec-row span,
+  .lc-spec-coupon > span {
+    display: block;
+    font-size: 0.72rem;
+    margin-bottom: 0.25rem;
+  }
+
+  .lc-spec-giant strong {
+    font-size: clamp(3rem, 5vw, 4.5rem);
+    font-weight: 900;
+    line-height: 1;
+    color: var(--chrome-violet);
+  }
+
+  .lc-spec-giant small {
+    font-size: 1.1rem;
+    color: var(--chrome-obsidian);
+  }
+
+  .lc-spec-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    padding-bottom: 1.25rem;
+    margin-bottom: 1.25rem;
+    border-bottom: var(--stroke-1);
+  }
+
+  .lc-spec-row strong {
+    font-size: 1.6rem;
+    font-weight: 900;
+  }
+
+  .lc-coupon-inline {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 0.4rem;
+  }
+
+  .lc-coupon-inline code {
+    font-size: 1.2rem;
+    font-weight: 900;
+    color: var(--chrome-violet);
+    letter-spacing: 0.06em;
+  }
+
+  /* SCENE 03: OPEN-SPACE SEQUENCE */
+  .lc-seq__row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    align-items: center;
+    padding-block: 1.5rem;
+    border-bottom: var(--stroke-1);
+  }
+
+  @media (min-width: 1024px) {
+    .lc-seq__row {
+      grid-template-columns: 70px 1.5fr 170px 210px 180px;
+    }
+  }
+
+  .lc-seq__num {
+    font-size: 2.3rem;
+    font-weight: 900;
+    color: var(--chrome-violet);
+    line-height: 1;
+  }
+
+  .lc-seq__info h3 {
+    margin: 0 0 0.2rem;
     font-size: 1.35rem;
     font-weight: 900;
   }
 
-  .coord-legend ul {
-    padding-left: 1.2rem;
-    font-size: 0.92rem;
-    color: var(--ink-secondary);
+  .lc-seq__info p {
+    margin: 0;
+    font-size: 0.88rem;
   }
 
-  .coord-legend li {
-    margin-bottom: 0.5rem;
+  .lc-seq__metrics {
+    display: flex;
+    flex-direction: column;
+    font-size: 0.84rem;
   }
 
-  /* 04. Swiss Broadsheet */
-  .broadsheet-section {
-    padding-block: clamp(3.5rem, 6vw, 5.5rem);
-    border-bottom: var(--stroke-dark);
+  .lc-seq__metrics strong {
+    font-size: 1.15rem;
   }
 
-  .broadsheet {
+  .lc-seq__cta {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .lc-text-link {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--chrome-violet);
+  }
+
+  /* SCENE 04: VIOLET WORKBENCH WRAPPER */
+  .lc-violet-wb {
+    color: var(--chrome-obsidian);
+  }
+
+  /* SCENE 05: MAGAZINE */
+  .lc-mag {
     display: grid;
     grid-template-columns: 1fr;
     gap: 2.5rem;
   }
 
   @media (min-width: 1024px) {
-    .broadsheet {
-      grid-template-columns: repeat(3, 1fr);
-      gap: 0;
-    }
-    .bs-col {
-      padding-inline: 1.75rem;
-      border-right: var(--stroke-1);
-    }
-    .bs-col:first-child {
-      padding-left: 0;
-    }
-    .bs-col:last-child {
-      padding-right: 0;
-      border-right: none;
+    .lc-mag {
+      grid-template-columns: 1.1fr 1fr;
     }
   }
 
-  .bs-head {
+  .lc-mag__lead {
+    padding: 2.25rem;
+    background: var(--chrome-white);
+    border-top: 3px solid var(--chrome-obsidian);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.25rem;
+  }
+
+  .lc-mag__lead h3 {
+    margin: 0;
+    font-size: var(--text-2xl);
+    font-weight: 900;
+    line-height: 1.25;
+  }
+
+  .lc-mag__grid {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .lc-mag__item {
+    padding: 1.1rem 0;
+    border-bottom: var(--stroke-1);
+    transition: padding-left 220ms var(--ease-liquid);
+  }
+
+  .lc-mag__item:hover {
+    padding-left: 0.75rem;
+  }
+
+  .lc-mag__item h4 {
+    margin: 0.25rem 0 0.25rem;
+    font-size: 1.15rem;
+    font-weight: 800;
+  }
+
+  .lc-mag__item p {
+    margin: 0;
+    font-size: 0.86rem;
+  }
+
+  /* SCENE 06: EXPLORE */
+  .lc-explore-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+
+  @media (min-width: 900px) {
+    .lc-explore-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .lc-open-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .lc-open-list li {
+    border-bottom: var(--stroke-1);
+  }
+
+  .lc-open-list a {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.85rem 0;
+    font-weight: 700;
+    font-size: 0.96rem;
+    transition: padding-left 200ms var(--ease-liquid), color 180ms ease;
+  }
+
+  .lc-open-list a:hover {
+    padding-left: 0.6rem;
+    color: var(--chrome-violet);
+  }
+
+  .lc-big-links {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .lc-big-links a {
     display: flex;
     justify-content: space-between;
     align-items: baseline;
-    padding-bottom: 0.75rem;
-    margin-bottom: 1.25rem;
-    border-bottom: 1.5px solid var(--ink-graphite);
-  }
-
-  .bs-head h2 {
-    margin: 0;
-    font-size: 1.3rem;
+    padding: 0.8rem 1rem;
+    background: var(--chrome-silver);
+    font-size: 1.25rem;
     font-weight: 900;
+    transition: background-color 200ms ease, color 200ms ease;
   }
 
-  .bs-list {
-    list-style: none;
-    margin: 0;
-    padding: 0;
+  .lc-big-links a:hover {
+    background: var(--chrome-violet);
+    color: var(--chrome-white);
   }
 
-  .bs-list li {
-    border-bottom: var(--stroke-1);
-  }
-
-  .bs-list a {
-    display: grid;
-    grid-template-columns: 32px 1fr;
-    gap: 0.65rem;
-    padding: 0.85rem 0;
-    transition: padding-left 180ms ease;
-  }
-
-  .bs-list a:hover {
-    padding-left: 0.45rem;
-  }
-
-  .bs-list strong {
-    display: block;
-    font-size: 0.96rem;
-    line-height: 1.4;
-  }
-
-  .bs-list small {
-    display: block;
-    font-size: 0.8rem;
-    margin-top: 0.2rem;
-  }
-
-  .bs-shortcuts {
-    display: flex;
-    flex-direction: column;
-    gap: 0.45rem;
-    margin-bottom: 1.25rem;
-    padding-bottom: 1rem;
-    border-bottom: var(--stroke-1);
-    font-size: 0.84rem;
-    font-weight: 700;
-  }
-
-  .bs-shortcuts a:hover {
-    color: var(--accent-vermilion);
-  }
-
-  .bs-mini-list {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 0.6rem;
-    font-size: 0.88rem;
-  }
-
-  .bs-mini-list a:hover {
-    color: var(--accent-vermilion);
-    text-decoration: underline;
+  .lc-big-links span {
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
   }
 </style>

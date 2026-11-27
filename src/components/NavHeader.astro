@@ -1,6 +1,5 @@
 ---
 const navItems = [
-  { num: '00', label: '首页', href: '/' },
   { num: '01', label: '查机场', href: '/find/' },
   { num: '02', label: '品牌档案', href: '/directory/' },
   { num: '03', label: '深度评测', href: '/assessment/' },
@@ -12,55 +11,44 @@ const navItems = [
 const currentPath = Astro.url.pathname;
 ---
 
-<header class="lab-nav" id="lab-nav">
-  <div class="lab-container lab-nav__inner">
-    <a href="/" class="lab-brand" aria-label="查梯子 CHAtizi 首页">
-      <span class="lab-brand__mark" aria-hidden="true">
-        <span class="lab-brand__b1">[</span>
-        <span class="lab-brand__dot"></span>
-        <span class="lab-brand__b2">]</span>
-      </span>
-      <span class="lab-brand__text">
-        <strong>CHAtizi</strong>
-        <small>INDEX LAB · 查梯子</small>
-      </span>
+<header class="lc-nav" id="lab-nav">
+  <div class="lab-container lc-nav__inner">
+    <a href="/" class="lc-brand" aria-label="查梯子 cha.tizi 首页">
+      <span class="lc-brand__orb" aria-hidden="true"></span>
+      <span class="lc-brand__word">cha.tizi</span>
+      <span class="lc-brand__cn">查梯子</span>
     </a>
 
-    <nav class="lab-nav__links" aria-label="主导航">
+    <nav class="lc-nav__links" aria-label="主导航">
       {navItems.map((item) => {
-        const isActive =
-          item.href === '/'
-            ? currentPath === '/'
-            : currentPath.startsWith(item.href);
+        const isActive = currentPath.startsWith(item.href);
         return (
           <a
             href={item.href}
-            class={`lab-nav__link ${isActive ? 'is-active' : ''}`}
+            class={`lc-nav__link ${isActive ? 'is-active' : ''}`}
             aria-current={isActive ? 'page' : undefined}
           >
-            <span class="lab-nav__num">{item.num}</span>
-            <span>{item.label}</span>
+            {item.label}
           </a>
         );
       })}
     </nav>
 
-    <div class="lab-nav__actions">
+    <div class="lc-nav__actions">
       <button
         type="button"
-        class="lab-nav__search-btn"
+        class="lc-icon-btn"
         id="open-search-btn"
         aria-label="全站查询 (Ctrl+K)"
       >
-        <span>查询</span>
-        <kbd>Ctrl+K</kbd>
+        <span>搜索</span>
+        <kbd>⌘K</kbd>
       </button>
 
       <button
         type="button"
-        class="lab-nav__motion-btn"
+        class="lc-icon-btn lc-motion-btn"
         id="toggle-motion-btn"
-        title="切换减少动画模式"
         aria-label="切换减少动画模式"
         aria-pressed="false"
       >
@@ -69,50 +57,49 @@ const currentPath = Astro.url.pathname;
 
       <button
         type="button"
-        class="lab-nav__menu-btn"
+        class="lc-menu-btn"
         id="open-menu-btn"
         aria-expanded="false"
         aria-controls="lab-menu-overlay"
       >
-        <span>索引</span>
-        <span class="lab-nav__menu-icon" aria-hidden="true">≡</span>
+        目录
       </button>
     </div>
   </div>
 </header>
 
-<!-- Fullscreen Red Archive Fold Menu -->
+<!-- Fullscreen Liquid Chrome Space Menu -->
 <div
   class="lab-menu-overlay"
   id="lab-menu-overlay"
   role="dialog"
   aria-modal="true"
-  aria-label="全站机械索引导航"
+  aria-label="全站空间导航"
 >
-  <div class="lab-container lab-menu__inner">
-    <div class="lab-menu__top">
-      <span class="font-mono" style="letter-spacing: 0.14em; font-weight: 700;">
-        CHAtizi // FULL INDEX MATRIX
+  <div class="lab-container lc-menu__inner">
+    <div class="lc-menu__top">
+      <span class="font-display" style="font-size:1.25rem;font-weight:800;letter-spacing:-0.02em;">
+        cha.tizi <span style="color:var(--chrome-violet);">//</span> 查梯子
       </span>
-      <button type="button" class="lab-menu__close" id="close-menu-btn">
+      <button type="button" class="lc-menu__close" id="close-menu-btn">
         关闭 [ESC]
       </button>
     </div>
 
-    <div class="lab-menu__grid">
-      <div class="lab-menu__primary">
+    <div class="lc-menu__grid">
+      <div class="lc-menu__primary">
+        <a href="/" class="lc-menu__big"><span class="font-mono">00</span><span>首页</span></a>
         {navItems.map((item) => (
-          <a href={item.href} class="lab-menu__big-link">
-            <span class="lab-menu__num">{item.num}</span>
-            <span class="lab-menu__label">{item.label}</span>
-            <span class="lab-menu__arrow">→</span>
+          <a href={item.href} class="lc-menu__big">
+            <span class="font-mono">{item.num}</span>
+            <span>{item.label}</span>
           </a>
         ))}
       </div>
 
-      <div class="lab-menu__secondary">
-        <div class="lab-menu__col">
-          <p class="lab-menu__col-title">核心专题</p>
+      <div class="lc-menu__secondary">
+        <div>
+          <p class="lc-menu__head font-mono">专题矩阵</p>
           <a href="/find/stable/">稳定机场专题</a>
           <a href="/find/value/">性价比机场专题</a>
           <a href="/find/cheap/">便宜机场专题</a>
@@ -120,21 +107,14 @@ const currentPath = Astro.url.pathname;
           <a href="/find/long-term/">长期使用选择</a>
           <a href="/versus/">品牌横向对比</a>
         </div>
-        <div class="lab-menu__col">
-          <p class="lab-menu__col-title">套餐研究与信息</p>
+        <div>
+          <p class="lc-menu__head font-mono">套餐与规范</p>
           <a href="/pricing/monthly/">月付套餐研究</a>
-          <a href="/pricing/yearly/">年付套餐知识</a>
-          <a href="/pricing/no-expiry/">不限时套餐知识</a>
           <a href="/pricing/data-cost/">流量成本研究</a>
           <a href="/notes/">编辑研究笔记</a>
-          <a href="/search/">全文搜索中心</a>
-        </div>
-        <div class="lab-menu__col">
-          <p class="lab-menu__col-title">编辑规范</p>
           <a href="/methodology/">推荐与评测方法</a>
           <a href="/disclosure/">商业合作披露</a>
           <a href="/about/">关于查梯子</a>
-          <a href="/contact/">联系与内容更正</a>
         </div>
       </div>
     </div>
@@ -142,23 +122,23 @@ const currentPath = Astro.url.pathname;
 </div>
 
 <style>
-  .lab-nav {
+  .lc-nav {
     position: sticky;
     top: 0;
     z-index: var(--z-nav);
     height: var(--nav-height);
-    background: rgba(244, 242, 236, 0.94);
-    backdrop-filter: blur(8px);
-    border-bottom: var(--stroke-dark);
-    transition: height 220ms var(--ease-mechanical), background-color 220ms ease;
+    background: rgba(233, 233, 231, 0.84);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--chrome-hairline);
+    transition: height 240ms var(--ease-liquid), background-color 240ms ease;
   }
 
-  .lab-nav.is-compact {
+  .lc-nav.is-compact {
     height: 60px;
-    background: rgba(244, 242, 236, 0.98);
+    background: rgba(233, 233, 231, 0.94);
   }
 
-  .lab-nav__inner {
+  .lc-nav__inner {
     height: 100%;
     display: flex;
     align-items: center;
@@ -166,253 +146,209 @@ const currentPath = Astro.url.pathname;
     gap: 1rem;
   }
 
-  .lab-brand {
+  .lc-brand {
     display: inline-flex;
     align-items: center;
-    gap: 0.7rem;
+    gap: 0.6rem;
     flex-shrink: 0;
   }
 
-  .lab-brand__mark {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 34px;
-    height: 34px;
-    border: 1.5px solid var(--ink-graphite);
-    font-family: var(--font-mono);
-    font-weight: 800;
-    font-size: 1rem;
-    position: relative;
-    transition: transform 240ms var(--ease-mechanical);
+  .lc-brand__orb {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #FFFFFF 0%, #898C98 48%, #4D31FF 100%);
+    box-shadow: inset -2px -2px 5px rgba(21, 21, 26, 0.55);
   }
 
-  .lab-brand:hover .lab-brand__mark {
-    transform: scale(1.06);
-  }
-
-  .lab-brand__b2 {
-    color: var(--accent-vermilion);
-  }
-
-  .lab-brand__dot {
-    width: 6px;
-    height: 6px;
-    background: var(--accent-vermilion);
-    margin: 0 2px;
-  }
-
-  .lab-brand__text {
-    display: flex;
-    flex-direction: column;
-    line-height: 1.1;
-  }
-
-  .lab-brand__text strong {
+  .lc-brand__word {
     font-family: var(--font-display);
-    font-size: 1.05rem;
-    letter-spacing: 0.05em;
+    font-size: 1.15rem;
+    font-weight: 900;
+    letter-spacing: -0.03em;
   }
 
-  .lab-brand__text small {
-    font-family: var(--font-mono);
-    font-size: 0.62rem;
-    color: var(--accent-vermilion);
-    letter-spacing: 0.08em;
+  .lc-brand__cn {
+    font-size: 0.82rem;
     font-weight: 700;
+    color: var(--ink-secondary);
+    padding-left: 0.45rem;
+    border-left: 1px solid var(--chrome-hairline);
   }
 
-  .lab-nav__links {
+  .lc-nav__links {
     display: none;
     align-items: center;
-    gap: 0.25rem;
+    gap: 1.6rem;
   }
 
-  @media (min-width: 1120px) {
-    .lab-nav__links {
+  @media (min-width: 1024px) {
+    .lc-nav__links {
       display: flex;
     }
   }
 
-  .lab-nav__link {
-    display: inline-flex;
-    align-items: baseline;
-    gap: 0.3rem;
-    padding: 0.45rem 0.65rem;
-    font-size: 0.88rem;
-    font-weight: 600;
-    border: 1px solid transparent;
-    transition: border-color 160ms ease, color 160ms ease, background-color 160ms ease;
-  }
-
-  .lab-nav__num {
-    font-family: var(--font-mono);
-    font-size: 0.68rem;
-    color: var(--ink-secondary);
-  }
-
-  .lab-nav__link:hover,
-  .lab-nav__link.is-active {
-    border-color: var(--ink-graphite);
-    background: var(--bg-white);
-  }
-
-  .lab-nav__link.is-active .lab-nav__num {
-    color: var(--accent-vermilion);
+  .lc-nav__link {
+    position: relative;
+    font-size: 0.9rem;
     font-weight: 700;
+    padding-block: 0.3rem;
   }
 
-  .lab-nav__actions {
+  .lc-nav__link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2px;
+    background: var(--chrome-violet);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 240ms var(--ease-liquid);
+  }
+
+  .lc-nav__link:hover::after,
+  .lc-nav__link.is-active::after {
+    transform: scaleX(1);
+  }
+
+  .lc-nav__actions {
     display: flex;
     align-items: center;
     gap: 0.5rem;
   }
 
-  .lab-nav__search-btn,
-  .lab-nav__motion-btn,
-  .lab-nav__menu-btn {
+  .lc-icon-btn,
+  .lc-menu-btn {
     display: inline-flex;
     align-items: center;
-    gap: 0.45rem;
+    gap: 0.4rem;
     height: 36px;
-    padding: 0 0.75rem;
-    border: 1px solid var(--ink-graphite);
-    background: var(--bg-white);
+    padding: 0 0.85rem;
+    border: 1px solid var(--chrome-obsidian);
+    background: transparent;
     font-size: 0.82rem;
     font-weight: 700;
     cursor: pointer;
-    transition: background-color 160ms ease, color 160ms ease;
+    white-space: nowrap;
+    transition: background-color 180ms ease, color 180ms ease;
   }
 
-  .lab-nav__search-btn kbd {
+  .lc-icon-btn kbd {
     font-family: var(--font-mono);
     font-size: 0.68rem;
-    padding: 0.1rem 0.3rem;
-    background: var(--bg-paper);
-    border: 1px solid var(--border-hairline);
+    opacity: 0.7;
   }
 
-  .lab-nav__motion-btn {
+  .lc-motion-btn {
     display: none;
   }
 
   @media (min-width: 640px) {
-    .lab-nav__motion-btn {
+    .lc-motion-btn {
       display: inline-flex;
     }
   }
 
-  .lab-nav__menu-btn {
-    background: var(--accent-vermilion);
-    border-color: var(--accent-vermilion);
-    color: var(--bg-white);
+  .lc-menu-btn {
+    background: var(--chrome-obsidian);
+    color: var(--chrome-white);
   }
 
-  .lab-nav__menu-btn:hover {
-    background: var(--ink-graphite);
-    border-color: var(--ink-graphite);
+  .lc-menu-btn:hover {
+    background: var(--chrome-violet);
+    border-color: var(--chrome-violet);
   }
 
-  .lab-nav__search-btn:hover,
-  .lab-nav__motion-btn:hover {
-    background: var(--ink-graphite);
-    color: var(--bg-ceramic);
-  }
-
-  .lab-nav__search-btn:hover kbd {
-    color: var(--ink-graphite);
+  .lc-icon-btn:hover {
+    background: var(--chrome-obsidian);
+    color: var(--chrome-white);
   }
 
   /* Fullscreen Menu */
-  .lab-menu__inner {
+  .lc-menu__inner {
     padding-block: 2rem 4rem;
   }
 
-  .lab-menu__top {
+  .lc-menu__top {
     display: flex;
-    align-items: center;
     justify-content: space-between;
+    align-items: center;
     padding-bottom: 1.5rem;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.35);
     margin-bottom: 2.5rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.16);
   }
 
-  .lab-menu__close {
-    background: var(--bg-white);
-    color: var(--ink-graphite);
+  .lc-menu__close {
+    background: var(--chrome-violet);
+    color: var(--chrome-white);
     border: none;
-    padding: 0.5rem 1rem;
+    padding: 0.5rem 1.1rem;
     font-family: var(--font-mono);
     font-weight: 700;
     cursor: pointer;
   }
 
-  .lab-menu__grid {
+  .lc-menu__grid {
     display: grid;
     grid-template-columns: 1fr;
     gap: 3rem;
   }
 
   @media (min-width: 960px) {
-    .lab-menu__grid {
-      grid-template-columns: 1.2fr 1fr;
+    .lc-menu__grid {
+      grid-template-columns: 1.3fr 1fr;
     }
   }
 
-  .lab-menu__big-link {
+  .lc-menu__big {
     display: flex;
     align-items: baseline;
-    gap: 1.25rem;
-    padding: 0.9rem 0;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.25);
-    font-size: clamp(1.5rem, 3vw, 2.5rem);
-    font-weight: 800;
-    transition: padding-left 220ms var(--ease-mechanical);
+    gap: 1.4rem;
+    padding: 0.85rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    font-size: clamp(1.8rem, 4vw, 3.2rem);
+    font-weight: 900;
+    transition: padding-left 260ms var(--ease-liquid), color 200ms ease;
   }
 
-  .lab-menu__big-link:hover {
-    padding-left: 1rem;
+  .lc-menu__big:hover {
+    padding-left: 1.2rem;
+    color: var(--chrome-violet);
   }
 
-  .lab-menu__num {
-    font-family: var(--font-mono);
+  .lc-menu__big span:first-child {
     font-size: 0.9rem;
-    opacity: 0.8;
+    color: var(--chrome-gray);
   }
 
-  .lab-menu__arrow {
-    margin-left: auto;
-    font-family: var(--font-mono);
-  }
-
-  .lab-menu__secondary {
+  .lc-menu__secondary {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
     gap: 2rem;
   }
 
-  .lab-menu__col {
+  .lc-menu__secondary > div {
     display: flex;
     flex-direction: column;
-    gap: 0.65rem;
+    gap: 0.7rem;
   }
 
-  .lab-menu__col-title {
-    margin: 0 0 0.5rem;
-    font-family: var(--font-mono);
-    font-size: 0.78rem;
-    letter-spacing: 0.1em;
-    opacity: 0.8;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
-    padding-bottom: 0.4rem;
+  .lc-menu__head {
+    margin: 0 0 0.4rem;
+    font-size: 0.74rem;
+    color: var(--chrome-violet);
+    letter-spacing: 0.12em;
   }
 
-  .lab-menu__col a {
+  .lc-menu__secondary a {
     font-size: 0.95rem;
-    font-weight: 600;
+    color: var(--chrome-silver);
   }
 
-  .lab-menu__col a:hover {
+  .lc-menu__secondary a:hover {
+    color: var(--chrome-white);
     text-decoration: underline;
   }
 </style>

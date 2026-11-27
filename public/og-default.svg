@@ -1,10 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none">
-  <rect width="1200" height="630" fill="#F4F2EC"/>
-  <path d="M0 120H1200M0 510H1200M120 0V630M1080 0V630" stroke="#D0CFC7" stroke-width="1"/>
-  <rect x="120" y="120" width="960" height="390" stroke="#20201E" stroke-width="2" fill="#FFFFFF"/>
-  <rect x="120" y="120" width="24" height="390" fill="#E43623"/>
-  <text x="184" y="210" font-family="JetBrains Mono, monospace" font-size="22" font-weight="700" fill="#E43623" letter-spacing="4">CHAtizi // INDEX LAB</text>
-  <text x="184" y="315" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="76" font-weight="800" fill="#20201E">查梯子 · 查清楚，再选择</text>
-  <text x="184" y="390" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="30" fill="#62625D">机场推荐 · 品牌档案 · 套餐价格研究 · 深度评测</text>
-  <text x="184" y="468" font-family="JetBrains Mono, monospace" font-size="20" fill="#20201E">HTTPS://CHATIZI.NET/FIND/</text>
+  <rect width="1200" height="630" fill="#15151A"/>
+  <defs>
+    <radialGradient id="og-glow" cx="75%" cy="45%" r="50%">
+      <stop offset="0%" stop-color="#4D31FF" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#15151A" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="og-chrome" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="50%" stop-color="#E9E9E7"/>
+      <stop offset="100%" stop-color="#898C98"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#og-glow)"/>
+  <text x="90" y="160" font-family="JetBrains Mono, monospace" font-size="22" font-weight="700" fill="#4D31FF" letter-spacing="5">CHA.TIZI // LIQUID CHROME</text>
+  <text x="90" y="300" font-family="Space Grotesk, Helvetica Neue, sans-serif" font-size="112" font-weight="900" fill="url(#og-chrome)" letter-spacing="-4">FIND YOUR WAY.</text>
+  <text x="90" y="395" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="44" font-weight="800" fill="#E9E9E7">查梯子 · 找到你的连接方式</text>
+  <text x="90" y="520" font-family="JetBrains Mono, monospace" font-size="20" fill="#898C98">HTTPS://CHATIZI.NET/FIND/</text>
 </svg>
