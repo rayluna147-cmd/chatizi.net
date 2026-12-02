@@ -316,7 +316,7 @@ export function mountLiquidChromeScene(container: HTMLElement): LiquidChromeHand
 
   return {
     setBrandState(index: number) {
-      const preset = BRAND_PRESETS[index] || BRAND_PRESETS[0];
+      const preset = BRAND_PRESETS[index % BRAND_PRESETS.length] || BRAND_PRESETS[0];
       targetFreq = preset.freq;
       targetAmp = preset.amp;
       targetViolet = preset.violet;

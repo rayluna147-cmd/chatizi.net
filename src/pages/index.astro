@@ -62,7 +62,7 @@ const homeSchema = [
         </h1>
 
         <p class="lc-hero__desc">
-          比较六个品牌的折前月付价格、标称月流量和真实优惠码，拒绝虚构测速，找到适合自己预算与使用需求的网络服务。
+          持续收录并更新合作品牌的折前月付价格、标称月流量和真实优惠码，拒绝虚构测速，找到适合自己预算与使用需求的网络服务。
         </p>
 
         <div class="lc-hero__cta">
@@ -71,7 +71,7 @@ const homeSchema = [
             <span class="lab-btn__arrow">→</span>
           </a>
           <a href="#exhibition" class="lc-hero__ghost" data-magnetic data-cursor="GALLERY">
-            <span>浏览六大品牌 ↓</span>
+            <span>浏览收录品牌 ↓</span>
           </a>
         </div>
       </div>
@@ -81,15 +81,15 @@ const homeSchema = [
     </div>
   </section>
 
-  <!-- SCENE 02: SEAMLESS OBSIDIAN-CHROME 6-BRAND DIGITAL GALLERY -->
+  <!-- SCENE 02: SEAMLESS OBSIDIAN-CHROME DYNAMIC BRAND GALLERY -->
   <section class="lc-gallery" id="exhibition">
     <div class="lab-container">
       <div class="lc-gallery__head">
         <div>
-          <span class="font-mono lc-gallery__eyebrow">EXHIBITION · 01—06</span>
-          <h2>六大品牌数字展廊</h2>
+          <span class="font-mono lc-gallery__eyebrow">EXHIBITION · 01—{String(providers.length).padStart(2, '0')}</span>
+          <h2>收录品牌数字展廊</h2>
         </div>
-        <p class="lc-gallery__note">按指定编辑与商业优先级呈现 · 悬停或点击切换展品</p>
+        <p class="lc-gallery__note">持续扩展真实品牌档案 · 悬停或点击切换展品</p>
       </div>
 
       <div class="lc-gallery__layout">
@@ -179,7 +179,7 @@ const homeSchema = [
       <div class="section-index">
         <div>
           <span class="section-index__num">CURATED SEQUENCE</span>
-          <h2 class="section-index__title">综合推荐序列（01—06）</h2>
+          <h2 class="section-index__title">综合推荐序列（01—{String(providers.length).padStart(2, '0')}）</h2>
         </div>
         <span class="section-index__meta">指定编辑与商业优先级顺位 · 非独立测速榜单</span>
       </div>
@@ -231,7 +231,7 @@ const homeSchema = [
       <div class="section-index">
         <div>
           <span class="section-index__num">EDITORIAL MONOGRAPHS</span>
-          <h2 class="section-index__title">六大品牌独立深度评测</h2>
+          <h2 class="section-index__title">品牌独立深度评测</h2>
         </div>
         <a href="/assessment/" class="font-mono text-violet" style="font-weight:600;">进入评测中心 →</a>
       </div>

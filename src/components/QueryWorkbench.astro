@@ -8,30 +8,35 @@ const enriched = providers.map((p) => ({
   ...p,
   unitCost: getUnitCost(p),
 }));
+const minPrice = Math.min(...providers.map((p) => p.priceMonthly));
+const maxPrice = Math.max(...providers.map((p) => p.priceMonthly));
+const minGB = Math.min(...providers.map((p) => p.dataGB));
+const maxGB = Math.max(...providers.map((p) => p.dataGB));
+const countLabel = String(providers.length).padStart(2, '0');
 ---
 
 <div class="workbench" id="query-workbench" data-workbench>
   <div class="workbench__controls">
     <div class="wb-field">
-      <label for="wb-budget" class="font-mono">月付预算上限：<strong id="wb-budget-val">25</strong> 元/月</label>
-      <input type="range" id="wb-budget" min="15" max="25" step="1" value="25" />
+      <label for="wb-budget" class="font-mono">月付预算上限：<strong id="wb-budget-val">{maxPrice}</strong> 元/月</label>
+      <input type="range" id="wb-budget" min={minPrice} max={maxPrice} step="1" value={maxPrice} />
       <div class="wb-ticks font-mono">
-        <span>15元</span><span>18元</span><span>25元</span>
+        <span>{minPrice}元</span><span>{Math.round((minPrice + maxPrice) / 2)}元</span><span>{maxPrice}元</span>
       </div>
     </div>
 
     <div class="wb-field">
-      <label for="wb-data" class="font-mono">最低月流量需求：<strong id="wb-data-val">50</strong> GB</label>
-      <input type="range" id="wb-data" min="50" max="120" step="10" value="50" />
+      <label for="wb-data" class="font-mono">最低月流量需求：<strong id="wb-data-val">{minGB}</strong> GB</label>
+      <input type="range" id="wb-data" min={minGB} max={maxGB} step="10" value={minGB} />
       <div class="wb-ticks font-mono">
-        <span>50GB</span><span>80GB</span><span>100GB</span><span>120GB</span>
+        <span>{minGB}GB</span><span>{Math.round((minGB + maxGB) / 2)}GB</span><span>{maxGB}GB</span>
       </div>
     </div>
 
     <div class="wb-field">
       <label for="wb-sort" class="font-mono">排序维度</label>
       <select id="wb-sort">
-        <option value="editorial">默认：指定编辑推荐顺序（01—06）</option>
+        <option value="editorial">默认：指定编辑推荐顺序（01—{countLabel}）</option>
         <option value="price-asc">按折前月付价格：从低到高</option>
         <option value="data-desc">按标称月流量：从高到低</option>
         <option value="unit-asc">按标称单位流量成本：从低到高</option>

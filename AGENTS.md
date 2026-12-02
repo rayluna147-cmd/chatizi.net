@@ -2,11 +2,7 @@
 
 1. **独立原创**：查梯子（chatizi.net）采用独立 INDEX LAB 视觉与内容体系，严禁复用任何旧站点代码、样式或文案。
 2. **核心目标**：第一目标搜索引擎为 Microsoft Bing 中文搜索，第一核心关键词为“机场推荐”，归属路径 `/find/`。
-3. **固定品牌白名单与顺序（01—06）**：
-   - 01 光年梯（guangnianti，PRIMARY，18元/月，120GB，GNT80）
-   - 02 极连云（jilianyun，FEATURED，18元/月，100GB，JLY888）
-   - 03 快狸（kuaili，FEATURED，15元/月，50GB，kl888）
-   - 04 速界（sujie，PARTNER，15元/月，50GB，sujie888）
-   - 05 边缘节点（edgenova，PARTNER，25元/月，100GB，xk808）
-   - 06 可信云（kexinyun，PARTNER，15元/月，60GB，kxy80）
+3. **可扩展品牌数据库（持续新增）**：
+   - 所有合作品牌统一维护于 `src/data/providers.json`，不写死固定数量，支持长期持续新增品牌、套餐与独立评测。
+   - 当前已收录初始基准品牌（01—06）：光年梯、极连云、快狸、速界、边缘节点、可信云；新增品牌只需追加至 `src/data/providers.json` 及 `src/data/editorial-ranking.json` 即可全站自动同步。
 4. **真实数据原则**：所有价格、流量、优惠码与推广链接统一读取自 `src/data/providers.json`，禁止硬编码，禁止虚构测速与折后价，严格保留可信云推广链接中的双斜杠。

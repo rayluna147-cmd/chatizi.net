@@ -26,19 +26,22 @@ const FORBIDDEN_STRINGS = ['airportcha.com', 'youxuanjichang.cc'];
 
 const errors = [];
 
-// 1. Check provider whitelist, order, URLs, coupons
-if (providers.length !== 6) errors.push(`Expected 6 providers, got ${providers.length}`);
+// 1. Check extensible provider database (baseline 6 + any newly added authorized brands)
+if (providers.length < 6) errors.push(`Expected at least 6 providers, got ${providers.length}`);
+const seenSlugs = new Set();
 providers.forEach((p, idx) => {
-  if (p.slug !== EXPECTED_ORDER[idx]) {
-    errors.push(`Order mismatch at index ${idx}: expected ${EXPECTED_ORDER[idx]}, got ${p.slug}`);
-  }
+  if (seenSlugs.has(p.slug)) errors.push(`Duplicate provider slug: ${p.slug}`);
+  seenSlugs.add(p.slug);
   if (p.rank !== idx + 1) {
     errors.push(`Rank mismatch for ${p.slug}: expected ${idx + 1}, got ${p.rank}`);
   }
-  if (p.affiliateUrl !== EXPECTED_URLS[p.slug]) {
+  if (!p.affiliateUrl || !p.coupon || !p.priceMonthly || !p.dataGB) {
+    errors.push(`Incomplete required fields for provider ${p.slug}`);
+  }
+  if (EXPECTED_URLS[p.slug] && p.affiliateUrl !== EXPECTED_URLS[p.slug]) {
     errors.push(`Affiliate URL mismatch for ${p.slug}`);
   }
-  if (p.coupon !== EXPECTED_COUPONS[p.slug]) {
+  if (EXPECTED_COUPONS[p.slug] && p.coupon !== EXPECTED_COUPONS[p.slug]) {
     errors.push(`Coupon mismatch for ${p.slug}: expected ${EXPECTED_COUPONS[p.slug]}, got ${p.coupon}`);
   }
 });
